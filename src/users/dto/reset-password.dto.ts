@@ -1,8 +1,8 @@
-import { createZodDto } from "nestjs-zod";
+import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
 
 const ResetPasswordSchema = z.object({
-    newPassword: z.string().min(6),
+  newPassword: z.string().min(6),
 });
 
-export class ResetPasswordDto extends createZodDto(ResetPasswordSchema) { }
+export class ResetPasswordDto extends createZodDto(ResetPasswordSchema) {}
