@@ -52,19 +52,27 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  Class: 'Class',
-  Child: 'Child',
-  SubjectEnrollment: 'SubjectEnrollment',
+  Student: 'Student',
+  Course: 'Course',
+  Halaqa: 'Halaqa',
+  Enrollment: 'Enrollment',
   Subject: 'Subject',
-  Attendance: 'Attendance',
   Lesson: 'Lesson',
+  Session: 'Session',
+  Attendance: 'Attendance',
   Exam: 'Exam',
-  Question: 'Question',
-  ExamAttempt: 'ExamAttempt',
-  AttemptAnswer: 'AttemptAnswer',
-  QuranProgress: 'QuranProgress',
+  ExamResult: 'ExamResult',
+  QuranRecitation: 'QuranRecitation',
+  JuzProgress: 'JuzProgress',
+  Sabr: 'Sabr',
+  SabrOverride: 'SabrOverride',
+  RecitationTrack: 'RecitationTrack',
+  TrackAssignment: 'TrackAssignment',
+  TrackRecitation: 'TrackRecitation',
   PointTransaction: 'PointTransaction',
-  PointStandard: 'PointStandard'
+  Announcement: 'Announcement',
+  Message: 'Message',
+  FileAsset: 'FileAsset'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -88,6 +96,7 @@ export const UserScalarFieldEnum = {
   name: 'name',
   username: 'username',
   email: 'email',
+  phone: 'phone',
   passwordHash: 'passwordHash',
   role: 'role',
   isActive: 'isActive',
@@ -99,80 +108,112 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
-export const ClassScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  teacherId: 'teacherId',
-  academicYear: 'academicYear',
-  createdAt: 'createdAt'
-} as const
-
-export type ClassScalarFieldEnum = (typeof ClassScalarFieldEnum)[keyof typeof ClassScalarFieldEnum]
-
-
-export const ChildScalarFieldEnum = {
+export const StudentScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  classId: 'classId',
   parentId: 'parentId',
   name: 'name',
   birthYear: 'birthYear',
   photoUrl: 'photoUrl',
+  createdAt: 'createdAt'
+} as const
+
+export type StudentScalarFieldEnum = (typeof StudentScalarFieldEnum)[keyof typeof StudentScalarFieldEnum]
+
+
+export const CourseScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  isActive: 'isActive',
+  managerId: 'managerId',
+  createdAt: 'createdAt',
+  attendancePoints: 'attendancePoints',
+  latePoints: 'latePoints',
+  pointsPerQuranPage: 'pointsPerQuranPage',
+  sabrPassMark: 'sabrPassMark',
+  sabrPoints: 'sabrPoints'
+} as const
+
+export type CourseScalarFieldEnum = (typeof CourseScalarFieldEnum)[keyof typeof CourseScalarFieldEnum]
+
+
+export const HalaqaScalarFieldEnum = {
+  id: 'id',
+  courseId: 'courseId',
+  teacherId: 'teacherId',
+  name: 'name',
+  scheduleNote: 'scheduleNote',
+  createdAt: 'createdAt'
+} as const
+
+export type HalaqaScalarFieldEnum = (typeof HalaqaScalarFieldEnum)[keyof typeof HalaqaScalarFieldEnum]
+
+
+export const EnrollmentScalarFieldEnum = {
+  id: 'id',
+  studentId: 'studentId',
+  courseId: 'courseId',
+  halaqaId: 'halaqaId',
   totalPoints: 'totalPoints',
   createdAt: 'createdAt'
 } as const
 
-export type ChildScalarFieldEnum = (typeof ChildScalarFieldEnum)[keyof typeof ChildScalarFieldEnum]
-
-
-export const SubjectEnrollmentScalarFieldEnum = {
-  id: 'id',
-  childId: 'childId',
-  subjectId: 'subjectId',
-  createdAt: 'createdAt'
-} as const
-
-export type SubjectEnrollmentScalarFieldEnum = (typeof SubjectEnrollmentScalarFieldEnum)[keyof typeof SubjectEnrollmentScalarFieldEnum]
+export type EnrollmentScalarFieldEnum = (typeof EnrollmentScalarFieldEnum)[keyof typeof EnrollmentScalarFieldEnum]
 
 
 export const SubjectScalarFieldEnum = {
   id: 'id',
-  classId: 'classId',
-  teacherId: 'teacherId',
+  halaqaId: 'halaqaId',
   title: 'title',
+  weekday: 'weekday',
   startDate: 'startDate',
   endDate: 'endDate',
   isActive: 'isActive',
-  attendancePoints: 'attendancePoints',
   createdAt: 'createdAt'
 } as const
 
 export type SubjectScalarFieldEnum = (typeof SubjectScalarFieldEnum)[keyof typeof SubjectScalarFieldEnum]
 
 
-export const AttendanceScalarFieldEnum = {
-  id: 'id',
-  childId: 'childId',
-  lessonId: 'lessonId',
-  points: 'points',
-  scannedAt: 'scannedAt'
-} as const
-
-export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
-
-
 export const LessonScalarFieldEnum = {
   id: 'id',
   subjectId: 'subjectId',
   title: 'title',
-  pdfUrl: 'pdfUrl',
   order: 'order',
-  isVisible: 'isVisible',
-  qrCode: 'qrCode',
+  scheduledAt: 'scheduledAt',
+  fileId: 'fileId',
+  isPublished: 'isPublished',
   createdAt: 'createdAt'
 } as const
 
 export type LessonScalarFieldEnum = (typeof LessonScalarFieldEnum)[keyof typeof LessonScalarFieldEnum]
+
+
+export const SessionScalarFieldEnum = {
+  id: 'id',
+  halaqaId: 'halaqaId',
+  date: 'date',
+  subjectId: 'subjectId',
+  lessonId: 'lessonId',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const AttendanceScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  sessionId: 'sessionId',
+  status: 'status',
+  points: 'points',
+  recordedAt: 'recordedAt'
+} as const
+
+export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
 
 
 export const ExamScalarFieldEnum = {
@@ -180,86 +221,178 @@ export const ExamScalarFieldEnum = {
   subjectId: 'subjectId',
   title: 'title',
   totalMarks: 'totalMarks',
-  isPublished: 'isPublished',
+  date: 'date',
   createdAt: 'createdAt'
 } as const
 
 export type ExamScalarFieldEnum = (typeof ExamScalarFieldEnum)[keyof typeof ExamScalarFieldEnum]
 
 
-export const QuestionScalarFieldEnum = {
+export const ExamResultScalarFieldEnum = {
   id: 'id',
   examId: 'examId',
-  text: 'text',
-  optionA: 'optionA',
-  optionB: 'optionB',
-  optionC: 'optionC',
-  optionD: 'optionD',
-  correctOption: 'correctOption',
-  points: 'points'
-} as const
-
-export type QuestionScalarFieldEnum = (typeof QuestionScalarFieldEnum)[keyof typeof QuestionScalarFieldEnum]
-
-
-export const ExamAttemptScalarFieldEnum = {
-  id: 'id',
-  examId: 'examId',
-  childId: 'childId',
+  enrollmentId: 'enrollmentId',
   score: 'score',
-  isReviewed: 'isReviewed',
-  isPublished: 'isPublished',
-  submittedAt: 'submittedAt'
+  enteredById: 'enteredById',
+  createdAt: 'createdAt'
 } as const
 
-export type ExamAttemptScalarFieldEnum = (typeof ExamAttemptScalarFieldEnum)[keyof typeof ExamAttemptScalarFieldEnum]
+export type ExamResultScalarFieldEnum = (typeof ExamResultScalarFieldEnum)[keyof typeof ExamResultScalarFieldEnum]
 
 
-export const AttemptAnswerScalarFieldEnum = {
+export const QuranRecitationScalarFieldEnum = {
   id: 'id',
-  attemptId: 'attemptId',
-  questionId: 'questionId',
-  selectedOption: 'selectedOption',
-  isCorrect: 'isCorrect'
-} as const
-
-export type AttemptAnswerScalarFieldEnum = (typeof AttemptAnswerScalarFieldEnum)[keyof typeof AttemptAnswerScalarFieldEnum]
-
-
-export const QuranProgressScalarFieldEnum = {
-  id: 'id',
-  childId: 'childId',
+  studentId: 'studentId',
+  enrollmentId: 'enrollmentId',
   teacherId: 'teacherId',
-  pageNumber: 'pageNumber',
+  fromPage: 'fromPage',
+  toPage: 'toPage',
+  juz: 'juz',
+  grade: 'grade',
   pointsAwarded: 'pointsAwarded',
+  note: 'note',
   recordedAt: 'recordedAt'
 } as const
 
-export type QuranProgressScalarFieldEnum = (typeof QuranProgressScalarFieldEnum)[keyof typeof QuranProgressScalarFieldEnum]
+export type QuranRecitationScalarFieldEnum = (typeof QuranRecitationScalarFieldEnum)[keyof typeof QuranRecitationScalarFieldEnum]
+
+
+export const JuzProgressScalarFieldEnum = {
+  id: 'id',
+  studentId: 'studentId',
+  juz: 'juz',
+  status: 'status',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  passedAt: 'passedAt'
+} as const
+
+export type JuzProgressScalarFieldEnum = (typeof JuzProgressScalarFieldEnum)[keyof typeof JuzProgressScalarFieldEnum]
+
+
+export const SabrScalarFieldEnum = {
+  id: 'id',
+  studentId: 'studentId',
+  juz: 'juz',
+  score: 'score',
+  passed: 'passed',
+  examinerId: 'examinerId',
+  note: 'note',
+  date: 'date'
+} as const
+
+export type SabrScalarFieldEnum = (typeof SabrScalarFieldEnum)[keyof typeof SabrScalarFieldEnum]
+
+
+export const SabrOverrideScalarFieldEnum = {
+  id: 'id',
+  studentId: 'studentId',
+  blockedJuz: 'blockedJuz',
+  reason: 'reason',
+  status: 'status',
+  requestedById: 'requestedById',
+  decidedById: 'decidedById',
+  createdAt: 'createdAt',
+  decidedAt: 'decidedAt'
+} as const
+
+export type SabrOverrideScalarFieldEnum = (typeof SabrOverrideScalarFieldEnum)[keyof typeof SabrOverrideScalarFieldEnum]
+
+
+export const RecitationTrackScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  type: 'type',
+  unitLabel: 'unitLabel',
+  totalUnits: 'totalUnits',
+  pointsPerUnit: 'pointsPerUnit',
+  fileId: 'fileId',
+  isActive: 'isActive',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type RecitationTrackScalarFieldEnum = (typeof RecitationTrackScalarFieldEnum)[keyof typeof RecitationTrackScalarFieldEnum]
+
+
+export const TrackAssignmentScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  trackId: 'trackId',
+  createdAt: 'createdAt'
+} as const
+
+export type TrackAssignmentScalarFieldEnum = (typeof TrackAssignmentScalarFieldEnum)[keyof typeof TrackAssignmentScalarFieldEnum]
+
+
+export const TrackRecitationScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  teacherId: 'teacherId',
+  fromUnit: 'fromUnit',
+  toUnit: 'toUnit',
+  grade: 'grade',
+  pointsAwarded: 'pointsAwarded',
+  note: 'note',
+  recordedAt: 'recordedAt'
+} as const
+
+export type TrackRecitationScalarFieldEnum = (typeof TrackRecitationScalarFieldEnum)[keyof typeof TrackRecitationScalarFieldEnum]
 
 
 export const PointTransactionScalarFieldEnum = {
   id: 'id',
-  childId: 'childId',
-  awardedBy: 'awardedBy',
+  enrollmentId: 'enrollmentId',
   points: 'points',
   source: 'source',
   note: 'note',
+  awardedById: 'awardedById',
+  batchId: 'batchId',
+  refId: 'refId',
   createdAt: 'createdAt'
 } as const
 
 export type PointTransactionScalarFieldEnum = (typeof PointTransactionScalarFieldEnum)[keyof typeof PointTransactionScalarFieldEnum]
 
 
-export const PointStandardScalarFieldEnum = {
+export const AnnouncementScalarFieldEnum = {
   id: 'id',
-  type: 'type',
-  points: 'points',
-  description: 'description',
-  updatedAt: 'updatedAt'
+  scope: 'scope',
+  targetId: 'targetId',
+  audience: 'audience',
+  title: 'title',
+  body: 'body',
+  authorId: 'authorId',
+  createdAt: 'createdAt'
 } as const
 
-export type PointStandardScalarFieldEnum = (typeof PointStandardScalarFieldEnum)[keyof typeof PointStandardScalarFieldEnum]
+export type AnnouncementScalarFieldEnum = (typeof AnnouncementScalarFieldEnum)[keyof typeof AnnouncementScalarFieldEnum]
+
+
+export const MessageScalarFieldEnum = {
+  id: 'id',
+  senderId: 'senderId',
+  recipientId: 'recipientId',
+  studentId: 'studentId',
+  body: 'body',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
+
+
+export const FileAssetScalarFieldEnum = {
+  id: 'id',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  size: 'size',
+  storageKey: 'storageKey',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt'
+} as const
+
+export type FileAssetScalarFieldEnum = (typeof FileAssetScalarFieldEnum)[keyof typeof FileAssetScalarFieldEnum]
 
 
 export const SortOrder = {

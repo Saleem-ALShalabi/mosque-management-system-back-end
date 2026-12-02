@@ -1,7 +1,5 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
+// Quran halaqat management platform schema.
+// Learn more: https://pris.ly/d/prisma-schema
 
 generator client {
   provider = "prisma-client"
@@ -12,39 +10,78 @@ datasource db {
   provider = "postgresql"
 }
 
+// ───────────────────────── Enums ─────────────────────────
+
 enum Role {
-  admin
-  teacher
+  admin // mosque administration (global)
+  manager // course manager (per course)
+  teacher // halaqa teacher
   parent
-  child
+  student
+}
+
+enum AttendanceStatus {
+  present
+  late
+  absent
+  excused
+}
+
+enum RecitationGrade {
+  excellent
+  very_good
+  good
+  acceptable
+  weak
+}
+
+enum JuzStatus {
+  in_progress
+  awaiting_sabr
+  passed
+}
+
+enum OverrideStatus {
+  pending
+  approved
+  rejected
+}
+
+enum TrackType {
+  hadith
+  matn
+  other
 }
 
 enum PointSource {
-  manual
+  attendance
   quran
+  sabr
+  track
   exam
-  subject_complete
-}
-
-enum PointStandardType {
-  per_quran_page
-  exam_pass
-  subject_complete
   manual
 }
 
-enum AnswerOption {
-  a
-  b
-  c
-  d
+enum AnnouncementScope {
+  all
+  course
+  halaqa
 }
+
+enum Audience {
+  all
+  parents
+  students
+}
+
+// ───────────────────────── Users ─────────────────────────
 
 model User {
   id                  String    @id @default(uuid())
   name                String
   username            String    @unique
   email               String?   @unique
+  phone               String?
   passwordHash        String
   role                Role
   isActive            Boolean   @default(true)
@@ -52,183 +89,373 @@ model User {
   resetPasswordExpiry DateTime?
   createdAt           DateTime  @default(now())
 
-  taughtClasses    Class[]
-  childAccount     Child?             @relation("ChildUser")
-  childrenAsParent Child[]            @relation("ParentChildren")
-  quranRecorded    QuranProgress[]
-  pointsAwarded    PointTransaction[] @relation("PointsAwardedBy")
-  subjectsTaught   Subject[]
+  studentProfile     Student?           @relation("StudentUser")
+  childrenAsParent   Student[]          @relation("ParentChildren")
+  managedCourses     Course[]
+  taughtHalaqat      Halaqa[]
+  quranRecorded      QuranRecitation[]
+  sabrExamined       Sabr[]
+  overridesRequested SabrOverride[]     @relation("OverrideRequestedBy")
+  overridesDecided   SabrOverride[]     @relation("OverrideDecidedBy")
+  tracksCreated      RecitationTrack[]
+  trackRecorded      TrackRecitation[]
+  pointsAwarded      PointTransaction[]
+  examResultsEntered ExamResult[]
+  announcements      Announcement[]
+  messagesSent       Message[]          @relation("MessageSender")
+  messagesReceived   Message[]          @relation("MessageRecipient")
+  filesUploaded      FileAsset[]
 }
 
-model Class {
-  id           String    @id @default(uuid())
-  name         String
+model Student {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  parentId  String?
+  name      String
+  birthYear Int
+  photoUrl  String?
+  createdAt DateTime @default(now())
+
+  user        User              @relation("StudentUser", fields: [userId], references: [id], onDelete: Cascade)
+  parent      User?             @relation("ParentChildren", fields: [parentId], references: [id], onDelete: SetNull)
+  enrollments Enrollment[]
+  recitations QuranRecitation[]
+  juzProgress JuzProgress[]
+  sabrs       Sabr[]
+  overrides   SabrOverride[]
+  messages    Message[]
+}
+
+// ───────────────────────── Course structure ─────────────────────────
+
+model Course {
+  id        String    @id @default(uuid())
+  name      String
+  startDate DateTime
+  endDate   DateTime?
+  isActive  Boolean   @default(true)
+  managerId String?
+  createdAt DateTime  @default(now())
+
+  // points & rules configuration for this course
+  attendancePoints   Int @default(1)
+  latePoints         Int @default(0)
+  pointsPerQuranPage Int @default(1)
+  sabrPassMark       Int @default(70) // out of 100
+  sabrPoints         Int @default(10)
+
+  manager     User?        @relation(fields: [managerId], references: [id], onDelete: SetNull)
+  halaqat     Halaqa[]
+  enrollments Enrollment[]
+}
+
+model Halaqa {
+  id           String   @id @default(uuid())
+  courseId     String
   teacherId    String
-  academicYear Int
-  createdAt    DateTime  @default(now())
-  teacher      User      @relation(fields: [teacherId], references: [id])
-  children     Child[]
-  subjects     Subject[]
+  name         String
+  scheduleNote String?
+  createdAt    DateTime @default(now())
+
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  teacher     User         @relation(fields: [teacherId], references: [id])
+  enrollments Enrollment[]
+  subjects    Subject[]
+  sessions    Session[]
 }
 
-model Child {
+model Enrollment {
   id          String   @id @default(uuid())
-  userId      String   @unique
-  classId     String
-  parentId    String?
-  name        String
-  birthYear   Int
-  photoUrl    String?
+  studentId   String
+  courseId    String
+  halaqaId    String
   totalPoints Int      @default(0)
   createdAt   DateTime @default(now())
 
-  user              User                @relation("ChildUser", fields: [userId], references: [id])
-  class             Class               @relation(fields: [classId], references: [id])
-  parent            User?               @relation("ParentChildren", fields: [parentId], references: [id])
-  enrollments       SubjectEnrollment[]
-  examAttempts      ExamAttempt[]
-  quranProgress     QuranProgress[]
-  pointTransactions PointTransaction[]
+  student           Student            @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course            Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  halaqa            Halaqa             @relation(fields: [halaqaId], references: [id])
   attendances       Attendance[]
+  recitations       QuranRecitation[]
+  trackAssignments  TrackAssignment[]
+  pointTransactions PointTransaction[]
+  examResults       ExamResult[]
+
+  @@unique([studentId, courseId])
+  @@index([halaqaId])
 }
 
-model SubjectEnrollment {
-  id        String   @id @default(uuid())
-  childId   String
-  subjectId String
-  createdAt DateTime @default(now())
-  child     Child    @relation(fields: [childId], references: [id])
-  subject   Subject  @relation(fields: [subjectId], references: [id])
-
-  @@unique([childId, subjectId])
-}
+// ───────────────────────── Subjects, lessons, sessions ─────────────────────────
 
 model Subject {
-  id               String    @id @default(uuid())
-  classId          String
-  teacherId        String
-  title            String
-  startDate        DateTime  @default(now())
-  endDate          DateTime?
-  isActive         Boolean   @default(true)
-  attendancePoints Int       @default(0)
-  createdAt        DateTime  @default(now())
+  id        String    @id @default(uuid())
+  halaqaId  String
+  title     String
+  weekday   Int? // 0 = Sunday ... 6 = Saturday
+  startDate DateTime  @default(now())
+  endDate   DateTime?
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
 
-  class              Class               @relation(fields: [classId], references: [id])
-  teacher            User                @relation(fields: [teacherId], references: [id])
-  lessons            Lesson[]
-  exams              Exam[]
-  subjectEnrollments SubjectEnrollment[]
-}
-
-model Attendance {
-  id        String   @id @default(uuid())
-  childId   String
-  lessonId  String
-  points    Int
-  scannedAt DateTime @default(now())
-  child     Child    @relation(fields: [childId], references: [id])
-  lesson    Lesson   @relation(fields: [lessonId], references: [id])
-
-  @@unique([childId, lessonId])
+  halaqa   Halaqa    @relation(fields: [halaqaId], references: [id], onDelete: Cascade)
+  lessons  Lesson[]
+  sessions Session[]
+  exams    Exam[]
 }
 
 model Lesson {
+  id          String    @id @default(uuid())
+  subjectId   String
+  title       String
+  order       Int
+  scheduledAt DateTime?
+  fileId      String?
+  isPublished Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+
+  subject  Subject    @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  file     FileAsset? @relation(fields: [fileId], references: [id], onDelete: SetNull)
+  sessions Session[]
+}
+
+model Session {
   id        String   @id @default(uuid())
-  subjectId String
-  title     String
-  pdfUrl    String
-  order     Int
-  isVisible Boolean  @default(true)
-  qrCode    String?
+  halaqaId  String
+  date      DateTime
+  subjectId String?
+  lessonId  String?
+  note      String?
   createdAt DateTime @default(now())
 
-  subject     Subject      @relation(fields: [subjectId], references: [id])
+  halaqa      Halaqa       @relation(fields: [halaqaId], references: [id], onDelete: Cascade)
+  subject     Subject?     @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  lesson      Lesson?      @relation(fields: [lessonId], references: [id], onDelete: SetNull)
   attendances Attendance[]
+
+  @@index([halaqaId, date])
+}
+
+model Attendance {
+  id           String           @id @default(uuid())
+  enrollmentId String
+  sessionId    String
+  status       AttendanceStatus
+  points       Int              @default(0)
+  recordedAt   DateTime         @default(now())
+
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  session    Session    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([enrollmentId, sessionId])
 }
 
 model Exam {
-  id          String   @id @default(uuid())
-  subjectId   String
-  title       String
-  totalMarks  Int
-  isPublished Boolean  @default(false)
-  createdAt   DateTime @default(now())
+  id         String   @id @default(uuid())
+  subjectId  String
+  title      String
+  totalMarks Int
+  date       DateTime @default(now())
+  createdAt  DateTime @default(now())
 
-  subject   Subject       @relation(fields: [subjectId], references: [id])
-  questions Question[]
-  attempts  ExamAttempt[]
+  subject Subject      @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  results ExamResult[]
 }
 
-model Question {
-  id            String       @id @default(uuid())
-  examId        String
-  text          String
-  optionA       String
-  optionB       String
-  optionC       String
-  optionD       String
-  correctOption AnswerOption
-  points        Int
+model ExamResult {
+  id           String   @id @default(uuid())
+  examId       String
+  enrollmentId String
+  score        Int
+  enteredById  String
+  createdAt    DateTime @default(now())
 
-  exam    Exam            @relation(fields: [examId], references: [id])
-  answers AttemptAnswer[]
+  exam       Exam       @relation(fields: [examId], references: [id], onDelete: Cascade)
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  enteredBy  User       @relation(fields: [enteredById], references: [id])
+
+  @@unique([examId, enrollmentId])
 }
 
-model ExamAttempt {
-  id          String   @id @default(uuid())
-  examId      String
-  childId     String
-  score       Int      @default(0)
-  isReviewed  Boolean  @default(false)
-  isPublished Boolean  @default(false)
-  submittedAt DateTime @default(now())
+// ───────────────────────── Quran & Sabr ─────────────────────────
 
-  exam    Exam            @relation(fields: [examId], references: [id])
-  child   Child           @relation(fields: [childId], references: [id])
-  answers AttemptAnswer[]
-}
-
-model AttemptAnswer {
-  id             String       @id @default(uuid())
-  attemptId      String
-  questionId     String
-  selectedOption AnswerOption
-  isCorrect      Boolean
-
-  attempt  ExamAttempt @relation(fields: [attemptId], references: [id])
-  question Question    @relation(fields: [questionId], references: [id])
-}
-
-model QuranProgress {
-  id            String   @id @default(uuid())
-  childId       String
+model QuranRecitation {
+  id            String          @id @default(uuid())
+  studentId     String
+  enrollmentId  String
   teacherId     String
-  pageNumber    Int
-  pointsAwarded Int
-  recordedAt    DateTime @default(now())
+  fromPage      Int
+  toPage        Int
+  juz           Int
+  grade         RecitationGrade
+  pointsAwarded Int             @default(0)
+  note          String?
+  recordedAt    DateTime        @default(now())
 
-  child   Child @relation(fields: [childId], references: [id])
-  teacher User  @relation(fields: [teacherId], references: [id])
+  student    Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  teacher    User       @relation(fields: [teacherId], references: [id])
+
+  @@index([studentId, juz])
 }
+
+// Student-level (persists across courses)
+model JuzProgress {
+  id          String    @id @default(uuid())
+  studentId   String
+  juz         Int
+  status      JuzStatus @default(in_progress)
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+  passedAt    DateTime?
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, juz])
+}
+
+model Sabr {
+  id         String   @id @default(uuid())
+  studentId  String
+  juz        Int
+  score      Int
+  passed     Boolean
+  examinerId String
+  note       String?
+  date       DateTime @default(now())
+
+  student  Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  examiner User    @relation(fields: [examinerId], references: [id])
+
+  @@index([studentId, juz])
+}
+
+// Permission to start new juz before passing sabr of blockedJuz.
+// Only the course manager (or admin) may approve.
+model SabrOverride {
+  id            String         @id @default(uuid())
+  studentId     String
+  blockedJuz    Int
+  reason        String?
+  status        OverrideStatus @default(pending)
+  requestedById String
+  decidedById   String?
+  createdAt     DateTime       @default(now())
+  decidedAt     DateTime?
+
+  student     Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  requestedBy User    @relation("OverrideRequestedBy", fields: [requestedById], references: [id])
+  decidedBy   User?   @relation("OverrideDecidedBy", fields: [decidedById], references: [id])
+
+  @@index([studentId, blockedJuz])
+}
+
+// ───────────────────────── Extra recitation tracks (hadith / mutun) ─────────────────────────
+
+model RecitationTrack {
+  id            String    @id @default(uuid())
+  name          String // e.g. "الأربعون النووية", "صحيح البخاري", "متن الجزرية"
+  type          TrackType
+  unitLabel     String // e.g. "حديث", "بيت"
+  totalUnits    Int
+  pointsPerUnit Int       @default(1)
+  fileId        String?
+  isActive      Boolean   @default(true)
+  createdById   String
+  createdAt     DateTime  @default(now())
+
+  file        FileAsset?        @relation(fields: [fileId], references: [id], onDelete: SetNull)
+  createdBy   User              @relation(fields: [createdById], references: [id])
+  assignments TrackAssignment[]
+}
+
+model TrackAssignment {
+  id           String   @id @default(uuid())
+  enrollmentId String
+  trackId      String
+  createdAt    DateTime @default(now())
+
+  enrollment  Enrollment        @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  track       RecitationTrack   @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  recitations TrackRecitation[]
+
+  @@unique([enrollmentId, trackId])
+}
+
+model TrackRecitation {
+  id            String          @id @default(uuid())
+  assignmentId  String
+  teacherId     String
+  fromUnit      Int
+  toUnit        Int
+  grade         RecitationGrade
+  pointsAwarded Int             @default(0)
+  note          String?
+  recordedAt    DateTime        @default(now())
+
+  assignment TrackAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  teacher    User            @relation(fields: [teacherId], references: [id])
+}
+
+// ───────────────────────── Points ─────────────────────────
 
 model PointTransaction {
-  id        String      @id @default(uuid())
-  childId   String
-  awardedBy String
-  points    Int
-  source    PointSource
-  note      String?
-  createdAt DateTime    @default(now())
+  id           String      @id @default(uuid())
+  enrollmentId String
+  points       Int // may be negative
+  source       PointSource
+  note         String?
+  awardedById  String
+  batchId      String? // groups a bulk award to a whole halaqa
+  refId        String? // id of the attendance / recitation / sabr ... that produced it
+  createdAt    DateTime    @default(now())
 
-  child         Child @relation(fields: [childId], references: [id])
-  awardedByUser User  @relation("PointsAwardedBy", fields: [awardedBy], references: [id])
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  awardedBy  User       @relation(fields: [awardedById], references: [id])
+
+  @@index([enrollmentId])
 }
 
-model PointStandard {
-  id          String            @id @default(uuid())
-  type        PointStandardType
-  points      Int
-  description String
-  updatedAt   DateTime          @updatedAt
+// ───────────────────────── Communication & files ─────────────────────────
+
+model Announcement {
+  id        String            @id @default(uuid())
+  scope     AnnouncementScope
+  targetId  String? // courseId or halaqaId depending on scope
+  audience  Audience          @default(all)
+  title     String
+  body      String
+  authorId  String
+  createdAt DateTime          @default(now())
+
+  author User @relation(fields: [authorId], references: [id])
+}
+
+model Message {
+  id          String    @id @default(uuid())
+  senderId    String
+  recipientId String
+  studentId   String?
+  body        String
+  readAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  sender    User     @relation("MessageSender", fields: [senderId], references: [id])
+  recipient User     @relation("MessageRecipient", fields: [recipientId], references: [id])
+  student   Student? @relation(fields: [studentId], references: [id], onDelete: SetNull)
+
+  @@index([recipientId, readAt])
+}
+
+model FileAsset {
+  id           String   @id @default(uuid())
+  originalName String
+  mimeType     String
+  size         Int
+  storageKey   String
+  uploadedById String
+  createdAt    DateTime @default(now())
+
+  uploadedBy User              @relation(fields: [uploadedById], references: [id])
+  lessons    Lesson[]
+  tracks     RecitationTrack[]
 }

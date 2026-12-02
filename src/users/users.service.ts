@@ -6,11 +6,22 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import * as bcrypt from 'bcrypt';
+import type { Role } from '../../generated/prisma/client';
 import { ResetPasswordDto } from './dto/reset-password.dto';
-import { CreateTeacherDto } from './dto/create-teacher.dto';
-import { CreateParentDto } from './dto/create-parent.dto';
-import { CreateChildDto } from './dto/create-child.dto';
+import { CreateAccountDto } from './dto/create-account.dto';
+import { CreateStudentDto } from './dto/create-student.dto';
 import { AssignParentDto } from './dto/assign-parent.dto';
+
+const publicUserSelect = {
+  id: true,
+  name: true,
+  username: true,
+  email: true,
+  phone: true,
+  role: true,
+  isActive: true,
+  createdAt: true,
+} as const;
 
 @Injectable()
 export class UsersService {
@@ -23,133 +34,89 @@ export class UsersService {
     if (existing) throw new ConflictException('Username already Exists!');
   }
 
-  async createTeacher(dto: CreateTeacherDto) {
+  private async findParentIdByUsername(username: string) {
+    const parent = await this.prisma.user.findUnique({ where: { username } });
+    if (!parent) throw new NotFoundException('Parent not found!');
+    if (parent.role !== 'parent')
+      throw new BadRequestException('Provided user is not a parent!');
+    return parent.id;
+  }
+
+  /** Creates a manager, teacher or parent account. */
+  async createAccount(
+    role: Extract<Role, 'manager' | 'teacher' | 'parent'>,
+    dto: CreateAccountDto,
+  ) {
     await this.checkUsernameExists(dto.username);
     const passwordHash = await bcrypt.hash(dto.password, 10);
-    const user = await this.prisma.user.create({
+    return this.prisma.user.create({
       data: {
         name: dto.name,
         username: dto.username,
         email: dto.email,
+        phone: dto.phone,
         passwordHash,
-        role: 'teacher',
+        role,
       },
-      select: {
-        id: true,
-        name: true,
-        username: true,
-        email: true,
-        role: true,
-        isActive: true,
-        createdAt: true,
-      },
+      select: publicUserSelect,
     });
-    return user;
   }
 
-  async createParent(dto: CreateParentDto) {
+  async createStudent(dto: CreateStudentDto) {
     await this.checkUsernameExists(dto.username);
+    const parentId = dto.parentUsername
+      ? await this.findParentIdByUsername(dto.parentUsername)
+      : undefined;
     const passwordHash = await bcrypt.hash(dto.password, 10);
-    const user = await this.prisma.user.create({
-      data: {
-        name: dto.name,
-        username: dto.username,
-        email: dto.email,
-        passwordHash,
-        role: 'parent',
-      },
-      select: {
-        id: true,
-        name: true,
-        username: true,
-        email: true,
-        role: true,
-        isActive: true,
-        createdAt: true,
-      },
-    });
-    return user;
-  }
-
-  async createChild(dto: CreateChildDto) {
-    await this.checkUsernameExists(dto.username);
-    const classExists = await this.prisma.class.findUnique({
-      where: { id: dto.classId },
-    });
-    if (!classExists) throw new NotFoundException('Class not found!');
-    let parentId: string | undefined;
-    if (dto.parentUsername) {
-      const parent = await this.prisma.user.findUnique({
-        where: { username: dto.parentUsername },
-      });
-      if (!parent) throw new NotFoundException('Parent not found!');
-      if (parent.role !== 'parent')
-        throw new BadRequestException('Provided user is not a parent!');
-      parentId = parent.id;
-    }
-    const passwordHash = await bcrypt.hash(dto.password, 10);
-    const result = await this.prisma.$transaction(async (tx) => {
+    const { user, student } = await this.prisma.$transaction(async (tx) => {
       const user = await tx.user.create({
         data: {
           name: dto.name,
           username: dto.username,
           passwordHash,
-          role: 'child',
+          role: 'student',
         },
       });
-      const child = await tx.child.create({
+      const student = await tx.student.create({
         data: {
           userId: user.id,
-          classId: dto.classId,
           parentId,
           name: dto.name,
           birthYear: dto.birthYear,
         },
       });
-      return { user, child };
+      return { user, student };
     });
     return {
-      id: result.user.id,
-      name: result.user.name,
-      username: result.user.username,
-      role: result.user.role,
-      birthYear: result.child.birthYear,
-      classId: result.child.classId,
-      parentId: result.child.parentId,
-      totalPoints: result.child.totalPoints,
-      createdAt: result.user.createdAt,
+      id: user.id,
+      studentId: student.id,
+      name: user.name,
+      username: user.username,
+      role: user.role,
+      birthYear: student.birthYear,
+      parentId: student.parentId,
+      createdAt: user.createdAt,
     };
   }
 
-  async assignParent(childUserId: string, dto: AssignParentDto) {
-    const child = await this.prisma.child.findUnique({
-      where: { userId: childUserId },
+  async assignParent(studentUserId: string, dto: AssignParentDto) {
+    const student = await this.prisma.student.findUnique({
+      where: { userId: studentUserId },
     });
-    if (!child) throw new NotFoundException('Child not found!');
-    const parent = await this.prisma.user.findUnique({
-      where: { username: dto.parentUsername },
-    });
-    if (!parent) throw new NotFoundException('Parent not found!');
-    if (parent.role !== 'parent')
-      throw new BadRequestException('User provided not a parent!');
-    await this.prisma.child.update({
-      where: { userId: childUserId },
-      data: { parentId: parent.id },
+    if (!student) throw new NotFoundException('Student not found!');
+    const parentId = await this.findParentIdByUsername(dto.parentUsername);
+    await this.prisma.student.update({
+      where: { userId: studentUserId },
+      data: { parentId },
     });
     return { message: 'Parent assigned successfully' };
   }
 
-  async getAllUsers() {
+  async getAllUsers(role?: Role) {
     return this.prisma.user.findMany({
-      select: {
-        id: true,
-        name: true,
-        username: true,
-        email: true,
-        role: true,
-        isActive: true,
-        createdAt: true,
-      },
+      where: role ? { role } : undefined,
+      select: publicUserSelect,
+      orderBy: { createdAt: 'desc' },
     });
   }
 
@@ -157,20 +124,21 @@ export class UsersService {
     const user = await this.prisma.user.findUnique({
       where: { id },
       select: {
-        id: true,
-        name: true,
-        username: true,
-        email: true,
-        role: true,
-        isActive: true,
-        createdAt: true,
-        childAccount: {
+        ...publicUserSelect,
+        studentProfile: {
           select: {
+            id: true,
             birthYear: true,
-            classId: true,
             parentId: true,
-            totalPoints: true,
             photoUrl: true,
+            enrollments: {
+              select: {
+                id: true,
+                courseId: true,
+                halaqaId: true,
+                totalPoints: true,
+              },
+            },
           },
         },
       },

@@ -39,7 +39,7 @@ export type ExamMinAggregateOutputType = {
   subjectId: string | null
   title: string | null
   totalMarks: number | null
-  isPublished: boolean | null
+  date: Date | null
   createdAt: Date | null
 }
 
@@ -48,7 +48,7 @@ export type ExamMaxAggregateOutputType = {
   subjectId: string | null
   title: string | null
   totalMarks: number | null
-  isPublished: boolean | null
+  date: Date | null
   createdAt: Date | null
 }
 
@@ -57,7 +57,7 @@ export type ExamCountAggregateOutputType = {
   subjectId: number
   title: number
   totalMarks: number
-  isPublished: number
+  date: number
   createdAt: number
   _all: number
 }
@@ -76,7 +76,7 @@ export type ExamMinAggregateInputType = {
   subjectId?: true
   title?: true
   totalMarks?: true
-  isPublished?: true
+  date?: true
   createdAt?: true
 }
 
@@ -85,7 +85,7 @@ export type ExamMaxAggregateInputType = {
   subjectId?: true
   title?: true
   totalMarks?: true
-  isPublished?: true
+  date?: true
   createdAt?: true
 }
 
@@ -94,7 +94,7 @@ export type ExamCountAggregateInputType = {
   subjectId?: true
   title?: true
   totalMarks?: true
-  isPublished?: true
+  date?: true
   createdAt?: true
   _all?: true
 }
@@ -190,7 +190,7 @@ export type ExamGroupByOutputType = {
   subjectId: string
   title: string
   totalMarks: number
-  isPublished: boolean
+  date: Date
   createdAt: Date
   _count: ExamCountAggregateOutputType | null
   _avg: ExamAvgAggregateOutputType | null
@@ -222,11 +222,10 @@ export type ExamWhereInput = {
   subjectId?: Prisma.StringFilter<"Exam"> | string
   title?: Prisma.StringFilter<"Exam"> | string
   totalMarks?: Prisma.IntFilter<"Exam"> | number
-  isPublished?: Prisma.BoolFilter<"Exam"> | boolean
+  date?: Prisma.DateTimeFilter<"Exam"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Exam"> | Date | string
   subject?: Prisma.XOR<Prisma.SubjectScalarRelationFilter, Prisma.SubjectWhereInput>
-  questions?: Prisma.QuestionListRelationFilter
-  attempts?: Prisma.ExamAttemptListRelationFilter
+  results?: Prisma.ExamResultListRelationFilter
 }
 
 export type ExamOrderByWithRelationInput = {
@@ -234,11 +233,10 @@ export type ExamOrderByWithRelationInput = {
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   totalMarks?: Prisma.SortOrder
-  isPublished?: Prisma.SortOrder
+  date?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   subject?: Prisma.SubjectOrderByWithRelationInput
-  questions?: Prisma.QuestionOrderByRelationAggregateInput
-  attempts?: Prisma.ExamAttemptOrderByRelationAggregateInput
+  results?: Prisma.ExamResultOrderByRelationAggregateInput
 }
 
 export type ExamWhereUniqueInput = Prisma.AtLeast<{
@@ -249,11 +247,10 @@ export type ExamWhereUniqueInput = Prisma.AtLeast<{
   subjectId?: Prisma.StringFilter<"Exam"> | string
   title?: Prisma.StringFilter<"Exam"> | string
   totalMarks?: Prisma.IntFilter<"Exam"> | number
-  isPublished?: Prisma.BoolFilter<"Exam"> | boolean
+  date?: Prisma.DateTimeFilter<"Exam"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Exam"> | Date | string
   subject?: Prisma.XOR<Prisma.SubjectScalarRelationFilter, Prisma.SubjectWhereInput>
-  questions?: Prisma.QuestionListRelationFilter
-  attempts?: Prisma.ExamAttemptListRelationFilter
+  results?: Prisma.ExamResultListRelationFilter
 }, "id">
 
 export type ExamOrderByWithAggregationInput = {
@@ -261,7 +258,7 @@ export type ExamOrderByWithAggregationInput = {
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   totalMarks?: Prisma.SortOrder
-  isPublished?: Prisma.SortOrder
+  date?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ExamCountOrderByAggregateInput
   _avg?: Prisma.ExamAvgOrderByAggregateInput
@@ -278,7 +275,7 @@ export type ExamScalarWhereWithAggregatesInput = {
   subjectId?: Prisma.StringWithAggregatesFilter<"Exam"> | string
   title?: Prisma.StringWithAggregatesFilter<"Exam"> | string
   totalMarks?: Prisma.IntWithAggregatesFilter<"Exam"> | number
-  isPublished?: Prisma.BoolWithAggregatesFilter<"Exam"> | boolean
+  date?: Prisma.DateTimeWithAggregatesFilter<"Exam"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Exam"> | Date | string
 }
 
@@ -286,11 +283,10 @@ export type ExamCreateInput = {
   id?: string
   title: string
   totalMarks: number
-  isPublished?: boolean
+  date?: Date | string
   createdAt?: Date | string
   subject: Prisma.SubjectCreateNestedOneWithoutExamsInput
-  questions?: Prisma.QuestionCreateNestedManyWithoutExamInput
-  attempts?: Prisma.ExamAttemptCreateNestedManyWithoutExamInput
+  results?: Prisma.ExamResultCreateNestedManyWithoutExamInput
 }
 
 export type ExamUncheckedCreateInput = {
@@ -298,21 +294,19 @@ export type ExamUncheckedCreateInput = {
   subjectId: string
   title: string
   totalMarks: number
-  isPublished?: boolean
+  date?: Date | string
   createdAt?: Date | string
-  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutExamInput
-  attempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutExamInput
+  results?: Prisma.ExamResultUncheckedCreateNestedManyWithoutExamInput
 }
 
 export type ExamUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.IntFieldUpdateOperationsInput | number
-  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subject?: Prisma.SubjectUpdateOneRequiredWithoutExamsNestedInput
-  questions?: Prisma.QuestionUpdateManyWithoutExamNestedInput
-  attempts?: Prisma.ExamAttemptUpdateManyWithoutExamNestedInput
+  results?: Prisma.ExamResultUpdateManyWithoutExamNestedInput
 }
 
 export type ExamUncheckedUpdateInput = {
@@ -320,10 +314,9 @@ export type ExamUncheckedUpdateInput = {
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.IntFieldUpdateOperationsInput | number
-  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  questions?: Prisma.QuestionUncheckedUpdateManyWithoutExamNestedInput
-  attempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutExamNestedInput
+  results?: Prisma.ExamResultUncheckedUpdateManyWithoutExamNestedInput
 }
 
 export type ExamCreateManyInput = {
@@ -331,7 +324,7 @@ export type ExamCreateManyInput = {
   subjectId: string
   title: string
   totalMarks: number
-  isPublished?: boolean
+  date?: Date | string
   createdAt?: Date | string
 }
 
@@ -339,7 +332,7 @@ export type ExamUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.IntFieldUpdateOperationsInput | number
-  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -348,7 +341,7 @@ export type ExamUncheckedUpdateManyInput = {
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.IntFieldUpdateOperationsInput | number
-  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -367,7 +360,7 @@ export type ExamCountOrderByAggregateInput = {
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   totalMarks?: Prisma.SortOrder
-  isPublished?: Prisma.SortOrder
+  date?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -380,7 +373,7 @@ export type ExamMaxOrderByAggregateInput = {
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   totalMarks?: Prisma.SortOrder
-  isPublished?: Prisma.SortOrder
+  date?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -389,7 +382,7 @@ export type ExamMinOrderByAggregateInput = {
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   totalMarks?: Prisma.SortOrder
-  isPublished?: Prisma.SortOrder
+  date?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -444,52 +437,36 @@ export type ExamUncheckedUpdateManyWithoutSubjectNestedInput = {
   deleteMany?: Prisma.ExamScalarWhereInput | Prisma.ExamScalarWhereInput[]
 }
 
-export type ExamCreateNestedOneWithoutQuestionsInput = {
-  create?: Prisma.XOR<Prisma.ExamCreateWithoutQuestionsInput, Prisma.ExamUncheckedCreateWithoutQuestionsInput>
-  connectOrCreate?: Prisma.ExamCreateOrConnectWithoutQuestionsInput
+export type ExamCreateNestedOneWithoutResultsInput = {
+  create?: Prisma.XOR<Prisma.ExamCreateWithoutResultsInput, Prisma.ExamUncheckedCreateWithoutResultsInput>
+  connectOrCreate?: Prisma.ExamCreateOrConnectWithoutResultsInput
   connect?: Prisma.ExamWhereUniqueInput
 }
 
-export type ExamUpdateOneRequiredWithoutQuestionsNestedInput = {
-  create?: Prisma.XOR<Prisma.ExamCreateWithoutQuestionsInput, Prisma.ExamUncheckedCreateWithoutQuestionsInput>
-  connectOrCreate?: Prisma.ExamCreateOrConnectWithoutQuestionsInput
-  upsert?: Prisma.ExamUpsertWithoutQuestionsInput
+export type ExamUpdateOneRequiredWithoutResultsNestedInput = {
+  create?: Prisma.XOR<Prisma.ExamCreateWithoutResultsInput, Prisma.ExamUncheckedCreateWithoutResultsInput>
+  connectOrCreate?: Prisma.ExamCreateOrConnectWithoutResultsInput
+  upsert?: Prisma.ExamUpsertWithoutResultsInput
   connect?: Prisma.ExamWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ExamUpdateToOneWithWhereWithoutQuestionsInput, Prisma.ExamUpdateWithoutQuestionsInput>, Prisma.ExamUncheckedUpdateWithoutQuestionsInput>
-}
-
-export type ExamCreateNestedOneWithoutAttemptsInput = {
-  create?: Prisma.XOR<Prisma.ExamCreateWithoutAttemptsInput, Prisma.ExamUncheckedCreateWithoutAttemptsInput>
-  connectOrCreate?: Prisma.ExamCreateOrConnectWithoutAttemptsInput
-  connect?: Prisma.ExamWhereUniqueInput
-}
-
-export type ExamUpdateOneRequiredWithoutAttemptsNestedInput = {
-  create?: Prisma.XOR<Prisma.ExamCreateWithoutAttemptsInput, Prisma.ExamUncheckedCreateWithoutAttemptsInput>
-  connectOrCreate?: Prisma.ExamCreateOrConnectWithoutAttemptsInput
-  upsert?: Prisma.ExamUpsertWithoutAttemptsInput
-  connect?: Prisma.ExamWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ExamUpdateToOneWithWhereWithoutAttemptsInput, Prisma.ExamUpdateWithoutAttemptsInput>, Prisma.ExamUncheckedUpdateWithoutAttemptsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ExamUpdateToOneWithWhereWithoutResultsInput, Prisma.ExamUpdateWithoutResultsInput>, Prisma.ExamUncheckedUpdateWithoutResultsInput>
 }
 
 export type ExamCreateWithoutSubjectInput = {
   id?: string
   title: string
   totalMarks: number
-  isPublished?: boolean
+  date?: Date | string
   createdAt?: Date | string
-  questions?: Prisma.QuestionCreateNestedManyWithoutExamInput
-  attempts?: Prisma.ExamAttemptCreateNestedManyWithoutExamInput
+  results?: Prisma.ExamResultCreateNestedManyWithoutExamInput
 }
 
 export type ExamUncheckedCreateWithoutSubjectInput = {
   id?: string
   title: string
   totalMarks: number
-  isPublished?: boolean
+  date?: Date | string
   createdAt?: Date | string
-  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutExamInput
-  attempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutExamInput
+  results?: Prisma.ExamResultUncheckedCreateNestedManyWithoutExamInput
 }
 
 export type ExamCreateOrConnectWithoutSubjectInput = {
@@ -526,127 +503,67 @@ export type ExamScalarWhereInput = {
   subjectId?: Prisma.StringFilter<"Exam"> | string
   title?: Prisma.StringFilter<"Exam"> | string
   totalMarks?: Prisma.IntFilter<"Exam"> | number
-  isPublished?: Prisma.BoolFilter<"Exam"> | boolean
+  date?: Prisma.DateTimeFilter<"Exam"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Exam"> | Date | string
 }
 
-export type ExamCreateWithoutQuestionsInput = {
+export type ExamCreateWithoutResultsInput = {
   id?: string
   title: string
   totalMarks: number
-  isPublished?: boolean
+  date?: Date | string
   createdAt?: Date | string
   subject: Prisma.SubjectCreateNestedOneWithoutExamsInput
-  attempts?: Prisma.ExamAttemptCreateNestedManyWithoutExamInput
 }
 
-export type ExamUncheckedCreateWithoutQuestionsInput = {
+export type ExamUncheckedCreateWithoutResultsInput = {
   id?: string
   subjectId: string
   title: string
   totalMarks: number
-  isPublished?: boolean
+  date?: Date | string
   createdAt?: Date | string
-  attempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutExamInput
 }
 
-export type ExamCreateOrConnectWithoutQuestionsInput = {
+export type ExamCreateOrConnectWithoutResultsInput = {
   where: Prisma.ExamWhereUniqueInput
-  create: Prisma.XOR<Prisma.ExamCreateWithoutQuestionsInput, Prisma.ExamUncheckedCreateWithoutQuestionsInput>
+  create: Prisma.XOR<Prisma.ExamCreateWithoutResultsInput, Prisma.ExamUncheckedCreateWithoutResultsInput>
 }
 
-export type ExamUpsertWithoutQuestionsInput = {
-  update: Prisma.XOR<Prisma.ExamUpdateWithoutQuestionsInput, Prisma.ExamUncheckedUpdateWithoutQuestionsInput>
-  create: Prisma.XOR<Prisma.ExamCreateWithoutQuestionsInput, Prisma.ExamUncheckedCreateWithoutQuestionsInput>
+export type ExamUpsertWithoutResultsInput = {
+  update: Prisma.XOR<Prisma.ExamUpdateWithoutResultsInput, Prisma.ExamUncheckedUpdateWithoutResultsInput>
+  create: Prisma.XOR<Prisma.ExamCreateWithoutResultsInput, Prisma.ExamUncheckedCreateWithoutResultsInput>
   where?: Prisma.ExamWhereInput
 }
 
-export type ExamUpdateToOneWithWhereWithoutQuestionsInput = {
+export type ExamUpdateToOneWithWhereWithoutResultsInput = {
   where?: Prisma.ExamWhereInput
-  data: Prisma.XOR<Prisma.ExamUpdateWithoutQuestionsInput, Prisma.ExamUncheckedUpdateWithoutQuestionsInput>
+  data: Prisma.XOR<Prisma.ExamUpdateWithoutResultsInput, Prisma.ExamUncheckedUpdateWithoutResultsInput>
 }
 
-export type ExamUpdateWithoutQuestionsInput = {
+export type ExamUpdateWithoutResultsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.IntFieldUpdateOperationsInput | number
-  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subject?: Prisma.SubjectUpdateOneRequiredWithoutExamsNestedInput
-  attempts?: Prisma.ExamAttemptUpdateManyWithoutExamNestedInput
 }
 
-export type ExamUncheckedUpdateWithoutQuestionsInput = {
+export type ExamUncheckedUpdateWithoutResultsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.IntFieldUpdateOperationsInput | number
-  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutExamNestedInput
-}
-
-export type ExamCreateWithoutAttemptsInput = {
-  id?: string
-  title: string
-  totalMarks: number
-  isPublished?: boolean
-  createdAt?: Date | string
-  subject: Prisma.SubjectCreateNestedOneWithoutExamsInput
-  questions?: Prisma.QuestionCreateNestedManyWithoutExamInput
-}
-
-export type ExamUncheckedCreateWithoutAttemptsInput = {
-  id?: string
-  subjectId: string
-  title: string
-  totalMarks: number
-  isPublished?: boolean
-  createdAt?: Date | string
-  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutExamInput
-}
-
-export type ExamCreateOrConnectWithoutAttemptsInput = {
-  where: Prisma.ExamWhereUniqueInput
-  create: Prisma.XOR<Prisma.ExamCreateWithoutAttemptsInput, Prisma.ExamUncheckedCreateWithoutAttemptsInput>
-}
-
-export type ExamUpsertWithoutAttemptsInput = {
-  update: Prisma.XOR<Prisma.ExamUpdateWithoutAttemptsInput, Prisma.ExamUncheckedUpdateWithoutAttemptsInput>
-  create: Prisma.XOR<Prisma.ExamCreateWithoutAttemptsInput, Prisma.ExamUncheckedCreateWithoutAttemptsInput>
-  where?: Prisma.ExamWhereInput
-}
-
-export type ExamUpdateToOneWithWhereWithoutAttemptsInput = {
-  where?: Prisma.ExamWhereInput
-  data: Prisma.XOR<Prisma.ExamUpdateWithoutAttemptsInput, Prisma.ExamUncheckedUpdateWithoutAttemptsInput>
-}
-
-export type ExamUpdateWithoutAttemptsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  totalMarks?: Prisma.IntFieldUpdateOperationsInput | number
-  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  subject?: Prisma.SubjectUpdateOneRequiredWithoutExamsNestedInput
-  questions?: Prisma.QuestionUpdateManyWithoutExamNestedInput
-}
-
-export type ExamUncheckedUpdateWithoutAttemptsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  subjectId?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  totalMarks?: Prisma.IntFieldUpdateOperationsInput | number
-  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  questions?: Prisma.QuestionUncheckedUpdateManyWithoutExamNestedInput
 }
 
 export type ExamCreateManySubjectInput = {
   id?: string
   title: string
   totalMarks: number
-  isPublished?: boolean
+  date?: Date | string
   createdAt?: Date | string
 }
 
@@ -654,27 +571,25 @@ export type ExamUpdateWithoutSubjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.IntFieldUpdateOperationsInput | number
-  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  questions?: Prisma.QuestionUpdateManyWithoutExamNestedInput
-  attempts?: Prisma.ExamAttemptUpdateManyWithoutExamNestedInput
+  results?: Prisma.ExamResultUpdateManyWithoutExamNestedInput
 }
 
 export type ExamUncheckedUpdateWithoutSubjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.IntFieldUpdateOperationsInput | number
-  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  questions?: Prisma.QuestionUncheckedUpdateManyWithoutExamNestedInput
-  attempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutExamNestedInput
+  results?: Prisma.ExamResultUncheckedUpdateManyWithoutExamNestedInput
 }
 
 export type ExamUncheckedUpdateManyWithoutSubjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   totalMarks?: Prisma.IntFieldUpdateOperationsInput | number
-  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -684,13 +599,11 @@ export type ExamUncheckedUpdateManyWithoutSubjectInput = {
  */
 
 export type ExamCountOutputType = {
-  questions: number
-  attempts: number
+  results: number
 }
 
 export type ExamCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  questions?: boolean | ExamCountOutputTypeCountQuestionsArgs
-  attempts?: boolean | ExamCountOutputTypeCountAttemptsArgs
+  results?: boolean | ExamCountOutputTypeCountResultsArgs
 }
 
 /**
@@ -706,15 +619,8 @@ export type ExamCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
 /**
  * ExamCountOutputType without action
  */
-export type ExamCountOutputTypeCountQuestionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.QuestionWhereInput
-}
-
-/**
- * ExamCountOutputType without action
- */
-export type ExamCountOutputTypeCountAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ExamAttemptWhereInput
+export type ExamCountOutputTypeCountResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExamResultWhereInput
 }
 
 
@@ -723,11 +629,10 @@ export type ExamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   subjectId?: boolean
   title?: boolean
   totalMarks?: boolean
-  isPublished?: boolean
+  date?: boolean
   createdAt?: boolean
   subject?: boolean | Prisma.SubjectDefaultArgs<ExtArgs>
-  questions?: boolean | Prisma.Exam$questionsArgs<ExtArgs>
-  attempts?: boolean | Prisma.Exam$attemptsArgs<ExtArgs>
+  results?: boolean | Prisma.Exam$resultsArgs<ExtArgs>
   _count?: boolean | Prisma.ExamCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["exam"]>
 
@@ -736,7 +641,7 @@ export type ExamSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   subjectId?: boolean
   title?: boolean
   totalMarks?: boolean
-  isPublished?: boolean
+  date?: boolean
   createdAt?: boolean
   subject?: boolean | Prisma.SubjectDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["exam"]>
@@ -746,7 +651,7 @@ export type ExamSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   subjectId?: boolean
   title?: boolean
   totalMarks?: boolean
-  isPublished?: boolean
+  date?: boolean
   createdAt?: boolean
   subject?: boolean | Prisma.SubjectDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["exam"]>
@@ -756,15 +661,14 @@ export type ExamSelectScalar = {
   subjectId?: boolean
   title?: boolean
   totalMarks?: boolean
-  isPublished?: boolean
+  date?: boolean
   createdAt?: boolean
 }
 
-export type ExamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subjectId" | "title" | "totalMarks" | "isPublished" | "createdAt", ExtArgs["result"]["exam"]>
+export type ExamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subjectId" | "title" | "totalMarks" | "date" | "createdAt", ExtArgs["result"]["exam"]>
 export type ExamInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subject?: boolean | Prisma.SubjectDefaultArgs<ExtArgs>
-  questions?: boolean | Prisma.Exam$questionsArgs<ExtArgs>
-  attempts?: boolean | Prisma.Exam$attemptsArgs<ExtArgs>
+  results?: boolean | Prisma.Exam$resultsArgs<ExtArgs>
   _count?: boolean | Prisma.ExamCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ExamIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -778,15 +682,14 @@ export type $ExamPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "Exam"
   objects: {
     subject: Prisma.$SubjectPayload<ExtArgs>
-    questions: Prisma.$QuestionPayload<ExtArgs>[]
-    attempts: Prisma.$ExamAttemptPayload<ExtArgs>[]
+    results: Prisma.$ExamResultPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     subjectId: string
     title: string
     totalMarks: number
-    isPublished: boolean
+    date: Date
     createdAt: Date
   }, ExtArgs["result"]["exam"]>
   composites: {}
@@ -1183,8 +1086,7 @@ readonly fields: ExamFieldRefs;
 export interface Prisma__ExamClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   subject<T extends Prisma.SubjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubjectDefaultArgs<ExtArgs>>): Prisma.Prisma__SubjectClient<runtime.Types.Result.GetResult<Prisma.$SubjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  questions<T extends Prisma.Exam$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Exam$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  attempts<T extends Prisma.Exam$attemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Exam$attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  results<T extends Prisma.Exam$resultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Exam$resultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamResultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1218,7 +1120,7 @@ export interface ExamFieldRefs {
   readonly subjectId: Prisma.FieldRef<"Exam", 'String'>
   readonly title: Prisma.FieldRef<"Exam", 'String'>
   readonly totalMarks: Prisma.FieldRef<"Exam", 'Int'>
-  readonly isPublished: Prisma.FieldRef<"Exam", 'Boolean'>
+  readonly date: Prisma.FieldRef<"Exam", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Exam", 'DateTime'>
 }
     
@@ -1621,51 +1523,27 @@ export type ExamDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Exam.questions
+ * Exam.results
  */
-export type Exam$questionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Exam$resultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Question
+   * Select specific fields to fetch from the ExamResult
    */
-  select?: Prisma.QuestionSelect<ExtArgs> | null
+  select?: Prisma.ExamResultSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Question
+   * Omit specific fields from the ExamResult
    */
-  omit?: Prisma.QuestionOmit<ExtArgs> | null
+  omit?: Prisma.ExamResultOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.QuestionInclude<ExtArgs> | null
-  where?: Prisma.QuestionWhereInput
-  orderBy?: Prisma.QuestionOrderByWithRelationInput | Prisma.QuestionOrderByWithRelationInput[]
-  cursor?: Prisma.QuestionWhereUniqueInput
+  include?: Prisma.ExamResultInclude<ExtArgs> | null
+  where?: Prisma.ExamResultWhereInput
+  orderBy?: Prisma.ExamResultOrderByWithRelationInput | Prisma.ExamResultOrderByWithRelationInput[]
+  cursor?: Prisma.ExamResultWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.QuestionScalarFieldEnum | Prisma.QuestionScalarFieldEnum[]
-}
-
-/**
- * Exam.attempts
- */
-export type Exam$attemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ExamAttempt
-   */
-  select?: Prisma.ExamAttemptSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ExamAttempt
-   */
-  omit?: Prisma.ExamAttemptOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ExamAttemptInclude<ExtArgs> | null
-  where?: Prisma.ExamAttemptWhereInput
-  orderBy?: Prisma.ExamAttemptOrderByWithRelationInput | Prisma.ExamAttemptOrderByWithRelationInput[]
-  cursor?: Prisma.ExamAttemptWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ExamAttemptScalarFieldEnum | Prisma.ExamAttemptScalarFieldEnum[]
+  distinct?: Prisma.ExamResultScalarFieldEnum | Prisma.ExamResultScalarFieldEnum[]
 }
 
 /**

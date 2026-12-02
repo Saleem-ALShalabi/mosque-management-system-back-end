@@ -29,6 +29,7 @@ export type UserMinAggregateOutputType = {
   name: string | null
   username: string | null
   email: string | null
+  phone: string | null
   passwordHash: string | null
   role: $Enums.Role | null
   isActive: boolean | null
@@ -42,6 +43,7 @@ export type UserMaxAggregateOutputType = {
   name: string | null
   username: string | null
   email: string | null
+  phone: string | null
   passwordHash: string | null
   role: $Enums.Role | null
   isActive: boolean | null
@@ -55,6 +57,7 @@ export type UserCountAggregateOutputType = {
   name: number
   username: number
   email: number
+  phone: number
   passwordHash: number
   role: number
   isActive: number
@@ -70,6 +73,7 @@ export type UserMinAggregateInputType = {
   name?: true
   username?: true
   email?: true
+  phone?: true
   passwordHash?: true
   role?: true
   isActive?: true
@@ -83,6 +87,7 @@ export type UserMaxAggregateInputType = {
   name?: true
   username?: true
   email?: true
+  phone?: true
   passwordHash?: true
   role?: true
   isActive?: true
@@ -96,6 +101,7 @@ export type UserCountAggregateInputType = {
   name?: true
   username?: true
   email?: true
+  phone?: true
   passwordHash?: true
   role?: true
   isActive?: true
@@ -182,6 +188,7 @@ export type UserGroupByOutputType = {
   name: string
   username: string
   email: string | null
+  phone: string | null
   passwordHash: string
   role: $Enums.Role
   isActive: boolean
@@ -216,18 +223,29 @@ export type UserWhereInput = {
   name?: Prisma.StringFilter<"User"> | string
   username?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringNullableFilter<"User"> | string | null
+  phone?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   isActive?: Prisma.BoolFilter<"User"> | boolean
   resetPasswordCode?: Prisma.StringNullableFilter<"User"> | string | null
   resetPasswordExpiry?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  taughtClasses?: Prisma.ClassListRelationFilter
-  childAccount?: Prisma.XOR<Prisma.ChildNullableScalarRelationFilter, Prisma.ChildWhereInput> | null
-  childrenAsParent?: Prisma.ChildListRelationFilter
-  quranRecorded?: Prisma.QuranProgressListRelationFilter
+  studentProfile?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.StudentWhereInput> | null
+  childrenAsParent?: Prisma.StudentListRelationFilter
+  managedCourses?: Prisma.CourseListRelationFilter
+  taughtHalaqat?: Prisma.HalaqaListRelationFilter
+  quranRecorded?: Prisma.QuranRecitationListRelationFilter
+  sabrExamined?: Prisma.SabrListRelationFilter
+  overridesRequested?: Prisma.SabrOverrideListRelationFilter
+  overridesDecided?: Prisma.SabrOverrideListRelationFilter
+  tracksCreated?: Prisma.RecitationTrackListRelationFilter
+  trackRecorded?: Prisma.TrackRecitationListRelationFilter
   pointsAwarded?: Prisma.PointTransactionListRelationFilter
-  subjectsTaught?: Prisma.SubjectListRelationFilter
+  examResultsEntered?: Prisma.ExamResultListRelationFilter
+  announcements?: Prisma.AnnouncementListRelationFilter
+  messagesSent?: Prisma.MessageListRelationFilter
+  messagesReceived?: Prisma.MessageListRelationFilter
+  filesUploaded?: Prisma.FileAssetListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -235,18 +253,29 @@ export type UserOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   username?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   resetPasswordCode?: Prisma.SortOrderInput | Prisma.SortOrder
   resetPasswordExpiry?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  taughtClasses?: Prisma.ClassOrderByRelationAggregateInput
-  childAccount?: Prisma.ChildOrderByWithRelationInput
-  childrenAsParent?: Prisma.ChildOrderByRelationAggregateInput
-  quranRecorded?: Prisma.QuranProgressOrderByRelationAggregateInput
+  studentProfile?: Prisma.StudentOrderByWithRelationInput
+  childrenAsParent?: Prisma.StudentOrderByRelationAggregateInput
+  managedCourses?: Prisma.CourseOrderByRelationAggregateInput
+  taughtHalaqat?: Prisma.HalaqaOrderByRelationAggregateInput
+  quranRecorded?: Prisma.QuranRecitationOrderByRelationAggregateInput
+  sabrExamined?: Prisma.SabrOrderByRelationAggregateInput
+  overridesRequested?: Prisma.SabrOverrideOrderByRelationAggregateInput
+  overridesDecided?: Prisma.SabrOverrideOrderByRelationAggregateInput
+  tracksCreated?: Prisma.RecitationTrackOrderByRelationAggregateInput
+  trackRecorded?: Prisma.TrackRecitationOrderByRelationAggregateInput
   pointsAwarded?: Prisma.PointTransactionOrderByRelationAggregateInput
-  subjectsTaught?: Prisma.SubjectOrderByRelationAggregateInput
+  examResultsEntered?: Prisma.ExamResultOrderByRelationAggregateInput
+  announcements?: Prisma.AnnouncementOrderByRelationAggregateInput
+  messagesSent?: Prisma.MessageOrderByRelationAggregateInput
+  messagesReceived?: Prisma.MessageOrderByRelationAggregateInput
+  filesUploaded?: Prisma.FileAssetOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -257,18 +286,29 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   name?: Prisma.StringFilter<"User"> | string
+  phone?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   isActive?: Prisma.BoolFilter<"User"> | boolean
   resetPasswordCode?: Prisma.StringNullableFilter<"User"> | string | null
   resetPasswordExpiry?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  taughtClasses?: Prisma.ClassListRelationFilter
-  childAccount?: Prisma.XOR<Prisma.ChildNullableScalarRelationFilter, Prisma.ChildWhereInput> | null
-  childrenAsParent?: Prisma.ChildListRelationFilter
-  quranRecorded?: Prisma.QuranProgressListRelationFilter
+  studentProfile?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.StudentWhereInput> | null
+  childrenAsParent?: Prisma.StudentListRelationFilter
+  managedCourses?: Prisma.CourseListRelationFilter
+  taughtHalaqat?: Prisma.HalaqaListRelationFilter
+  quranRecorded?: Prisma.QuranRecitationListRelationFilter
+  sabrExamined?: Prisma.SabrListRelationFilter
+  overridesRequested?: Prisma.SabrOverrideListRelationFilter
+  overridesDecided?: Prisma.SabrOverrideListRelationFilter
+  tracksCreated?: Prisma.RecitationTrackListRelationFilter
+  trackRecorded?: Prisma.TrackRecitationListRelationFilter
   pointsAwarded?: Prisma.PointTransactionListRelationFilter
-  subjectsTaught?: Prisma.SubjectListRelationFilter
+  examResultsEntered?: Prisma.ExamResultListRelationFilter
+  announcements?: Prisma.AnnouncementListRelationFilter
+  messagesSent?: Prisma.MessageListRelationFilter
+  messagesReceived?: Prisma.MessageListRelationFilter
+  filesUploaded?: Prisma.FileAssetListRelationFilter
 }, "id" | "username" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -276,6 +316,7 @@ export type UserOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   username?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -295,6 +336,7 @@ export type UserScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"User"> | string
   username?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
@@ -308,18 +350,29 @@ export type UserCreateInput = {
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
   resetPasswordCode?: string | null
   resetPasswordExpiry?: Date | string | null
   createdAt?: Date | string
-  taughtClasses?: Prisma.ClassCreateNestedManyWithoutTeacherInput
-  childAccount?: Prisma.ChildCreateNestedOneWithoutUserInput
-  childrenAsParent?: Prisma.ChildCreateNestedManyWithoutParentInput
-  quranRecorded?: Prisma.QuranProgressCreateNestedManyWithoutTeacherInput
-  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByUserInput
-  subjectsTaught?: Prisma.SubjectCreateNestedManyWithoutTeacherInput
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -327,18 +380,29 @@ export type UserUncheckedCreateInput = {
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
   resetPasswordCode?: string | null
   resetPasswordExpiry?: Date | string | null
   createdAt?: Date | string
-  taughtClasses?: Prisma.ClassUncheckedCreateNestedManyWithoutTeacherInput
-  childAccount?: Prisma.ChildUncheckedCreateNestedOneWithoutUserInput
-  childrenAsParent?: Prisma.ChildUncheckedCreateNestedManyWithoutParentInput
-  quranRecorded?: Prisma.QuranProgressUncheckedCreateNestedManyWithoutTeacherInput
-  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByUserInput
-  subjectsTaught?: Prisma.SubjectUncheckedCreateNestedManyWithoutTeacherInput
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUpdateInput = {
@@ -346,18 +410,29 @@ export type UserUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtClasses?: Prisma.ClassUpdateManyWithoutTeacherNestedInput
-  childAccount?: Prisma.ChildUpdateOneWithoutUserNestedInput
-  childrenAsParent?: Prisma.ChildUpdateManyWithoutParentNestedInput
-  quranRecorded?: Prisma.QuranProgressUpdateManyWithoutTeacherNestedInput
-  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByUserNestedInput
-  subjectsTaught?: Prisma.SubjectUpdateManyWithoutTeacherNestedInput
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -365,18 +440,29 @@ export type UserUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtClasses?: Prisma.ClassUncheckedUpdateManyWithoutTeacherNestedInput
-  childAccount?: Prisma.ChildUncheckedUpdateOneWithoutUserNestedInput
-  childrenAsParent?: Prisma.ChildUncheckedUpdateManyWithoutParentNestedInput
-  quranRecorded?: Prisma.QuranProgressUncheckedUpdateManyWithoutTeacherNestedInput
-  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByUserNestedInput
-  subjectsTaught?: Prisma.SubjectUncheckedUpdateManyWithoutTeacherNestedInput
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -384,6 +470,7 @@ export type UserCreateManyInput = {
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
@@ -397,6 +484,7 @@ export type UserUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -410,6 +498,7 @@ export type UserUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -423,6 +512,7 @@ export type UserCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -436,6 +526,7 @@ export type UserMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -449,6 +540,7 @@ export type UserMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -491,23 +583,9 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
-export type UserCreateNestedOneWithoutTaughtClassesInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutTaughtClassesInput, Prisma.UserUncheckedCreateWithoutTaughtClassesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaughtClassesInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutTaughtClassesNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutTaughtClassesInput, Prisma.UserUncheckedCreateWithoutTaughtClassesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaughtClassesInput
-  upsert?: Prisma.UserUpsertWithoutTaughtClassesInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaughtClassesInput, Prisma.UserUpdateWithoutTaughtClassesInput>, Prisma.UserUncheckedUpdateWithoutTaughtClassesInput>
-}
-
-export type UserCreateNestedOneWithoutChildAccountInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutChildAccountInput, Prisma.UserUncheckedCreateWithoutChildAccountInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChildAccountInput
+export type UserCreateNestedOneWithoutStudentProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStudentProfileInput, Prisma.UserUncheckedCreateWithoutStudentProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStudentProfileInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
@@ -517,12 +595,12 @@ export type UserCreateNestedOneWithoutChildrenAsParentInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutChildAccountNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutChildAccountInput, Prisma.UserUncheckedCreateWithoutChildAccountInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChildAccountInput
-  upsert?: Prisma.UserUpsertWithoutChildAccountInput
+export type UserUpdateOneRequiredWithoutStudentProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStudentProfileInput, Prisma.UserUncheckedCreateWithoutStudentProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStudentProfileInput
+  upsert?: Prisma.UserUpsertWithoutStudentProfileInput
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChildAccountInput, Prisma.UserUpdateWithoutChildAccountInput>, Prisma.UserUncheckedUpdateWithoutChildAccountInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStudentProfileInput, Prisma.UserUpdateWithoutStudentProfileInput>, Prisma.UserUncheckedUpdateWithoutStudentProfileInput>
 }
 
 export type UserUpdateOneWithoutChildrenAsParentNestedInput = {
@@ -535,18 +613,48 @@ export type UserUpdateOneWithoutChildrenAsParentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChildrenAsParentInput, Prisma.UserUpdateWithoutChildrenAsParentInput>, Prisma.UserUncheckedUpdateWithoutChildrenAsParentInput>
 }
 
-export type UserCreateNestedOneWithoutSubjectsTaughtInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutSubjectsTaughtInput, Prisma.UserUncheckedCreateWithoutSubjectsTaughtInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSubjectsTaughtInput
+export type UserCreateNestedOneWithoutManagedCoursesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutManagedCoursesInput, Prisma.UserUncheckedCreateWithoutManagedCoursesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutManagedCoursesInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutSubjectsTaughtNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutSubjectsTaughtInput, Prisma.UserUncheckedCreateWithoutSubjectsTaughtInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSubjectsTaughtInput
-  upsert?: Prisma.UserUpsertWithoutSubjectsTaughtInput
+export type UserUpdateOneWithoutManagedCoursesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutManagedCoursesInput, Prisma.UserUncheckedCreateWithoutManagedCoursesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutManagedCoursesInput
+  upsert?: Prisma.UserUpsertWithoutManagedCoursesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSubjectsTaughtInput, Prisma.UserUpdateWithoutSubjectsTaughtInput>, Prisma.UserUncheckedUpdateWithoutSubjectsTaughtInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutManagedCoursesInput, Prisma.UserUpdateWithoutManagedCoursesInput>, Prisma.UserUncheckedUpdateWithoutManagedCoursesInput>
+}
+
+export type UserCreateNestedOneWithoutTaughtHalaqatInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaughtHalaqatInput, Prisma.UserUncheckedCreateWithoutTaughtHalaqatInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaughtHalaqatInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTaughtHalaqatNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaughtHalaqatInput, Prisma.UserUncheckedCreateWithoutTaughtHalaqatInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaughtHalaqatInput
+  upsert?: Prisma.UserUpsertWithoutTaughtHalaqatInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaughtHalaqatInput, Prisma.UserUpdateWithoutTaughtHalaqatInput>, Prisma.UserUncheckedUpdateWithoutTaughtHalaqatInput>
+}
+
+export type UserCreateNestedOneWithoutExamResultsEnteredInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExamResultsEnteredInput, Prisma.UserUncheckedCreateWithoutExamResultsEnteredInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExamResultsEnteredInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutExamResultsEnteredNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExamResultsEnteredInput, Prisma.UserUncheckedCreateWithoutExamResultsEnteredInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExamResultsEnteredInput
+  upsert?: Prisma.UserUpsertWithoutExamResultsEnteredInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExamResultsEnteredInput, Prisma.UserUpdateWithoutExamResultsEnteredInput>, Prisma.UserUncheckedUpdateWithoutExamResultsEnteredInput>
 }
 
 export type UserCreateNestedOneWithoutQuranRecordedInput = {
@@ -563,6 +671,78 @@ export type UserUpdateOneRequiredWithoutQuranRecordedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutQuranRecordedInput, Prisma.UserUpdateWithoutQuranRecordedInput>, Prisma.UserUncheckedUpdateWithoutQuranRecordedInput>
 }
 
+export type UserCreateNestedOneWithoutSabrExaminedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSabrExaminedInput, Prisma.UserUncheckedCreateWithoutSabrExaminedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSabrExaminedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSabrExaminedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSabrExaminedInput, Prisma.UserUncheckedCreateWithoutSabrExaminedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSabrExaminedInput
+  upsert?: Prisma.UserUpsertWithoutSabrExaminedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSabrExaminedInput, Prisma.UserUpdateWithoutSabrExaminedInput>, Prisma.UserUncheckedUpdateWithoutSabrExaminedInput>
+}
+
+export type UserCreateNestedOneWithoutOverridesRequestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOverridesRequestedInput, Prisma.UserUncheckedCreateWithoutOverridesRequestedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOverridesRequestedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutOverridesDecidedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOverridesDecidedInput, Prisma.UserUncheckedCreateWithoutOverridesDecidedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOverridesDecidedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutOverridesRequestedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOverridesRequestedInput, Prisma.UserUncheckedCreateWithoutOverridesRequestedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOverridesRequestedInput
+  upsert?: Prisma.UserUpsertWithoutOverridesRequestedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOverridesRequestedInput, Prisma.UserUpdateWithoutOverridesRequestedInput>, Prisma.UserUncheckedUpdateWithoutOverridesRequestedInput>
+}
+
+export type UserUpdateOneWithoutOverridesDecidedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOverridesDecidedInput, Prisma.UserUncheckedCreateWithoutOverridesDecidedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOverridesDecidedInput
+  upsert?: Prisma.UserUpsertWithoutOverridesDecidedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOverridesDecidedInput, Prisma.UserUpdateWithoutOverridesDecidedInput>, Prisma.UserUncheckedUpdateWithoutOverridesDecidedInput>
+}
+
+export type UserCreateNestedOneWithoutTracksCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTracksCreatedInput, Prisma.UserUncheckedCreateWithoutTracksCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTracksCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTracksCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTracksCreatedInput, Prisma.UserUncheckedCreateWithoutTracksCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTracksCreatedInput
+  upsert?: Prisma.UserUpsertWithoutTracksCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTracksCreatedInput, Prisma.UserUpdateWithoutTracksCreatedInput>, Prisma.UserUncheckedUpdateWithoutTracksCreatedInput>
+}
+
+export type UserCreateNestedOneWithoutTrackRecordedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTrackRecordedInput, Prisma.UserUncheckedCreateWithoutTrackRecordedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTrackRecordedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTrackRecordedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTrackRecordedInput, Prisma.UserUncheckedCreateWithoutTrackRecordedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTrackRecordedInput
+  upsert?: Prisma.UserUpsertWithoutTrackRecordedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTrackRecordedInput, Prisma.UserUpdateWithoutTrackRecordedInput>, Prisma.UserUncheckedUpdateWithoutTrackRecordedInput>
+}
+
 export type UserCreateNestedOneWithoutPointsAwardedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutPointsAwardedInput, Prisma.UserUncheckedCreateWithoutPointsAwardedInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutPointsAwardedInput
@@ -577,133 +757,123 @@ export type UserUpdateOneRequiredWithoutPointsAwardedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPointsAwardedInput, Prisma.UserUpdateWithoutPointsAwardedInput>, Prisma.UserUncheckedUpdateWithoutPointsAwardedInput>
 }
 
-export type UserCreateWithoutTaughtClassesInput = {
+export type UserCreateNestedOneWithoutAnnouncementsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAnnouncementsInput, Prisma.UserUncheckedCreateWithoutAnnouncementsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAnnouncementsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAnnouncementsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAnnouncementsInput, Prisma.UserUncheckedCreateWithoutAnnouncementsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAnnouncementsInput
+  upsert?: Prisma.UserUpsertWithoutAnnouncementsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAnnouncementsInput, Prisma.UserUpdateWithoutAnnouncementsInput>, Prisma.UserUncheckedUpdateWithoutAnnouncementsInput>
+}
+
+export type UserCreateNestedOneWithoutMessagesSentInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMessagesSentInput, Prisma.UserUncheckedCreateWithoutMessagesSentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMessagesSentInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutMessagesReceivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMessagesReceivedInput, Prisma.UserUncheckedCreateWithoutMessagesReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMessagesReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMessagesSentNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMessagesSentInput, Prisma.UserUncheckedCreateWithoutMessagesSentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMessagesSentInput
+  upsert?: Prisma.UserUpsertWithoutMessagesSentInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMessagesSentInput, Prisma.UserUpdateWithoutMessagesSentInput>, Prisma.UserUncheckedUpdateWithoutMessagesSentInput>
+}
+
+export type UserUpdateOneRequiredWithoutMessagesReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMessagesReceivedInput, Prisma.UserUncheckedCreateWithoutMessagesReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMessagesReceivedInput
+  upsert?: Prisma.UserUpsertWithoutMessagesReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMessagesReceivedInput, Prisma.UserUpdateWithoutMessagesReceivedInput>, Prisma.UserUncheckedUpdateWithoutMessagesReceivedInput>
+}
+
+export type UserCreateNestedOneWithoutFilesUploadedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFilesUploadedInput, Prisma.UserUncheckedCreateWithoutFilesUploadedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFilesUploadedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFilesUploadedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFilesUploadedInput, Prisma.UserUncheckedCreateWithoutFilesUploadedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFilesUploadedInput
+  upsert?: Prisma.UserUpsertWithoutFilesUploadedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFilesUploadedInput, Prisma.UserUpdateWithoutFilesUploadedInput>, Prisma.UserUncheckedUpdateWithoutFilesUploadedInput>
+}
+
+export type UserCreateWithoutStudentProfileInput = {
   id?: string
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
   resetPasswordCode?: string | null
   resetPasswordExpiry?: Date | string | null
   createdAt?: Date | string
-  childAccount?: Prisma.ChildCreateNestedOneWithoutUserInput
-  childrenAsParent?: Prisma.ChildCreateNestedManyWithoutParentInput
-  quranRecorded?: Prisma.QuranProgressCreateNestedManyWithoutTeacherInput
-  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByUserInput
-  subjectsTaught?: Prisma.SubjectCreateNestedManyWithoutTeacherInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
 }
 
-export type UserUncheckedCreateWithoutTaughtClassesInput = {
+export type UserUncheckedCreateWithoutStudentProfileInput = {
   id?: string
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
   resetPasswordCode?: string | null
   resetPasswordExpiry?: Date | string | null
   createdAt?: Date | string
-  childAccount?: Prisma.ChildUncheckedCreateNestedOneWithoutUserInput
-  childrenAsParent?: Prisma.ChildUncheckedCreateNestedManyWithoutParentInput
-  quranRecorded?: Prisma.QuranProgressUncheckedCreateNestedManyWithoutTeacherInput
-  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByUserInput
-  subjectsTaught?: Prisma.SubjectUncheckedCreateNestedManyWithoutTeacherInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
-export type UserCreateOrConnectWithoutTaughtClassesInput = {
+export type UserCreateOrConnectWithoutStudentProfileInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutTaughtClassesInput, Prisma.UserUncheckedCreateWithoutTaughtClassesInput>
-}
-
-export type UserUpsertWithoutTaughtClassesInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutTaughtClassesInput, Prisma.UserUncheckedUpdateWithoutTaughtClassesInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutTaughtClassesInput, Prisma.UserUncheckedCreateWithoutTaughtClassesInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutTaughtClassesInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutTaughtClassesInput, Prisma.UserUncheckedUpdateWithoutTaughtClassesInput>
-}
-
-export type UserUpdateWithoutTaughtClassesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  childAccount?: Prisma.ChildUpdateOneWithoutUserNestedInput
-  childrenAsParent?: Prisma.ChildUpdateManyWithoutParentNestedInput
-  quranRecorded?: Prisma.QuranProgressUpdateManyWithoutTeacherNestedInput
-  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByUserNestedInput
-  subjectsTaught?: Prisma.SubjectUpdateManyWithoutTeacherNestedInput
-}
-
-export type UserUncheckedUpdateWithoutTaughtClassesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  childAccount?: Prisma.ChildUncheckedUpdateOneWithoutUserNestedInput
-  childrenAsParent?: Prisma.ChildUncheckedUpdateManyWithoutParentNestedInput
-  quranRecorded?: Prisma.QuranProgressUncheckedUpdateManyWithoutTeacherNestedInput
-  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByUserNestedInput
-  subjectsTaught?: Prisma.SubjectUncheckedUpdateManyWithoutTeacherNestedInput
-}
-
-export type UserCreateWithoutChildAccountInput = {
-  id?: string
-  name: string
-  username: string
-  email?: string | null
-  passwordHash: string
-  role: $Enums.Role
-  isActive?: boolean
-  resetPasswordCode?: string | null
-  resetPasswordExpiry?: Date | string | null
-  createdAt?: Date | string
-  taughtClasses?: Prisma.ClassCreateNestedManyWithoutTeacherInput
-  childrenAsParent?: Prisma.ChildCreateNestedManyWithoutParentInput
-  quranRecorded?: Prisma.QuranProgressCreateNestedManyWithoutTeacherInput
-  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByUserInput
-  subjectsTaught?: Prisma.SubjectCreateNestedManyWithoutTeacherInput
-}
-
-export type UserUncheckedCreateWithoutChildAccountInput = {
-  id?: string
-  name: string
-  username: string
-  email?: string | null
-  passwordHash: string
-  role: $Enums.Role
-  isActive?: boolean
-  resetPasswordCode?: string | null
-  resetPasswordExpiry?: Date | string | null
-  createdAt?: Date | string
-  taughtClasses?: Prisma.ClassUncheckedCreateNestedManyWithoutTeacherInput
-  childrenAsParent?: Prisma.ChildUncheckedCreateNestedManyWithoutParentInput
-  quranRecorded?: Prisma.QuranProgressUncheckedCreateNestedManyWithoutTeacherInput
-  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByUserInput
-  subjectsTaught?: Prisma.SubjectUncheckedCreateNestedManyWithoutTeacherInput
-}
-
-export type UserCreateOrConnectWithoutChildAccountInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutChildAccountInput, Prisma.UserUncheckedCreateWithoutChildAccountInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStudentProfileInput, Prisma.UserUncheckedCreateWithoutStudentProfileInput>
 }
 
 export type UserCreateWithoutChildrenAsParentInput = {
@@ -711,17 +881,28 @@ export type UserCreateWithoutChildrenAsParentInput = {
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
   resetPasswordCode?: string | null
   resetPasswordExpiry?: Date | string | null
   createdAt?: Date | string
-  taughtClasses?: Prisma.ClassCreateNestedManyWithoutTeacherInput
-  childAccount?: Prisma.ChildCreateNestedOneWithoutUserInput
-  quranRecorded?: Prisma.QuranProgressCreateNestedManyWithoutTeacherInput
-  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByUserInput
-  subjectsTaught?: Prisma.SubjectCreateNestedManyWithoutTeacherInput
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUncheckedCreateWithoutChildrenAsParentInput = {
@@ -729,17 +910,28 @@ export type UserUncheckedCreateWithoutChildrenAsParentInput = {
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
   resetPasswordCode?: string | null
   resetPasswordExpiry?: Date | string | null
   createdAt?: Date | string
-  taughtClasses?: Prisma.ClassUncheckedCreateNestedManyWithoutTeacherInput
-  childAccount?: Prisma.ChildUncheckedCreateNestedOneWithoutUserInput
-  quranRecorded?: Prisma.QuranProgressUncheckedCreateNestedManyWithoutTeacherInput
-  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByUserInput
-  subjectsTaught?: Prisma.SubjectUncheckedCreateNestedManyWithoutTeacherInput
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutChildrenAsParentInput = {
@@ -747,51 +939,73 @@ export type UserCreateOrConnectWithoutChildrenAsParentInput = {
   create: Prisma.XOR<Prisma.UserCreateWithoutChildrenAsParentInput, Prisma.UserUncheckedCreateWithoutChildrenAsParentInput>
 }
 
-export type UserUpsertWithoutChildAccountInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutChildAccountInput, Prisma.UserUncheckedUpdateWithoutChildAccountInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutChildAccountInput, Prisma.UserUncheckedCreateWithoutChildAccountInput>
+export type UserUpsertWithoutStudentProfileInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStudentProfileInput, Prisma.UserUncheckedUpdateWithoutStudentProfileInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStudentProfileInput, Prisma.UserUncheckedCreateWithoutStudentProfileInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutChildAccountInput = {
+export type UserUpdateToOneWithWhereWithoutStudentProfileInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutChildAccountInput, Prisma.UserUncheckedUpdateWithoutChildAccountInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStudentProfileInput, Prisma.UserUncheckedUpdateWithoutStudentProfileInput>
 }
 
-export type UserUpdateWithoutChildAccountInput = {
+export type UserUpdateWithoutStudentProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtClasses?: Prisma.ClassUpdateManyWithoutTeacherNestedInput
-  childrenAsParent?: Prisma.ChildUpdateManyWithoutParentNestedInput
-  quranRecorded?: Prisma.QuranProgressUpdateManyWithoutTeacherNestedInput
-  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByUserNestedInput
-  subjectsTaught?: Prisma.SubjectUpdateManyWithoutTeacherNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
 }
 
-export type UserUncheckedUpdateWithoutChildAccountInput = {
+export type UserUncheckedUpdateWithoutStudentProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtClasses?: Prisma.ClassUncheckedUpdateManyWithoutTeacherNestedInput
-  childrenAsParent?: Prisma.ChildUncheckedUpdateManyWithoutParentNestedInput
-  quranRecorded?: Prisma.QuranProgressUncheckedUpdateManyWithoutTeacherNestedInput
-  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByUserNestedInput
-  subjectsTaught?: Prisma.SubjectUncheckedUpdateManyWithoutTeacherNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUpsertWithoutChildrenAsParentInput = {
@@ -810,17 +1024,28 @@ export type UserUpdateWithoutChildrenAsParentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtClasses?: Prisma.ClassUpdateManyWithoutTeacherNestedInput
-  childAccount?: Prisma.ChildUpdateOneWithoutUserNestedInput
-  quranRecorded?: Prisma.QuranProgressUpdateManyWithoutTeacherNestedInput
-  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByUserNestedInput
-  subjectsTaught?: Prisma.SubjectUpdateManyWithoutTeacherNestedInput
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChildrenAsParentInput = {
@@ -828,105 +1053,424 @@ export type UserUncheckedUpdateWithoutChildrenAsParentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtClasses?: Prisma.ClassUncheckedUpdateManyWithoutTeacherNestedInput
-  childAccount?: Prisma.ChildUncheckedUpdateOneWithoutUserNestedInput
-  quranRecorded?: Prisma.QuranProgressUncheckedUpdateManyWithoutTeacherNestedInput
-  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByUserNestedInput
-  subjectsTaught?: Prisma.SubjectUncheckedUpdateManyWithoutTeacherNestedInput
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
-export type UserCreateWithoutSubjectsTaughtInput = {
+export type UserCreateWithoutManagedCoursesInput = {
   id?: string
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
   resetPasswordCode?: string | null
   resetPasswordExpiry?: Date | string | null
   createdAt?: Date | string
-  taughtClasses?: Prisma.ClassCreateNestedManyWithoutTeacherInput
-  childAccount?: Prisma.ChildCreateNestedOneWithoutUserInput
-  childrenAsParent?: Prisma.ChildCreateNestedManyWithoutParentInput
-  quranRecorded?: Prisma.QuranProgressCreateNestedManyWithoutTeacherInput
-  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByUserInput
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
 }
 
-export type UserUncheckedCreateWithoutSubjectsTaughtInput = {
+export type UserUncheckedCreateWithoutManagedCoursesInput = {
   id?: string
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
   resetPasswordCode?: string | null
   resetPasswordExpiry?: Date | string | null
   createdAt?: Date | string
-  taughtClasses?: Prisma.ClassUncheckedCreateNestedManyWithoutTeacherInput
-  childAccount?: Prisma.ChildUncheckedCreateNestedOneWithoutUserInput
-  childrenAsParent?: Prisma.ChildUncheckedCreateNestedManyWithoutParentInput
-  quranRecorded?: Prisma.QuranProgressUncheckedCreateNestedManyWithoutTeacherInput
-  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByUserInput
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
-export type UserCreateOrConnectWithoutSubjectsTaughtInput = {
+export type UserCreateOrConnectWithoutManagedCoursesInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutSubjectsTaughtInput, Prisma.UserUncheckedCreateWithoutSubjectsTaughtInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutManagedCoursesInput, Prisma.UserUncheckedCreateWithoutManagedCoursesInput>
 }
 
-export type UserUpsertWithoutSubjectsTaughtInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutSubjectsTaughtInput, Prisma.UserUncheckedUpdateWithoutSubjectsTaughtInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutSubjectsTaughtInput, Prisma.UserUncheckedCreateWithoutSubjectsTaughtInput>
+export type UserUpsertWithoutManagedCoursesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutManagedCoursesInput, Prisma.UserUncheckedUpdateWithoutManagedCoursesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutManagedCoursesInput, Prisma.UserUncheckedCreateWithoutManagedCoursesInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutSubjectsTaughtInput = {
+export type UserUpdateToOneWithWhereWithoutManagedCoursesInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutSubjectsTaughtInput, Prisma.UserUncheckedUpdateWithoutSubjectsTaughtInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutManagedCoursesInput, Prisma.UserUncheckedUpdateWithoutManagedCoursesInput>
 }
 
-export type UserUpdateWithoutSubjectsTaughtInput = {
+export type UserUpdateWithoutManagedCoursesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtClasses?: Prisma.ClassUpdateManyWithoutTeacherNestedInput
-  childAccount?: Prisma.ChildUpdateOneWithoutUserNestedInput
-  childrenAsParent?: Prisma.ChildUpdateManyWithoutParentNestedInput
-  quranRecorded?: Prisma.QuranProgressUpdateManyWithoutTeacherNestedInput
-  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByUserNestedInput
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
 }
 
-export type UserUncheckedUpdateWithoutSubjectsTaughtInput = {
+export type UserUncheckedUpdateWithoutManagedCoursesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtClasses?: Prisma.ClassUncheckedUpdateManyWithoutTeacherNestedInput
-  childAccount?: Prisma.ChildUncheckedUpdateOneWithoutUserNestedInput
-  childrenAsParent?: Prisma.ChildUncheckedUpdateManyWithoutParentNestedInput
-  quranRecorded?: Prisma.QuranProgressUncheckedUpdateManyWithoutTeacherNestedInput
-  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByUserNestedInput
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutTaughtHalaqatInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutTaughtHalaqatInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutTaughtHalaqatInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaughtHalaqatInput, Prisma.UserUncheckedCreateWithoutTaughtHalaqatInput>
+}
+
+export type UserUpsertWithoutTaughtHalaqatInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTaughtHalaqatInput, Prisma.UserUncheckedUpdateWithoutTaughtHalaqatInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaughtHalaqatInput, Prisma.UserUncheckedCreateWithoutTaughtHalaqatInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTaughtHalaqatInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTaughtHalaqatInput, Prisma.UserUncheckedUpdateWithoutTaughtHalaqatInput>
+}
+
+export type UserUpdateWithoutTaughtHalaqatInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTaughtHalaqatInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutExamResultsEnteredInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutExamResultsEnteredInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutExamResultsEnteredInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutExamResultsEnteredInput, Prisma.UserUncheckedCreateWithoutExamResultsEnteredInput>
+}
+
+export type UserUpsertWithoutExamResultsEnteredInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutExamResultsEnteredInput, Prisma.UserUncheckedUpdateWithoutExamResultsEnteredInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutExamResultsEnteredInput, Prisma.UserUncheckedCreateWithoutExamResultsEnteredInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutExamResultsEnteredInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutExamResultsEnteredInput, Prisma.UserUncheckedUpdateWithoutExamResultsEnteredInput>
+}
+
+export type UserUpdateWithoutExamResultsEnteredInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutExamResultsEnteredInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutQuranRecordedInput = {
@@ -934,17 +1478,28 @@ export type UserCreateWithoutQuranRecordedInput = {
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
   resetPasswordCode?: string | null
   resetPasswordExpiry?: Date | string | null
   createdAt?: Date | string
-  taughtClasses?: Prisma.ClassCreateNestedManyWithoutTeacherInput
-  childAccount?: Prisma.ChildCreateNestedOneWithoutUserInput
-  childrenAsParent?: Prisma.ChildCreateNestedManyWithoutParentInput
-  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByUserInput
-  subjectsTaught?: Prisma.SubjectCreateNestedManyWithoutTeacherInput
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUncheckedCreateWithoutQuranRecordedInput = {
@@ -952,17 +1507,28 @@ export type UserUncheckedCreateWithoutQuranRecordedInput = {
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
   resetPasswordCode?: string | null
   resetPasswordExpiry?: Date | string | null
   createdAt?: Date | string
-  taughtClasses?: Prisma.ClassUncheckedCreateNestedManyWithoutTeacherInput
-  childAccount?: Prisma.ChildUncheckedCreateNestedOneWithoutUserInput
-  childrenAsParent?: Prisma.ChildUncheckedCreateNestedManyWithoutParentInput
-  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByUserInput
-  subjectsTaught?: Prisma.SubjectUncheckedCreateNestedManyWithoutTeacherInput
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutQuranRecordedInput = {
@@ -986,17 +1552,28 @@ export type UserUpdateWithoutQuranRecordedInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtClasses?: Prisma.ClassUpdateManyWithoutTeacherNestedInput
-  childAccount?: Prisma.ChildUpdateOneWithoutUserNestedInput
-  childrenAsParent?: Prisma.ChildUpdateManyWithoutParentNestedInput
-  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByUserNestedInput
-  subjectsTaught?: Prisma.SubjectUpdateManyWithoutTeacherNestedInput
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuranRecordedInput = {
@@ -1004,17 +1581,688 @@ export type UserUncheckedUpdateWithoutQuranRecordedInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtClasses?: Prisma.ClassUncheckedUpdateManyWithoutTeacherNestedInput
-  childAccount?: Prisma.ChildUncheckedUpdateOneWithoutUserNestedInput
-  childrenAsParent?: Prisma.ChildUncheckedUpdateManyWithoutParentNestedInput
-  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByUserNestedInput
-  subjectsTaught?: Prisma.SubjectUncheckedUpdateManyWithoutTeacherNestedInput
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutSabrExaminedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutSabrExaminedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutSabrExaminedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSabrExaminedInput, Prisma.UserUncheckedCreateWithoutSabrExaminedInput>
+}
+
+export type UserUpsertWithoutSabrExaminedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSabrExaminedInput, Prisma.UserUncheckedUpdateWithoutSabrExaminedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSabrExaminedInput, Prisma.UserUncheckedCreateWithoutSabrExaminedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSabrExaminedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSabrExaminedInput, Prisma.UserUncheckedUpdateWithoutSabrExaminedInput>
+}
+
+export type UserUpdateWithoutSabrExaminedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSabrExaminedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutOverridesRequestedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutOverridesRequestedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutOverridesRequestedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOverridesRequestedInput, Prisma.UserUncheckedCreateWithoutOverridesRequestedInput>
+}
+
+export type UserCreateWithoutOverridesDecidedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutOverridesDecidedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutOverridesDecidedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOverridesDecidedInput, Prisma.UserUncheckedCreateWithoutOverridesDecidedInput>
+}
+
+export type UserUpsertWithoutOverridesRequestedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOverridesRequestedInput, Prisma.UserUncheckedUpdateWithoutOverridesRequestedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOverridesRequestedInput, Prisma.UserUncheckedCreateWithoutOverridesRequestedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOverridesRequestedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOverridesRequestedInput, Prisma.UserUncheckedUpdateWithoutOverridesRequestedInput>
+}
+
+export type UserUpdateWithoutOverridesRequestedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOverridesRequestedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUpsertWithoutOverridesDecidedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOverridesDecidedInput, Prisma.UserUncheckedUpdateWithoutOverridesDecidedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOverridesDecidedInput, Prisma.UserUncheckedCreateWithoutOverridesDecidedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOverridesDecidedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOverridesDecidedInput, Prisma.UserUncheckedUpdateWithoutOverridesDecidedInput>
+}
+
+export type UserUpdateWithoutOverridesDecidedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOverridesDecidedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutTracksCreatedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutTracksCreatedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutTracksCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTracksCreatedInput, Prisma.UserUncheckedCreateWithoutTracksCreatedInput>
+}
+
+export type UserUpsertWithoutTracksCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTracksCreatedInput, Prisma.UserUncheckedUpdateWithoutTracksCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTracksCreatedInput, Prisma.UserUncheckedCreateWithoutTracksCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTracksCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTracksCreatedInput, Prisma.UserUncheckedUpdateWithoutTracksCreatedInput>
+}
+
+export type UserUpdateWithoutTracksCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTracksCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutTrackRecordedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutTrackRecordedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutTrackRecordedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTrackRecordedInput, Prisma.UserUncheckedCreateWithoutTrackRecordedInput>
+}
+
+export type UserUpsertWithoutTrackRecordedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTrackRecordedInput, Prisma.UserUncheckedUpdateWithoutTrackRecordedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTrackRecordedInput, Prisma.UserUncheckedCreateWithoutTrackRecordedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTrackRecordedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTrackRecordedInput, Prisma.UserUncheckedUpdateWithoutTrackRecordedInput>
+}
+
+export type UserUpdateWithoutTrackRecordedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTrackRecordedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutPointsAwardedInput = {
@@ -1022,17 +2270,28 @@ export type UserCreateWithoutPointsAwardedInput = {
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
   resetPasswordCode?: string | null
   resetPasswordExpiry?: Date | string | null
   createdAt?: Date | string
-  taughtClasses?: Prisma.ClassCreateNestedManyWithoutTeacherInput
-  childAccount?: Prisma.ChildCreateNestedOneWithoutUserInput
-  childrenAsParent?: Prisma.ChildCreateNestedManyWithoutParentInput
-  quranRecorded?: Prisma.QuranProgressCreateNestedManyWithoutTeacherInput
-  subjectsTaught?: Prisma.SubjectCreateNestedManyWithoutTeacherInput
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUncheckedCreateWithoutPointsAwardedInput = {
@@ -1040,17 +2299,28 @@ export type UserUncheckedCreateWithoutPointsAwardedInput = {
   name: string
   username: string
   email?: string | null
+  phone?: string | null
   passwordHash: string
   role: $Enums.Role
   isActive?: boolean
   resetPasswordCode?: string | null
   resetPasswordExpiry?: Date | string | null
   createdAt?: Date | string
-  taughtClasses?: Prisma.ClassUncheckedCreateNestedManyWithoutTeacherInput
-  childAccount?: Prisma.ChildUncheckedCreateNestedOneWithoutUserInput
-  childrenAsParent?: Prisma.ChildUncheckedCreateNestedManyWithoutParentInput
-  quranRecorded?: Prisma.QuranProgressUncheckedCreateNestedManyWithoutTeacherInput
-  subjectsTaught?: Prisma.SubjectUncheckedCreateNestedManyWithoutTeacherInput
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutPointsAwardedInput = {
@@ -1074,17 +2344,28 @@ export type UserUpdateWithoutPointsAwardedInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtClasses?: Prisma.ClassUpdateManyWithoutTeacherNestedInput
-  childAccount?: Prisma.ChildUpdateOneWithoutUserNestedInput
-  childrenAsParent?: Prisma.ChildUpdateManyWithoutParentNestedInput
-  quranRecorded?: Prisma.QuranProgressUpdateManyWithoutTeacherNestedInput
-  subjectsTaught?: Prisma.SubjectUpdateManyWithoutTeacherNestedInput
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPointsAwardedInput = {
@@ -1092,17 +2373,556 @@ export type UserUncheckedUpdateWithoutPointsAwardedInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtClasses?: Prisma.ClassUncheckedUpdateManyWithoutTeacherNestedInput
-  childAccount?: Prisma.ChildUncheckedUpdateOneWithoutUserNestedInput
-  childrenAsParent?: Prisma.ChildUncheckedUpdateManyWithoutParentNestedInput
-  quranRecorded?: Prisma.QuranProgressUncheckedUpdateManyWithoutTeacherNestedInput
-  subjectsTaught?: Prisma.SubjectUncheckedUpdateManyWithoutTeacherNestedInput
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutAnnouncementsInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutAnnouncementsInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutAnnouncementsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAnnouncementsInput, Prisma.UserUncheckedCreateWithoutAnnouncementsInput>
+}
+
+export type UserUpsertWithoutAnnouncementsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAnnouncementsInput, Prisma.UserUncheckedUpdateWithoutAnnouncementsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAnnouncementsInput, Prisma.UserUncheckedCreateWithoutAnnouncementsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAnnouncementsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAnnouncementsInput, Prisma.UserUncheckedUpdateWithoutAnnouncementsInput>
+}
+
+export type UserUpdateWithoutAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutMessagesSentInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutMessagesSentInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutMessagesSentInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMessagesSentInput, Prisma.UserUncheckedCreateWithoutMessagesSentInput>
+}
+
+export type UserCreateWithoutMessagesReceivedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  filesUploaded?: Prisma.FileAssetCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutMessagesReceivedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  filesUploaded?: Prisma.FileAssetUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutMessagesReceivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMessagesReceivedInput, Prisma.UserUncheckedCreateWithoutMessagesReceivedInput>
+}
+
+export type UserUpsertWithoutMessagesSentInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMessagesSentInput, Prisma.UserUncheckedUpdateWithoutMessagesSentInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMessagesSentInput, Prisma.UserUncheckedCreateWithoutMessagesSentInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMessagesSentInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMessagesSentInput, Prisma.UserUncheckedUpdateWithoutMessagesSentInput>
+}
+
+export type UserUpdateWithoutMessagesSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMessagesSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUpsertWithoutMessagesReceivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMessagesReceivedInput, Prisma.UserUncheckedUpdateWithoutMessagesReceivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMessagesReceivedInput, Prisma.UserUncheckedCreateWithoutMessagesReceivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMessagesReceivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMessagesReceivedInput, Prisma.UserUncheckedUpdateWithoutMessagesReceivedInput>
+}
+
+export type UserUpdateWithoutMessagesReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  filesUploaded?: Prisma.FileAssetUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMessagesReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  filesUploaded?: Prisma.FileAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutFilesUploadedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+}
+
+export type UserUncheckedCreateWithoutFilesUploadedInput = {
+  id?: string
+  name: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  resetPasswordCode?: string | null
+  resetPasswordExpiry?: Date | string | null
+  createdAt?: Date | string
+  studentProfile?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  childrenAsParent?: Prisma.StudentUncheckedCreateNestedManyWithoutParentInput
+  managedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutManagerInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedCreateNestedManyWithoutTeacherInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  sabrExamined?: Prisma.SabrUncheckedCreateNestedManyWithoutExaminerInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutRequestedByInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedCreateNestedManyWithoutDecidedByInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedCreateNestedManyWithoutCreatedByInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedCreateNestedManyWithoutTeacherInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput
+  examResultsEntered?: Prisma.ExamResultUncheckedCreateNestedManyWithoutEnteredByInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+  messagesSent?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  messagesReceived?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+}
+
+export type UserCreateOrConnectWithoutFilesUploadedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFilesUploadedInput, Prisma.UserUncheckedCreateWithoutFilesUploadedInput>
+}
+
+export type UserUpsertWithoutFilesUploadedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFilesUploadedInput, Prisma.UserUncheckedUpdateWithoutFilesUploadedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFilesUploadedInput, Prisma.UserUncheckedCreateWithoutFilesUploadedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFilesUploadedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFilesUploadedInput, Prisma.UserUncheckedUpdateWithoutFilesUploadedInput>
+}
+
+export type UserUpdateWithoutFilesUploadedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFilesUploadedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  resetPasswordCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  childrenAsParent?: Prisma.StudentUncheckedUpdateManyWithoutParentNestedInput
+  managedCourses?: Prisma.CourseUncheckedUpdateManyWithoutManagerNestedInput
+  taughtHalaqat?: Prisma.HalaqaUncheckedUpdateManyWithoutTeacherNestedInput
+  quranRecorded?: Prisma.QuranRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  sabrExamined?: Prisma.SabrUncheckedUpdateManyWithoutExaminerNestedInput
+  overridesRequested?: Prisma.SabrOverrideUncheckedUpdateManyWithoutRequestedByNestedInput
+  overridesDecided?: Prisma.SabrOverrideUncheckedUpdateManyWithoutDecidedByNestedInput
+  tracksCreated?: Prisma.RecitationTrackUncheckedUpdateManyWithoutCreatedByNestedInput
+  trackRecorded?: Prisma.TrackRecitationUncheckedUpdateManyWithoutTeacherNestedInput
+  pointsAwarded?: Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput
+  examResultsEntered?: Prisma.ExamResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+  messagesSent?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  messagesReceived?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
 }
 
 
@@ -1111,19 +2931,39 @@ export type UserUncheckedUpdateWithoutPointsAwardedInput = {
  */
 
 export type UserCountOutputType = {
-  taughtClasses: number
   childrenAsParent: number
+  managedCourses: number
+  taughtHalaqat: number
   quranRecorded: number
+  sabrExamined: number
+  overridesRequested: number
+  overridesDecided: number
+  tracksCreated: number
+  trackRecorded: number
   pointsAwarded: number
-  subjectsTaught: number
+  examResultsEntered: number
+  announcements: number
+  messagesSent: number
+  messagesReceived: number
+  filesUploaded: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  taughtClasses?: boolean | UserCountOutputTypeCountTaughtClassesArgs
   childrenAsParent?: boolean | UserCountOutputTypeCountChildrenAsParentArgs
+  managedCourses?: boolean | UserCountOutputTypeCountManagedCoursesArgs
+  taughtHalaqat?: boolean | UserCountOutputTypeCountTaughtHalaqatArgs
   quranRecorded?: boolean | UserCountOutputTypeCountQuranRecordedArgs
+  sabrExamined?: boolean | UserCountOutputTypeCountSabrExaminedArgs
+  overridesRequested?: boolean | UserCountOutputTypeCountOverridesRequestedArgs
+  overridesDecided?: boolean | UserCountOutputTypeCountOverridesDecidedArgs
+  tracksCreated?: boolean | UserCountOutputTypeCountTracksCreatedArgs
+  trackRecorded?: boolean | UserCountOutputTypeCountTrackRecordedArgs
   pointsAwarded?: boolean | UserCountOutputTypeCountPointsAwardedArgs
-  subjectsTaught?: boolean | UserCountOutputTypeCountSubjectsTaughtArgs
+  examResultsEntered?: boolean | UserCountOutputTypeCountExamResultsEnteredArgs
+  announcements?: boolean | UserCountOutputTypeCountAnnouncementsArgs
+  messagesSent?: boolean | UserCountOutputTypeCountMessagesSentArgs
+  messagesReceived?: boolean | UserCountOutputTypeCountMessagesReceivedArgs
+  filesUploaded?: boolean | UserCountOutputTypeCountFilesUploadedArgs
 }
 
 /**
@@ -1139,22 +2979,64 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountTaughtClassesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ClassWhereInput
+export type UserCountOutputTypeCountChildrenAsParentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentWhereInput
 }
 
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountChildrenAsParentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ChildWhereInput
+export type UserCountOutputTypeCountManagedCoursesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CourseWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTaughtHalaqatArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HalaqaWhereInput
 }
 
 /**
  * UserCountOutputType without action
  */
 export type UserCountOutputTypeCountQuranRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.QuranProgressWhereInput
+  where?: Prisma.QuranRecitationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSabrExaminedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SabrWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOverridesRequestedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SabrOverrideWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOverridesDecidedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SabrOverrideWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTracksCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecitationTrackWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTrackRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TrackRecitationWhereInput
 }
 
 /**
@@ -1167,8 +3049,36 @@ export type UserCountOutputTypeCountPointsAwardedArgs<ExtArgs extends runtime.Ty
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountSubjectsTaughtArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SubjectWhereInput
+export type UserCountOutputTypeCountExamResultsEnteredArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExamResultWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAnnouncementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AnnouncementWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMessagesSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MessageWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMessagesReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MessageWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFilesUploadedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FileAssetWhereInput
 }
 
 
@@ -1177,18 +3087,29 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   name?: boolean
   username?: boolean
   email?: boolean
+  phone?: boolean
   passwordHash?: boolean
   role?: boolean
   isActive?: boolean
   resetPasswordCode?: boolean
   resetPasswordExpiry?: boolean
   createdAt?: boolean
-  taughtClasses?: boolean | Prisma.User$taughtClassesArgs<ExtArgs>
-  childAccount?: boolean | Prisma.User$childAccountArgs<ExtArgs>
+  studentProfile?: boolean | Prisma.User$studentProfileArgs<ExtArgs>
   childrenAsParent?: boolean | Prisma.User$childrenAsParentArgs<ExtArgs>
+  managedCourses?: boolean | Prisma.User$managedCoursesArgs<ExtArgs>
+  taughtHalaqat?: boolean | Prisma.User$taughtHalaqatArgs<ExtArgs>
   quranRecorded?: boolean | Prisma.User$quranRecordedArgs<ExtArgs>
+  sabrExamined?: boolean | Prisma.User$sabrExaminedArgs<ExtArgs>
+  overridesRequested?: boolean | Prisma.User$overridesRequestedArgs<ExtArgs>
+  overridesDecided?: boolean | Prisma.User$overridesDecidedArgs<ExtArgs>
+  tracksCreated?: boolean | Prisma.User$tracksCreatedArgs<ExtArgs>
+  trackRecorded?: boolean | Prisma.User$trackRecordedArgs<ExtArgs>
   pointsAwarded?: boolean | Prisma.User$pointsAwardedArgs<ExtArgs>
-  subjectsTaught?: boolean | Prisma.User$subjectsTaughtArgs<ExtArgs>
+  examResultsEntered?: boolean | Prisma.User$examResultsEnteredArgs<ExtArgs>
+  announcements?: boolean | Prisma.User$announcementsArgs<ExtArgs>
+  messagesSent?: boolean | Prisma.User$messagesSentArgs<ExtArgs>
+  messagesReceived?: boolean | Prisma.User$messagesReceivedArgs<ExtArgs>
+  filesUploaded?: boolean | Prisma.User$filesUploadedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1197,6 +3118,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   username?: boolean
   email?: boolean
+  phone?: boolean
   passwordHash?: boolean
   role?: boolean
   isActive?: boolean
@@ -1210,6 +3132,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   username?: boolean
   email?: boolean
+  phone?: boolean
   passwordHash?: boolean
   role?: boolean
   isActive?: boolean
@@ -1223,6 +3146,7 @@ export type UserSelectScalar = {
   name?: boolean
   username?: boolean
   email?: boolean
+  phone?: boolean
   passwordHash?: boolean
   role?: boolean
   isActive?: boolean
@@ -1231,14 +3155,24 @@ export type UserSelectScalar = {
   createdAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "email" | "passwordHash" | "role" | "isActive" | "resetPasswordCode" | "resetPasswordExpiry" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "email" | "phone" | "passwordHash" | "role" | "isActive" | "resetPasswordCode" | "resetPasswordExpiry" | "createdAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  taughtClasses?: boolean | Prisma.User$taughtClassesArgs<ExtArgs>
-  childAccount?: boolean | Prisma.User$childAccountArgs<ExtArgs>
+  studentProfile?: boolean | Prisma.User$studentProfileArgs<ExtArgs>
   childrenAsParent?: boolean | Prisma.User$childrenAsParentArgs<ExtArgs>
+  managedCourses?: boolean | Prisma.User$managedCoursesArgs<ExtArgs>
+  taughtHalaqat?: boolean | Prisma.User$taughtHalaqatArgs<ExtArgs>
   quranRecorded?: boolean | Prisma.User$quranRecordedArgs<ExtArgs>
+  sabrExamined?: boolean | Prisma.User$sabrExaminedArgs<ExtArgs>
+  overridesRequested?: boolean | Prisma.User$overridesRequestedArgs<ExtArgs>
+  overridesDecided?: boolean | Prisma.User$overridesDecidedArgs<ExtArgs>
+  tracksCreated?: boolean | Prisma.User$tracksCreatedArgs<ExtArgs>
+  trackRecorded?: boolean | Prisma.User$trackRecordedArgs<ExtArgs>
   pointsAwarded?: boolean | Prisma.User$pointsAwardedArgs<ExtArgs>
-  subjectsTaught?: boolean | Prisma.User$subjectsTaughtArgs<ExtArgs>
+  examResultsEntered?: boolean | Prisma.User$examResultsEnteredArgs<ExtArgs>
+  announcements?: boolean | Prisma.User$announcementsArgs<ExtArgs>
+  messagesSent?: boolean | Prisma.User$messagesSentArgs<ExtArgs>
+  messagesReceived?: boolean | Prisma.User$messagesReceivedArgs<ExtArgs>
+  filesUploaded?: boolean | Prisma.User$filesUploadedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1247,18 +3181,29 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
-    taughtClasses: Prisma.$ClassPayload<ExtArgs>[]
-    childAccount: Prisma.$ChildPayload<ExtArgs> | null
-    childrenAsParent: Prisma.$ChildPayload<ExtArgs>[]
-    quranRecorded: Prisma.$QuranProgressPayload<ExtArgs>[]
+    studentProfile: Prisma.$StudentPayload<ExtArgs> | null
+    childrenAsParent: Prisma.$StudentPayload<ExtArgs>[]
+    managedCourses: Prisma.$CoursePayload<ExtArgs>[]
+    taughtHalaqat: Prisma.$HalaqaPayload<ExtArgs>[]
+    quranRecorded: Prisma.$QuranRecitationPayload<ExtArgs>[]
+    sabrExamined: Prisma.$SabrPayload<ExtArgs>[]
+    overridesRequested: Prisma.$SabrOverridePayload<ExtArgs>[]
+    overridesDecided: Prisma.$SabrOverridePayload<ExtArgs>[]
+    tracksCreated: Prisma.$RecitationTrackPayload<ExtArgs>[]
+    trackRecorded: Prisma.$TrackRecitationPayload<ExtArgs>[]
     pointsAwarded: Prisma.$PointTransactionPayload<ExtArgs>[]
-    subjectsTaught: Prisma.$SubjectPayload<ExtArgs>[]
+    examResultsEntered: Prisma.$ExamResultPayload<ExtArgs>[]
+    announcements: Prisma.$AnnouncementPayload<ExtArgs>[]
+    messagesSent: Prisma.$MessagePayload<ExtArgs>[]
+    messagesReceived: Prisma.$MessagePayload<ExtArgs>[]
+    filesUploaded: Prisma.$FileAssetPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
     username: string
     email: string | null
+    phone: string | null
     passwordHash: string
     role: $Enums.Role
     isActive: boolean
@@ -1659,12 +3604,22 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  taughtClasses<T extends Prisma.User$taughtClassesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taughtClassesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  childAccount<T extends Prisma.User$childAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$childAccountArgs<ExtArgs>>): Prisma.Prisma__ChildClient<runtime.Types.Result.GetResult<Prisma.$ChildPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  childrenAsParent<T extends Prisma.User$childrenAsParentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$childrenAsParentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  quranRecorded<T extends Prisma.User$quranRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$quranRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuranProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  studentProfile<T extends Prisma.User$studentProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studentProfileArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  childrenAsParent<T extends Prisma.User$childrenAsParentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$childrenAsParentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  managedCourses<T extends Prisma.User$managedCoursesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$managedCoursesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  taughtHalaqat<T extends Prisma.User$taughtHalaqatArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taughtHalaqatArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HalaqaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  quranRecorded<T extends Prisma.User$quranRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$quranRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuranRecitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sabrExamined<T extends Prisma.User$sabrExaminedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sabrExaminedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SabrPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  overridesRequested<T extends Prisma.User$overridesRequestedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$overridesRequestedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SabrOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  overridesDecided<T extends Prisma.User$overridesDecidedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$overridesDecidedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SabrOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tracksCreated<T extends Prisma.User$tracksCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tracksCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecitationTrackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  trackRecorded<T extends Prisma.User$trackRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$trackRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrackRecitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pointsAwarded<T extends Prisma.User$pointsAwardedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pointsAwardedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PointTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  subjectsTaught<T extends Prisma.User$subjectsTaughtArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$subjectsTaughtArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  examResultsEntered<T extends Prisma.User$examResultsEnteredArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$examResultsEnteredArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamResultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  announcements<T extends Prisma.User$announcementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$announcementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  messagesSent<T extends Prisma.User$messagesSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$messagesSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  messagesReceived<T extends Prisma.User$messagesReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$messagesReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  filesUploaded<T extends Prisma.User$filesUploadedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$filesUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FileAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1698,6 +3653,7 @@ export interface UserFieldRefs {
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly username: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
+  readonly phone: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'Role'>
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
@@ -2097,46 +4053,22 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * User.taughtClasses
+ * User.studentProfile
  */
-export type User$taughtClassesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$studentProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Class
+   * Select specific fields to fetch from the Student
    */
-  select?: Prisma.ClassSelect<ExtArgs> | null
+  select?: Prisma.StudentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Class
+   * Omit specific fields from the Student
    */
-  omit?: Prisma.ClassOmit<ExtArgs> | null
+  omit?: Prisma.StudentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ClassInclude<ExtArgs> | null
-  where?: Prisma.ClassWhereInput
-  orderBy?: Prisma.ClassOrderByWithRelationInput | Prisma.ClassOrderByWithRelationInput[]
-  cursor?: Prisma.ClassWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ClassScalarFieldEnum | Prisma.ClassScalarFieldEnum[]
-}
-
-/**
- * User.childAccount
- */
-export type User$childAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Child
-   */
-  select?: Prisma.ChildSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Child
-   */
-  omit?: Prisma.ChildOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ChildInclude<ExtArgs> | null
-  where?: Prisma.ChildWhereInput
+  include?: Prisma.StudentInclude<ExtArgs> | null
+  where?: Prisma.StudentWhereInput
 }
 
 /**
@@ -2144,23 +4076,71 @@ export type User$childAccountArgs<ExtArgs extends runtime.Types.Extensions.Inter
  */
 export type User$childrenAsParentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Child
+   * Select specific fields to fetch from the Student
    */
-  select?: Prisma.ChildSelect<ExtArgs> | null
+  select?: Prisma.StudentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Child
+   * Omit specific fields from the Student
    */
-  omit?: Prisma.ChildOmit<ExtArgs> | null
+  omit?: Prisma.StudentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ChildInclude<ExtArgs> | null
-  where?: Prisma.ChildWhereInput
-  orderBy?: Prisma.ChildOrderByWithRelationInput | Prisma.ChildOrderByWithRelationInput[]
-  cursor?: Prisma.ChildWhereUniqueInput
+  include?: Prisma.StudentInclude<ExtArgs> | null
+  where?: Prisma.StudentWhereInput
+  orderBy?: Prisma.StudentOrderByWithRelationInput | Prisma.StudentOrderByWithRelationInput[]
+  cursor?: Prisma.StudentWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ChildScalarFieldEnum | Prisma.ChildScalarFieldEnum[]
+  distinct?: Prisma.StudentScalarFieldEnum | Prisma.StudentScalarFieldEnum[]
+}
+
+/**
+ * User.managedCourses
+ */
+export type User$managedCoursesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Course
+   */
+  select?: Prisma.CourseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Course
+   */
+  omit?: Prisma.CourseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseInclude<ExtArgs> | null
+  where?: Prisma.CourseWhereInput
+  orderBy?: Prisma.CourseOrderByWithRelationInput | Prisma.CourseOrderByWithRelationInput[]
+  cursor?: Prisma.CourseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CourseScalarFieldEnum | Prisma.CourseScalarFieldEnum[]
+}
+
+/**
+ * User.taughtHalaqat
+ */
+export type User$taughtHalaqatArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Halaqa
+   */
+  select?: Prisma.HalaqaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Halaqa
+   */
+  omit?: Prisma.HalaqaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HalaqaInclude<ExtArgs> | null
+  where?: Prisma.HalaqaWhereInput
+  orderBy?: Prisma.HalaqaOrderByWithRelationInput | Prisma.HalaqaOrderByWithRelationInput[]
+  cursor?: Prisma.HalaqaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HalaqaScalarFieldEnum | Prisma.HalaqaScalarFieldEnum[]
 }
 
 /**
@@ -2168,23 +4148,143 @@ export type User$childrenAsParentArgs<ExtArgs extends runtime.Types.Extensions.I
  */
 export type User$quranRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the QuranProgress
+   * Select specific fields to fetch from the QuranRecitation
    */
-  select?: Prisma.QuranProgressSelect<ExtArgs> | null
+  select?: Prisma.QuranRecitationSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the QuranProgress
+   * Omit specific fields from the QuranRecitation
    */
-  omit?: Prisma.QuranProgressOmit<ExtArgs> | null
+  omit?: Prisma.QuranRecitationOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.QuranProgressInclude<ExtArgs> | null
-  where?: Prisma.QuranProgressWhereInput
-  orderBy?: Prisma.QuranProgressOrderByWithRelationInput | Prisma.QuranProgressOrderByWithRelationInput[]
-  cursor?: Prisma.QuranProgressWhereUniqueInput
+  include?: Prisma.QuranRecitationInclude<ExtArgs> | null
+  where?: Prisma.QuranRecitationWhereInput
+  orderBy?: Prisma.QuranRecitationOrderByWithRelationInput | Prisma.QuranRecitationOrderByWithRelationInput[]
+  cursor?: Prisma.QuranRecitationWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.QuranProgressScalarFieldEnum | Prisma.QuranProgressScalarFieldEnum[]
+  distinct?: Prisma.QuranRecitationScalarFieldEnum | Prisma.QuranRecitationScalarFieldEnum[]
+}
+
+/**
+ * User.sabrExamined
+ */
+export type User$sabrExaminedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Sabr
+   */
+  select?: Prisma.SabrSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Sabr
+   */
+  omit?: Prisma.SabrOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SabrInclude<ExtArgs> | null
+  where?: Prisma.SabrWhereInput
+  orderBy?: Prisma.SabrOrderByWithRelationInput | Prisma.SabrOrderByWithRelationInput[]
+  cursor?: Prisma.SabrWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SabrScalarFieldEnum | Prisma.SabrScalarFieldEnum[]
+}
+
+/**
+ * User.overridesRequested
+ */
+export type User$overridesRequestedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SabrOverride
+   */
+  select?: Prisma.SabrOverrideSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SabrOverride
+   */
+  omit?: Prisma.SabrOverrideOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SabrOverrideInclude<ExtArgs> | null
+  where?: Prisma.SabrOverrideWhereInput
+  orderBy?: Prisma.SabrOverrideOrderByWithRelationInput | Prisma.SabrOverrideOrderByWithRelationInput[]
+  cursor?: Prisma.SabrOverrideWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SabrOverrideScalarFieldEnum | Prisma.SabrOverrideScalarFieldEnum[]
+}
+
+/**
+ * User.overridesDecided
+ */
+export type User$overridesDecidedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SabrOverride
+   */
+  select?: Prisma.SabrOverrideSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SabrOverride
+   */
+  omit?: Prisma.SabrOverrideOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SabrOverrideInclude<ExtArgs> | null
+  where?: Prisma.SabrOverrideWhereInput
+  orderBy?: Prisma.SabrOverrideOrderByWithRelationInput | Prisma.SabrOverrideOrderByWithRelationInput[]
+  cursor?: Prisma.SabrOverrideWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SabrOverrideScalarFieldEnum | Prisma.SabrOverrideScalarFieldEnum[]
+}
+
+/**
+ * User.tracksCreated
+ */
+export type User$tracksCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RecitationTrack
+   */
+  select?: Prisma.RecitationTrackSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RecitationTrack
+   */
+  omit?: Prisma.RecitationTrackOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecitationTrackInclude<ExtArgs> | null
+  where?: Prisma.RecitationTrackWhereInput
+  orderBy?: Prisma.RecitationTrackOrderByWithRelationInput | Prisma.RecitationTrackOrderByWithRelationInput[]
+  cursor?: Prisma.RecitationTrackWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecitationTrackScalarFieldEnum | Prisma.RecitationTrackScalarFieldEnum[]
+}
+
+/**
+ * User.trackRecorded
+ */
+export type User$trackRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrackRecitation
+   */
+  select?: Prisma.TrackRecitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrackRecitation
+   */
+  omit?: Prisma.TrackRecitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrackRecitationInclude<ExtArgs> | null
+  where?: Prisma.TrackRecitationWhereInput
+  orderBy?: Prisma.TrackRecitationOrderByWithRelationInput | Prisma.TrackRecitationOrderByWithRelationInput[]
+  cursor?: Prisma.TrackRecitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TrackRecitationScalarFieldEnum | Prisma.TrackRecitationScalarFieldEnum[]
 }
 
 /**
@@ -2212,27 +4312,123 @@ export type User$pointsAwardedArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * User.subjectsTaught
+ * User.examResultsEntered
  */
-export type User$subjectsTaughtArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$examResultsEnteredArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Subject
+   * Select specific fields to fetch from the ExamResult
    */
-  select?: Prisma.SubjectSelect<ExtArgs> | null
+  select?: Prisma.ExamResultSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Subject
+   * Omit specific fields from the ExamResult
    */
-  omit?: Prisma.SubjectOmit<ExtArgs> | null
+  omit?: Prisma.ExamResultOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.SubjectInclude<ExtArgs> | null
-  where?: Prisma.SubjectWhereInput
-  orderBy?: Prisma.SubjectOrderByWithRelationInput | Prisma.SubjectOrderByWithRelationInput[]
-  cursor?: Prisma.SubjectWhereUniqueInput
+  include?: Prisma.ExamResultInclude<ExtArgs> | null
+  where?: Prisma.ExamResultWhereInput
+  orderBy?: Prisma.ExamResultOrderByWithRelationInput | Prisma.ExamResultOrderByWithRelationInput[]
+  cursor?: Prisma.ExamResultWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.SubjectScalarFieldEnum | Prisma.SubjectScalarFieldEnum[]
+  distinct?: Prisma.ExamResultScalarFieldEnum | Prisma.ExamResultScalarFieldEnum[]
+}
+
+/**
+ * User.announcements
+ */
+export type User$announcementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Announcement
+   */
+  select?: Prisma.AnnouncementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Announcement
+   */
+  omit?: Prisma.AnnouncementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AnnouncementInclude<ExtArgs> | null
+  where?: Prisma.AnnouncementWhereInput
+  orderBy?: Prisma.AnnouncementOrderByWithRelationInput | Prisma.AnnouncementOrderByWithRelationInput[]
+  cursor?: Prisma.AnnouncementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AnnouncementScalarFieldEnum | Prisma.AnnouncementScalarFieldEnum[]
+}
+
+/**
+ * User.messagesSent
+ */
+export type User$messagesSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Message
+   */
+  select?: Prisma.MessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Message
+   */
+  omit?: Prisma.MessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MessageInclude<ExtArgs> | null
+  where?: Prisma.MessageWhereInput
+  orderBy?: Prisma.MessageOrderByWithRelationInput | Prisma.MessageOrderByWithRelationInput[]
+  cursor?: Prisma.MessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MessageScalarFieldEnum | Prisma.MessageScalarFieldEnum[]
+}
+
+/**
+ * User.messagesReceived
+ */
+export type User$messagesReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Message
+   */
+  select?: Prisma.MessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Message
+   */
+  omit?: Prisma.MessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MessageInclude<ExtArgs> | null
+  where?: Prisma.MessageWhereInput
+  orderBy?: Prisma.MessageOrderByWithRelationInput | Prisma.MessageOrderByWithRelationInput[]
+  cursor?: Prisma.MessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MessageScalarFieldEnum | Prisma.MessageScalarFieldEnum[]
+}
+
+/**
+ * User.filesUploaded
+ */
+export type User$filesUploadedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FileAsset
+   */
+  select?: Prisma.FileAssetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FileAsset
+   */
+  omit?: Prisma.FileAssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FileAssetInclude<ExtArgs> | null
+  where?: Prisma.FileAssetWhereInput
+  orderBy?: Prisma.FileAssetOrderByWithRelationInput | Prisma.FileAssetOrderByWithRelationInput[]
+  cursor?: Prisma.FileAssetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FileAssetScalarFieldEnum | Prisma.FileAssetScalarFieldEnum[]
 }
 
 /**

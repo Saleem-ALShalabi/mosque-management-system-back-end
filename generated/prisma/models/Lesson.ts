@@ -38,10 +38,10 @@ export type LessonMinAggregateOutputType = {
   id: string | null
   subjectId: string | null
   title: string | null
-  pdfUrl: string | null
   order: number | null
-  isVisible: boolean | null
-  qrCode: string | null
+  scheduledAt: Date | null
+  fileId: string | null
+  isPublished: boolean | null
   createdAt: Date | null
 }
 
@@ -49,10 +49,10 @@ export type LessonMaxAggregateOutputType = {
   id: string | null
   subjectId: string | null
   title: string | null
-  pdfUrl: string | null
   order: number | null
-  isVisible: boolean | null
-  qrCode: string | null
+  scheduledAt: Date | null
+  fileId: string | null
+  isPublished: boolean | null
   createdAt: Date | null
 }
 
@@ -60,10 +60,10 @@ export type LessonCountAggregateOutputType = {
   id: number
   subjectId: number
   title: number
-  pdfUrl: number
   order: number
-  isVisible: number
-  qrCode: number
+  scheduledAt: number
+  fileId: number
+  isPublished: number
   createdAt: number
   _all: number
 }
@@ -81,10 +81,10 @@ export type LessonMinAggregateInputType = {
   id?: true
   subjectId?: true
   title?: true
-  pdfUrl?: true
   order?: true
-  isVisible?: true
-  qrCode?: true
+  scheduledAt?: true
+  fileId?: true
+  isPublished?: true
   createdAt?: true
 }
 
@@ -92,10 +92,10 @@ export type LessonMaxAggregateInputType = {
   id?: true
   subjectId?: true
   title?: true
-  pdfUrl?: true
   order?: true
-  isVisible?: true
-  qrCode?: true
+  scheduledAt?: true
+  fileId?: true
+  isPublished?: true
   createdAt?: true
 }
 
@@ -103,10 +103,10 @@ export type LessonCountAggregateInputType = {
   id?: true
   subjectId?: true
   title?: true
-  pdfUrl?: true
   order?: true
-  isVisible?: true
-  qrCode?: true
+  scheduledAt?: true
+  fileId?: true
+  isPublished?: true
   createdAt?: true
   _all?: true
 }
@@ -201,10 +201,10 @@ export type LessonGroupByOutputType = {
   id: string
   subjectId: string
   title: string
-  pdfUrl: string
   order: number
-  isVisible: boolean
-  qrCode: string | null
+  scheduledAt: Date | null
+  fileId: string | null
+  isPublished: boolean
   createdAt: Date
   _count: LessonCountAggregateOutputType | null
   _avg: LessonAvgAggregateOutputType | null
@@ -235,26 +235,28 @@ export type LessonWhereInput = {
   id?: Prisma.StringFilter<"Lesson"> | string
   subjectId?: Prisma.StringFilter<"Lesson"> | string
   title?: Prisma.StringFilter<"Lesson"> | string
-  pdfUrl?: Prisma.StringFilter<"Lesson"> | string
   order?: Prisma.IntFilter<"Lesson"> | number
-  isVisible?: Prisma.BoolFilter<"Lesson"> | boolean
-  qrCode?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  scheduledAt?: Prisma.DateTimeNullableFilter<"Lesson"> | Date | string | null
+  fileId?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  isPublished?: Prisma.BoolFilter<"Lesson"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
   subject?: Prisma.XOR<Prisma.SubjectScalarRelationFilter, Prisma.SubjectWhereInput>
-  attendances?: Prisma.AttendanceListRelationFilter
+  file?: Prisma.XOR<Prisma.FileAssetNullableScalarRelationFilter, Prisma.FileAssetWhereInput> | null
+  sessions?: Prisma.SessionListRelationFilter
 }
 
 export type LessonOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  pdfUrl?: Prisma.SortOrder
   order?: Prisma.SortOrder
-  isVisible?: Prisma.SortOrder
-  qrCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  fileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   subject?: Prisma.SubjectOrderByWithRelationInput
-  attendances?: Prisma.AttendanceOrderByRelationAggregateInput
+  file?: Prisma.FileAssetOrderByWithRelationInput
+  sessions?: Prisma.SessionOrderByRelationAggregateInput
 }
 
 export type LessonWhereUniqueInput = Prisma.AtLeast<{
@@ -264,23 +266,24 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.LessonWhereInput | Prisma.LessonWhereInput[]
   subjectId?: Prisma.StringFilter<"Lesson"> | string
   title?: Prisma.StringFilter<"Lesson"> | string
-  pdfUrl?: Prisma.StringFilter<"Lesson"> | string
   order?: Prisma.IntFilter<"Lesson"> | number
-  isVisible?: Prisma.BoolFilter<"Lesson"> | boolean
-  qrCode?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  scheduledAt?: Prisma.DateTimeNullableFilter<"Lesson"> | Date | string | null
+  fileId?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  isPublished?: Prisma.BoolFilter<"Lesson"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
   subject?: Prisma.XOR<Prisma.SubjectScalarRelationFilter, Prisma.SubjectWhereInput>
-  attendances?: Prisma.AttendanceListRelationFilter
+  file?: Prisma.XOR<Prisma.FileAssetNullableScalarRelationFilter, Prisma.FileAssetWhereInput> | null
+  sessions?: Prisma.SessionListRelationFilter
 }, "id">
 
 export type LessonOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  pdfUrl?: Prisma.SortOrder
   order?: Prisma.SortOrder
-  isVisible?: Prisma.SortOrder
-  qrCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  fileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.LessonCountOrderByAggregateInput
   _avg?: Prisma.LessonAvgOrderByAggregateInput
@@ -296,79 +299,78 @@ export type LessonScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Lesson"> | string
   subjectId?: Prisma.StringWithAggregatesFilter<"Lesson"> | string
   title?: Prisma.StringWithAggregatesFilter<"Lesson"> | string
-  pdfUrl?: Prisma.StringWithAggregatesFilter<"Lesson"> | string
   order?: Prisma.IntWithAggregatesFilter<"Lesson"> | number
-  isVisible?: Prisma.BoolWithAggregatesFilter<"Lesson"> | boolean
-  qrCode?: Prisma.StringNullableWithAggregatesFilter<"Lesson"> | string | null
+  scheduledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lesson"> | Date | string | null
+  fileId?: Prisma.StringNullableWithAggregatesFilter<"Lesson"> | string | null
+  isPublished?: Prisma.BoolWithAggregatesFilter<"Lesson"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Lesson"> | Date | string
 }
 
 export type LessonCreateInput = {
   id?: string
   title: string
-  pdfUrl: string
   order: number
-  isVisible?: boolean
-  qrCode?: string | null
+  scheduledAt?: Date | string | null
+  isPublished?: boolean
   createdAt?: Date | string
   subject: Prisma.SubjectCreateNestedOneWithoutLessonsInput
-  attendances?: Prisma.AttendanceCreateNestedManyWithoutLessonInput
+  file?: Prisma.FileAssetCreateNestedOneWithoutLessonsInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateInput = {
   id?: string
   subjectId: string
   title: string
-  pdfUrl: string
   order: number
-  isVisible?: boolean
-  qrCode?: string | null
+  scheduledAt?: Date | string | null
+  fileId?: string | null
+  isPublished?: boolean
   createdAt?: Date | string
-  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutLessonInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  pdfUrl?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
-  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  qrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subject?: Prisma.SubjectUpdateOneRequiredWithoutLessonsNestedInput
-  attendances?: Prisma.AttendanceUpdateManyWithoutLessonNestedInput
+  file?: Prisma.FileAssetUpdateOneWithoutLessonsNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  pdfUrl?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
-  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  qrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutLessonNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateManyInput = {
   id?: string
   subjectId: string
   title: string
-  pdfUrl: string
   order: number
-  isVisible?: boolean
-  qrCode?: string | null
+  scheduledAt?: Date | string | null
+  fileId?: string | null
+  isPublished?: boolean
   createdAt?: Date | string
 }
 
 export type LessonUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  pdfUrl?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
-  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  qrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -376,10 +378,10 @@ export type LessonUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  pdfUrl?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
-  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  qrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -393,19 +395,14 @@ export type LessonOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type LessonScalarRelationFilter = {
-  is?: Prisma.LessonWhereInput
-  isNot?: Prisma.LessonWhereInput
-}
-
 export type LessonCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  pdfUrl?: Prisma.SortOrder
   order?: Prisma.SortOrder
-  isVisible?: Prisma.SortOrder
-  qrCode?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrder
+  fileId?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -417,10 +414,10 @@ export type LessonMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  pdfUrl?: Prisma.SortOrder
   order?: Prisma.SortOrder
-  isVisible?: Prisma.SortOrder
-  qrCode?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrder
+  fileId?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -428,15 +425,20 @@ export type LessonMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  pdfUrl?: Prisma.SortOrder
   order?: Prisma.SortOrder
-  isVisible?: Prisma.SortOrder
-  qrCode?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrder
+  fileId?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type LessonSumOrderByAggregateInput = {
   order?: Prisma.SortOrder
+}
+
+export type LessonNullableScalarRelationFilter = {
+  is?: Prisma.LessonWhereInput | null
+  isNot?: Prisma.LessonWhereInput | null
 }
 
 export type LessonCreateNestedManyWithoutSubjectInput = {
@@ -481,40 +483,84 @@ export type LessonUncheckedUpdateManyWithoutSubjectNestedInput = {
   deleteMany?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[]
 }
 
-export type LessonCreateNestedOneWithoutAttendancesInput = {
-  create?: Prisma.XOR<Prisma.LessonCreateWithoutAttendancesInput, Prisma.LessonUncheckedCreateWithoutAttendancesInput>
-  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutAttendancesInput
+export type LessonCreateNestedOneWithoutSessionsInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutSessionsInput, Prisma.LessonUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutSessionsInput
   connect?: Prisma.LessonWhereUniqueInput
 }
 
-export type LessonUpdateOneRequiredWithoutAttendancesNestedInput = {
-  create?: Prisma.XOR<Prisma.LessonCreateWithoutAttendancesInput, Prisma.LessonUncheckedCreateWithoutAttendancesInput>
-  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutAttendancesInput
-  upsert?: Prisma.LessonUpsertWithoutAttendancesInput
+export type LessonUpdateOneWithoutSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutSessionsInput, Prisma.LessonUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutSessionsInput
+  upsert?: Prisma.LessonUpsertWithoutSessionsInput
+  disconnect?: Prisma.LessonWhereInput | boolean
+  delete?: Prisma.LessonWhereInput | boolean
   connect?: Prisma.LessonWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutAttendancesInput, Prisma.LessonUpdateWithoutAttendancesInput>, Prisma.LessonUncheckedUpdateWithoutAttendancesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutSessionsInput, Prisma.LessonUpdateWithoutSessionsInput>, Prisma.LessonUncheckedUpdateWithoutSessionsInput>
+}
+
+export type LessonCreateNestedManyWithoutFileInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutFileInput, Prisma.LessonUncheckedCreateWithoutFileInput> | Prisma.LessonCreateWithoutFileInput[] | Prisma.LessonUncheckedCreateWithoutFileInput[]
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutFileInput | Prisma.LessonCreateOrConnectWithoutFileInput[]
+  createMany?: Prisma.LessonCreateManyFileInputEnvelope
+  connect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+}
+
+export type LessonUncheckedCreateNestedManyWithoutFileInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutFileInput, Prisma.LessonUncheckedCreateWithoutFileInput> | Prisma.LessonCreateWithoutFileInput[] | Prisma.LessonUncheckedCreateWithoutFileInput[]
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutFileInput | Prisma.LessonCreateOrConnectWithoutFileInput[]
+  createMany?: Prisma.LessonCreateManyFileInputEnvelope
+  connect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+}
+
+export type LessonUpdateManyWithoutFileNestedInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutFileInput, Prisma.LessonUncheckedCreateWithoutFileInput> | Prisma.LessonCreateWithoutFileInput[] | Prisma.LessonUncheckedCreateWithoutFileInput[]
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutFileInput | Prisma.LessonCreateOrConnectWithoutFileInput[]
+  upsert?: Prisma.LessonUpsertWithWhereUniqueWithoutFileInput | Prisma.LessonUpsertWithWhereUniqueWithoutFileInput[]
+  createMany?: Prisma.LessonCreateManyFileInputEnvelope
+  set?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  disconnect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  delete?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  connect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  update?: Prisma.LessonUpdateWithWhereUniqueWithoutFileInput | Prisma.LessonUpdateWithWhereUniqueWithoutFileInput[]
+  updateMany?: Prisma.LessonUpdateManyWithWhereWithoutFileInput | Prisma.LessonUpdateManyWithWhereWithoutFileInput[]
+  deleteMany?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[]
+}
+
+export type LessonUncheckedUpdateManyWithoutFileNestedInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutFileInput, Prisma.LessonUncheckedCreateWithoutFileInput> | Prisma.LessonCreateWithoutFileInput[] | Prisma.LessonUncheckedCreateWithoutFileInput[]
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutFileInput | Prisma.LessonCreateOrConnectWithoutFileInput[]
+  upsert?: Prisma.LessonUpsertWithWhereUniqueWithoutFileInput | Prisma.LessonUpsertWithWhereUniqueWithoutFileInput[]
+  createMany?: Prisma.LessonCreateManyFileInputEnvelope
+  set?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  disconnect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  delete?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  connect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  update?: Prisma.LessonUpdateWithWhereUniqueWithoutFileInput | Prisma.LessonUpdateWithWhereUniqueWithoutFileInput[]
+  updateMany?: Prisma.LessonUpdateManyWithWhereWithoutFileInput | Prisma.LessonUpdateManyWithWhereWithoutFileInput[]
+  deleteMany?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[]
 }
 
 export type LessonCreateWithoutSubjectInput = {
   id?: string
   title: string
-  pdfUrl: string
   order: number
-  isVisible?: boolean
-  qrCode?: string | null
+  scheduledAt?: Date | string | null
+  isPublished?: boolean
   createdAt?: Date | string
-  attendances?: Prisma.AttendanceCreateNestedManyWithoutLessonInput
+  file?: Prisma.FileAssetCreateNestedOneWithoutLessonsInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutSubjectInput = {
   id?: string
   title: string
-  pdfUrl: string
   order: number
-  isVisible?: boolean
-  qrCode?: string | null
+  scheduledAt?: Date | string | null
+  fileId?: string | null
+  isPublished?: boolean
   createdAt?: Date | string
-  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutLessonInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutSubjectInput = {
@@ -550,112 +596,202 @@ export type LessonScalarWhereInput = {
   id?: Prisma.StringFilter<"Lesson"> | string
   subjectId?: Prisma.StringFilter<"Lesson"> | string
   title?: Prisma.StringFilter<"Lesson"> | string
-  pdfUrl?: Prisma.StringFilter<"Lesson"> | string
   order?: Prisma.IntFilter<"Lesson"> | number
-  isVisible?: Prisma.BoolFilter<"Lesson"> | boolean
-  qrCode?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  scheduledAt?: Prisma.DateTimeNullableFilter<"Lesson"> | Date | string | null
+  fileId?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  isPublished?: Prisma.BoolFilter<"Lesson"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
 }
 
-export type LessonCreateWithoutAttendancesInput = {
+export type LessonCreateWithoutSessionsInput = {
   id?: string
   title: string
-  pdfUrl: string
   order: number
-  isVisible?: boolean
-  qrCode?: string | null
+  scheduledAt?: Date | string | null
+  isPublished?: boolean
   createdAt?: Date | string
   subject: Prisma.SubjectCreateNestedOneWithoutLessonsInput
+  file?: Prisma.FileAssetCreateNestedOneWithoutLessonsInput
 }
 
-export type LessonUncheckedCreateWithoutAttendancesInput = {
+export type LessonUncheckedCreateWithoutSessionsInput = {
   id?: string
   subjectId: string
   title: string
-  pdfUrl: string
   order: number
-  isVisible?: boolean
-  qrCode?: string | null
+  scheduledAt?: Date | string | null
+  fileId?: string | null
+  isPublished?: boolean
   createdAt?: Date | string
 }
 
-export type LessonCreateOrConnectWithoutAttendancesInput = {
+export type LessonCreateOrConnectWithoutSessionsInput = {
   where: Prisma.LessonWhereUniqueInput
-  create: Prisma.XOR<Prisma.LessonCreateWithoutAttendancesInput, Prisma.LessonUncheckedCreateWithoutAttendancesInput>
+  create: Prisma.XOR<Prisma.LessonCreateWithoutSessionsInput, Prisma.LessonUncheckedCreateWithoutSessionsInput>
 }
 
-export type LessonUpsertWithoutAttendancesInput = {
-  update: Prisma.XOR<Prisma.LessonUpdateWithoutAttendancesInput, Prisma.LessonUncheckedUpdateWithoutAttendancesInput>
-  create: Prisma.XOR<Prisma.LessonCreateWithoutAttendancesInput, Prisma.LessonUncheckedCreateWithoutAttendancesInput>
+export type LessonUpsertWithoutSessionsInput = {
+  update: Prisma.XOR<Prisma.LessonUpdateWithoutSessionsInput, Prisma.LessonUncheckedUpdateWithoutSessionsInput>
+  create: Prisma.XOR<Prisma.LessonCreateWithoutSessionsInput, Prisma.LessonUncheckedCreateWithoutSessionsInput>
   where?: Prisma.LessonWhereInput
 }
 
-export type LessonUpdateToOneWithWhereWithoutAttendancesInput = {
+export type LessonUpdateToOneWithWhereWithoutSessionsInput = {
   where?: Prisma.LessonWhereInput
-  data: Prisma.XOR<Prisma.LessonUpdateWithoutAttendancesInput, Prisma.LessonUncheckedUpdateWithoutAttendancesInput>
+  data: Prisma.XOR<Prisma.LessonUpdateWithoutSessionsInput, Prisma.LessonUncheckedUpdateWithoutSessionsInput>
 }
 
-export type LessonUpdateWithoutAttendancesInput = {
+export type LessonUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  pdfUrl?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
-  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  qrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subject?: Prisma.SubjectUpdateOneRequiredWithoutLessonsNestedInput
+  file?: Prisma.FileAssetUpdateOneWithoutLessonsNestedInput
 }
 
-export type LessonUncheckedUpdateWithoutAttendancesInput = {
+export type LessonUncheckedUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  pdfUrl?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
-  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  qrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type LessonCreateWithoutFileInput = {
+  id?: string
+  title: string
+  order: number
+  scheduledAt?: Date | string | null
+  isPublished?: boolean
+  createdAt?: Date | string
+  subject: Prisma.SubjectCreateNestedOneWithoutLessonsInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutLessonInput
+}
+
+export type LessonUncheckedCreateWithoutFileInput = {
+  id?: string
+  subjectId: string
+  title: string
+  order: number
+  scheduledAt?: Date | string | null
+  isPublished?: boolean
+  createdAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutLessonInput
+}
+
+export type LessonCreateOrConnectWithoutFileInput = {
+  where: Prisma.LessonWhereUniqueInput
+  create: Prisma.XOR<Prisma.LessonCreateWithoutFileInput, Prisma.LessonUncheckedCreateWithoutFileInput>
+}
+
+export type LessonCreateManyFileInputEnvelope = {
+  data: Prisma.LessonCreateManyFileInput | Prisma.LessonCreateManyFileInput[]
+  skipDuplicates?: boolean
+}
+
+export type LessonUpsertWithWhereUniqueWithoutFileInput = {
+  where: Prisma.LessonWhereUniqueInput
+  update: Prisma.XOR<Prisma.LessonUpdateWithoutFileInput, Prisma.LessonUncheckedUpdateWithoutFileInput>
+  create: Prisma.XOR<Prisma.LessonCreateWithoutFileInput, Prisma.LessonUncheckedCreateWithoutFileInput>
+}
+
+export type LessonUpdateWithWhereUniqueWithoutFileInput = {
+  where: Prisma.LessonWhereUniqueInput
+  data: Prisma.XOR<Prisma.LessonUpdateWithoutFileInput, Prisma.LessonUncheckedUpdateWithoutFileInput>
+}
+
+export type LessonUpdateManyWithWhereWithoutFileInput = {
+  where: Prisma.LessonScalarWhereInput
+  data: Prisma.XOR<Prisma.LessonUpdateManyMutationInput, Prisma.LessonUncheckedUpdateManyWithoutFileInput>
 }
 
 export type LessonCreateManySubjectInput = {
   id?: string
   title: string
-  pdfUrl: string
   order: number
-  isVisible?: boolean
-  qrCode?: string | null
+  scheduledAt?: Date | string | null
+  fileId?: string | null
+  isPublished?: boolean
   createdAt?: Date | string
 }
 
 export type LessonUpdateWithoutSubjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  pdfUrl?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
-  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  qrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attendances?: Prisma.AttendanceUpdateManyWithoutLessonNestedInput
+  file?: Prisma.FileAssetUpdateOneWithoutLessonsNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutSubjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  pdfUrl?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
-  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  qrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutLessonNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateManyWithoutSubjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  pdfUrl?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
-  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  qrCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type LessonCreateManyFileInput = {
+  id?: string
+  subjectId: string
+  title: string
+  order: number
+  scheduledAt?: Date | string | null
+  isPublished?: boolean
+  createdAt?: Date | string
+}
+
+export type LessonUpdateWithoutFileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subject?: Prisma.SubjectUpdateOneRequiredWithoutLessonsNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutLessonNestedInput
+}
+
+export type LessonUncheckedUpdateWithoutFileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutLessonNestedInput
+}
+
+export type LessonUncheckedUpdateManyWithoutFileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -665,11 +801,11 @@ export type LessonUncheckedUpdateManyWithoutSubjectInput = {
  */
 
 export type LessonCountOutputType = {
-  attendances: number
+  sessions: number
 }
 
 export type LessonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  attendances?: boolean | LessonCountOutputTypeCountAttendancesArgs
+  sessions?: boolean | LessonCountOutputTypeCountSessionsArgs
 }
 
 /**
@@ -685,8 +821,8 @@ export type LessonCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
 /**
  * LessonCountOutputType without action
  */
-export type LessonCountOutputTypeCountAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AttendanceWhereInput
+export type LessonCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SessionWhereInput
 }
 
 
@@ -694,13 +830,14 @@ export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   subjectId?: boolean
   title?: boolean
-  pdfUrl?: boolean
   order?: boolean
-  isVisible?: boolean
-  qrCode?: boolean
+  scheduledAt?: boolean
+  fileId?: boolean
+  isPublished?: boolean
   createdAt?: boolean
   subject?: boolean | Prisma.SubjectDefaultArgs<ExtArgs>
-  attendances?: boolean | Prisma.Lesson$attendancesArgs<ExtArgs>
+  file?: boolean | Prisma.Lesson$fileArgs<ExtArgs>
+  sessions?: boolean | Prisma.Lesson$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
@@ -708,64 +845,70 @@ export type LessonSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   subjectId?: boolean
   title?: boolean
-  pdfUrl?: boolean
   order?: boolean
-  isVisible?: boolean
-  qrCode?: boolean
+  scheduledAt?: boolean
+  fileId?: boolean
+  isPublished?: boolean
   createdAt?: boolean
   subject?: boolean | Prisma.SubjectDefaultArgs<ExtArgs>
+  file?: boolean | Prisma.Lesson$fileArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
 export type LessonSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   subjectId?: boolean
   title?: boolean
-  pdfUrl?: boolean
   order?: boolean
-  isVisible?: boolean
-  qrCode?: boolean
+  scheduledAt?: boolean
+  fileId?: boolean
+  isPublished?: boolean
   createdAt?: boolean
   subject?: boolean | Prisma.SubjectDefaultArgs<ExtArgs>
+  file?: boolean | Prisma.Lesson$fileArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
 export type LessonSelectScalar = {
   id?: boolean
   subjectId?: boolean
   title?: boolean
-  pdfUrl?: boolean
   order?: boolean
-  isVisible?: boolean
-  qrCode?: boolean
+  scheduledAt?: boolean
+  fileId?: boolean
+  isPublished?: boolean
   createdAt?: boolean
 }
 
-export type LessonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subjectId" | "title" | "pdfUrl" | "order" | "isVisible" | "qrCode" | "createdAt", ExtArgs["result"]["lesson"]>
+export type LessonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subjectId" | "title" | "order" | "scheduledAt" | "fileId" | "isPublished" | "createdAt", ExtArgs["result"]["lesson"]>
 export type LessonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subject?: boolean | Prisma.SubjectDefaultArgs<ExtArgs>
-  attendances?: boolean | Prisma.Lesson$attendancesArgs<ExtArgs>
+  file?: boolean | Prisma.Lesson$fileArgs<ExtArgs>
+  sessions?: boolean | Prisma.Lesson$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LessonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subject?: boolean | Prisma.SubjectDefaultArgs<ExtArgs>
+  file?: boolean | Prisma.Lesson$fileArgs<ExtArgs>
 }
 export type LessonIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subject?: boolean | Prisma.SubjectDefaultArgs<ExtArgs>
+  file?: boolean | Prisma.Lesson$fileArgs<ExtArgs>
 }
 
 export type $LessonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Lesson"
   objects: {
     subject: Prisma.$SubjectPayload<ExtArgs>
-    attendances: Prisma.$AttendancePayload<ExtArgs>[]
+    file: Prisma.$FileAssetPayload<ExtArgs> | null
+    sessions: Prisma.$SessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     subjectId: string
     title: string
-    pdfUrl: string
     order: number
-    isVisible: boolean
-    qrCode: string | null
+    scheduledAt: Date | null
+    fileId: string | null
+    isPublished: boolean
     createdAt: Date
   }, ExtArgs["result"]["lesson"]>
   composites: {}
@@ -1162,7 +1305,8 @@ readonly fields: LessonFieldRefs;
 export interface Prisma__LessonClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   subject<T extends Prisma.SubjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubjectDefaultArgs<ExtArgs>>): Prisma.Prisma__SubjectClient<runtime.Types.Result.GetResult<Prisma.$SubjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  attendances<T extends Prisma.Lesson$attendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$attendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  file<T extends Prisma.Lesson$fileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$fileArgs<ExtArgs>>): Prisma.Prisma__FileAssetClient<runtime.Types.Result.GetResult<Prisma.$FileAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  sessions<T extends Prisma.Lesson$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1195,10 +1339,10 @@ export interface LessonFieldRefs {
   readonly id: Prisma.FieldRef<"Lesson", 'String'>
   readonly subjectId: Prisma.FieldRef<"Lesson", 'String'>
   readonly title: Prisma.FieldRef<"Lesson", 'String'>
-  readonly pdfUrl: Prisma.FieldRef<"Lesson", 'String'>
   readonly order: Prisma.FieldRef<"Lesson", 'Int'>
-  readonly isVisible: Prisma.FieldRef<"Lesson", 'Boolean'>
-  readonly qrCode: Prisma.FieldRef<"Lesson", 'String'>
+  readonly scheduledAt: Prisma.FieldRef<"Lesson", 'DateTime'>
+  readonly fileId: Prisma.FieldRef<"Lesson", 'String'>
+  readonly isPublished: Prisma.FieldRef<"Lesson", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Lesson", 'DateTime'>
 }
     
@@ -1601,27 +1745,46 @@ export type LessonDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
- * Lesson.attendances
+ * Lesson.file
  */
-export type Lesson$attendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Lesson$fileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Attendance
+   * Select specific fields to fetch from the FileAsset
    */
-  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  select?: Prisma.FileAssetSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Attendance
+   * Omit specific fields from the FileAsset
    */
-  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  omit?: Prisma.FileAssetOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AttendanceInclude<ExtArgs> | null
-  where?: Prisma.AttendanceWhereInput
-  orderBy?: Prisma.AttendanceOrderByWithRelationInput | Prisma.AttendanceOrderByWithRelationInput[]
-  cursor?: Prisma.AttendanceWhereUniqueInput
+  include?: Prisma.FileAssetInclude<ExtArgs> | null
+  where?: Prisma.FileAssetWhereInput
+}
+
+/**
+ * Lesson.sessions
+ */
+export type Lesson$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Session
+   */
+  select?: Prisma.SessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Session
+   */
+  omit?: Prisma.SessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionInclude<ExtArgs> | null
+  where?: Prisma.SessionWhereInput
+  orderBy?: Prisma.SessionOrderByWithRelationInput | Prisma.SessionOrderByWithRelationInput[]
+  cursor?: Prisma.SessionWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.AttendanceScalarFieldEnum | Prisma.AttendanceScalarFieldEnum[]
+  distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
 }
 
 /**

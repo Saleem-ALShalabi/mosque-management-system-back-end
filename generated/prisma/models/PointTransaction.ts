@@ -36,31 +36,37 @@ export type PointTransactionSumAggregateOutputType = {
 
 export type PointTransactionMinAggregateOutputType = {
   id: string | null
-  childId: string | null
-  awardedBy: string | null
+  enrollmentId: string | null
   points: number | null
   source: $Enums.PointSource | null
   note: string | null
+  awardedById: string | null
+  batchId: string | null
+  refId: string | null
   createdAt: Date | null
 }
 
 export type PointTransactionMaxAggregateOutputType = {
   id: string | null
-  childId: string | null
-  awardedBy: string | null
+  enrollmentId: string | null
   points: number | null
   source: $Enums.PointSource | null
   note: string | null
+  awardedById: string | null
+  batchId: string | null
+  refId: string | null
   createdAt: Date | null
 }
 
 export type PointTransactionCountAggregateOutputType = {
   id: number
-  childId: number
-  awardedBy: number
+  enrollmentId: number
   points: number
   source: number
   note: number
+  awardedById: number
+  batchId: number
+  refId: number
   createdAt: number
   _all: number
 }
@@ -76,31 +82,37 @@ export type PointTransactionSumAggregateInputType = {
 
 export type PointTransactionMinAggregateInputType = {
   id?: true
-  childId?: true
-  awardedBy?: true
+  enrollmentId?: true
   points?: true
   source?: true
   note?: true
+  awardedById?: true
+  batchId?: true
+  refId?: true
   createdAt?: true
 }
 
 export type PointTransactionMaxAggregateInputType = {
   id?: true
-  childId?: true
-  awardedBy?: true
+  enrollmentId?: true
   points?: true
   source?: true
   note?: true
+  awardedById?: true
+  batchId?: true
+  refId?: true
   createdAt?: true
 }
 
 export type PointTransactionCountAggregateInputType = {
   id?: true
-  childId?: true
-  awardedBy?: true
+  enrollmentId?: true
   points?: true
   source?: true
   note?: true
+  awardedById?: true
+  batchId?: true
+  refId?: true
   createdAt?: true
   _all?: true
 }
@@ -193,11 +205,13 @@ export type PointTransactionGroupByArgs<ExtArgs extends runtime.Types.Extensions
 
 export type PointTransactionGroupByOutputType = {
   id: string
-  childId: string
-  awardedBy: string
+  enrollmentId: string
   points: number
   source: $Enums.PointSource
   note: string | null
+  awardedById: string
+  batchId: string | null
+  refId: string | null
   createdAt: Date
   _count: PointTransactionCountAggregateOutputType | null
   _avg: PointTransactionAvgAggregateOutputType | null
@@ -226,26 +240,30 @@ export type PointTransactionWhereInput = {
   OR?: Prisma.PointTransactionWhereInput[]
   NOT?: Prisma.PointTransactionWhereInput | Prisma.PointTransactionWhereInput[]
   id?: Prisma.StringFilter<"PointTransaction"> | string
-  childId?: Prisma.StringFilter<"PointTransaction"> | string
-  awardedBy?: Prisma.StringFilter<"PointTransaction"> | string
+  enrollmentId?: Prisma.StringFilter<"PointTransaction"> | string
   points?: Prisma.IntFilter<"PointTransaction"> | number
   source?: Prisma.EnumPointSourceFilter<"PointTransaction"> | $Enums.PointSource
   note?: Prisma.StringNullableFilter<"PointTransaction"> | string | null
+  awardedById?: Prisma.StringFilter<"PointTransaction"> | string
+  batchId?: Prisma.StringNullableFilter<"PointTransaction"> | string | null
+  refId?: Prisma.StringNullableFilter<"PointTransaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PointTransaction"> | Date | string
-  child?: Prisma.XOR<Prisma.ChildScalarRelationFilter, Prisma.ChildWhereInput>
-  awardedByUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  enrollment?: Prisma.XOR<Prisma.EnrollmentScalarRelationFilter, Prisma.EnrollmentWhereInput>
+  awardedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type PointTransactionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  childId?: Prisma.SortOrder
-  awardedBy?: Prisma.SortOrder
+  enrollmentId?: Prisma.SortOrder
   points?: Prisma.SortOrder
   source?: Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
+  awardedById?: Prisma.SortOrder
+  batchId?: Prisma.SortOrderInput | Prisma.SortOrder
+  refId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  child?: Prisma.ChildOrderByWithRelationInput
-  awardedByUser?: Prisma.UserOrderByWithRelationInput
+  enrollment?: Prisma.EnrollmentOrderByWithRelationInput
+  awardedBy?: Prisma.UserOrderByWithRelationInput
 }
 
 export type PointTransactionWhereUniqueInput = Prisma.AtLeast<{
@@ -253,23 +271,27 @@ export type PointTransactionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.PointTransactionWhereInput | Prisma.PointTransactionWhereInput[]
   OR?: Prisma.PointTransactionWhereInput[]
   NOT?: Prisma.PointTransactionWhereInput | Prisma.PointTransactionWhereInput[]
-  childId?: Prisma.StringFilter<"PointTransaction"> | string
-  awardedBy?: Prisma.StringFilter<"PointTransaction"> | string
+  enrollmentId?: Prisma.StringFilter<"PointTransaction"> | string
   points?: Prisma.IntFilter<"PointTransaction"> | number
   source?: Prisma.EnumPointSourceFilter<"PointTransaction"> | $Enums.PointSource
   note?: Prisma.StringNullableFilter<"PointTransaction"> | string | null
+  awardedById?: Prisma.StringFilter<"PointTransaction"> | string
+  batchId?: Prisma.StringNullableFilter<"PointTransaction"> | string | null
+  refId?: Prisma.StringNullableFilter<"PointTransaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PointTransaction"> | Date | string
-  child?: Prisma.XOR<Prisma.ChildScalarRelationFilter, Prisma.ChildWhereInput>
-  awardedByUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  enrollment?: Prisma.XOR<Prisma.EnrollmentScalarRelationFilter, Prisma.EnrollmentWhereInput>
+  awardedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
 
 export type PointTransactionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  childId?: Prisma.SortOrder
-  awardedBy?: Prisma.SortOrder
+  enrollmentId?: Prisma.SortOrder
   points?: Prisma.SortOrder
   source?: Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
+  awardedById?: Prisma.SortOrder
+  batchId?: Prisma.SortOrderInput | Prisma.SortOrder
+  refId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.PointTransactionCountOrderByAggregateInput
   _avg?: Prisma.PointTransactionAvgOrderByAggregateInput
@@ -283,11 +305,13 @@ export type PointTransactionScalarWhereWithAggregatesInput = {
   OR?: Prisma.PointTransactionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PointTransactionScalarWhereWithAggregatesInput | Prisma.PointTransactionScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"PointTransaction"> | string
-  childId?: Prisma.StringWithAggregatesFilter<"PointTransaction"> | string
-  awardedBy?: Prisma.StringWithAggregatesFilter<"PointTransaction"> | string
+  enrollmentId?: Prisma.StringWithAggregatesFilter<"PointTransaction"> | string
   points?: Prisma.IntWithAggregatesFilter<"PointTransaction"> | number
   source?: Prisma.EnumPointSourceWithAggregatesFilter<"PointTransaction"> | $Enums.PointSource
   note?: Prisma.StringNullableWithAggregatesFilter<"PointTransaction"> | string | null
+  awardedById?: Prisma.StringWithAggregatesFilter<"PointTransaction"> | string
+  batchId?: Prisma.StringNullableWithAggregatesFilter<"PointTransaction"> | string | null
+  refId?: Prisma.StringNullableWithAggregatesFilter<"PointTransaction"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PointTransaction"> | Date | string
 }
 
@@ -296,18 +320,22 @@ export type PointTransactionCreateInput = {
   points: number
   source: $Enums.PointSource
   note?: string | null
+  batchId?: string | null
+  refId?: string | null
   createdAt?: Date | string
-  child: Prisma.ChildCreateNestedOneWithoutPointTransactionsInput
-  awardedByUser: Prisma.UserCreateNestedOneWithoutPointsAwardedInput
+  enrollment: Prisma.EnrollmentCreateNestedOneWithoutPointTransactionsInput
+  awardedBy: Prisma.UserCreateNestedOneWithoutPointsAwardedInput
 }
 
 export type PointTransactionUncheckedCreateInput = {
   id?: string
-  childId: string
-  awardedBy: string
+  enrollmentId: string
   points: number
   source: $Enums.PointSource
   note?: string | null
+  awardedById: string
+  batchId?: string | null
+  refId?: string | null
   createdAt?: Date | string
 }
 
@@ -316,28 +344,34 @@ export type PointTransactionUpdateInput = {
   points?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumPointSourceFieldUpdateOperationsInput | $Enums.PointSource
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  child?: Prisma.ChildUpdateOneRequiredWithoutPointTransactionsNestedInput
-  awardedByUser?: Prisma.UserUpdateOneRequiredWithoutPointsAwardedNestedInput
+  enrollment?: Prisma.EnrollmentUpdateOneRequiredWithoutPointTransactionsNestedInput
+  awardedBy?: Prisma.UserUpdateOneRequiredWithoutPointsAwardedNestedInput
 }
 
 export type PointTransactionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  childId?: Prisma.StringFieldUpdateOperationsInput | string
-  awardedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumPointSourceFieldUpdateOperationsInput | $Enums.PointSource
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  awardedById?: Prisma.StringFieldUpdateOperationsInput | string
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PointTransactionCreateManyInput = {
   id?: string
-  childId: string
-  awardedBy: string
+  enrollmentId: string
   points: number
   source: $Enums.PointSource
   note?: string | null
+  awardedById: string
+  batchId?: string | null
+  refId?: string | null
   createdAt?: Date | string
 }
 
@@ -346,16 +380,20 @@ export type PointTransactionUpdateManyMutationInput = {
   points?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumPointSourceFieldUpdateOperationsInput | $Enums.PointSource
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PointTransactionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  childId?: Prisma.StringFieldUpdateOperationsInput | string
-  awardedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumPointSourceFieldUpdateOperationsInput | $Enums.PointSource
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  awardedById?: Prisma.StringFieldUpdateOperationsInput | string
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -371,11 +409,13 @@ export type PointTransactionOrderByRelationAggregateInput = {
 
 export type PointTransactionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  childId?: Prisma.SortOrder
-  awardedBy?: Prisma.SortOrder
+  enrollmentId?: Prisma.SortOrder
   points?: Prisma.SortOrder
   source?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  awardedById?: Prisma.SortOrder
+  batchId?: Prisma.SortOrder
+  refId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -385,21 +425,25 @@ export type PointTransactionAvgOrderByAggregateInput = {
 
 export type PointTransactionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  childId?: Prisma.SortOrder
-  awardedBy?: Prisma.SortOrder
+  enrollmentId?: Prisma.SortOrder
   points?: Prisma.SortOrder
   source?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  awardedById?: Prisma.SortOrder
+  batchId?: Prisma.SortOrder
+  refId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type PointTransactionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  childId?: Prisma.SortOrder
-  awardedBy?: Prisma.SortOrder
+  enrollmentId?: Prisma.SortOrder
   points?: Prisma.SortOrder
   source?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  awardedById?: Prisma.SortOrder
+  batchId?: Prisma.SortOrder
+  refId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -407,87 +451,87 @@ export type PointTransactionSumOrderByAggregateInput = {
   points?: Prisma.SortOrder
 }
 
-export type PointTransactionCreateNestedManyWithoutAwardedByUserInput = {
-  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutAwardedByUserInput, Prisma.PointTransactionUncheckedCreateWithoutAwardedByUserInput> | Prisma.PointTransactionCreateWithoutAwardedByUserInput[] | Prisma.PointTransactionUncheckedCreateWithoutAwardedByUserInput[]
-  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutAwardedByUserInput | Prisma.PointTransactionCreateOrConnectWithoutAwardedByUserInput[]
-  createMany?: Prisma.PointTransactionCreateManyAwardedByUserInputEnvelope
+export type PointTransactionCreateNestedManyWithoutAwardedByInput = {
+  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutAwardedByInput, Prisma.PointTransactionUncheckedCreateWithoutAwardedByInput> | Prisma.PointTransactionCreateWithoutAwardedByInput[] | Prisma.PointTransactionUncheckedCreateWithoutAwardedByInput[]
+  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutAwardedByInput | Prisma.PointTransactionCreateOrConnectWithoutAwardedByInput[]
+  createMany?: Prisma.PointTransactionCreateManyAwardedByInputEnvelope
   connect?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
 }
 
-export type PointTransactionUncheckedCreateNestedManyWithoutAwardedByUserInput = {
-  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutAwardedByUserInput, Prisma.PointTransactionUncheckedCreateWithoutAwardedByUserInput> | Prisma.PointTransactionCreateWithoutAwardedByUserInput[] | Prisma.PointTransactionUncheckedCreateWithoutAwardedByUserInput[]
-  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutAwardedByUserInput | Prisma.PointTransactionCreateOrConnectWithoutAwardedByUserInput[]
-  createMany?: Prisma.PointTransactionCreateManyAwardedByUserInputEnvelope
+export type PointTransactionUncheckedCreateNestedManyWithoutAwardedByInput = {
+  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutAwardedByInput, Prisma.PointTransactionUncheckedCreateWithoutAwardedByInput> | Prisma.PointTransactionCreateWithoutAwardedByInput[] | Prisma.PointTransactionUncheckedCreateWithoutAwardedByInput[]
+  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutAwardedByInput | Prisma.PointTransactionCreateOrConnectWithoutAwardedByInput[]
+  createMany?: Prisma.PointTransactionCreateManyAwardedByInputEnvelope
   connect?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
 }
 
-export type PointTransactionUpdateManyWithoutAwardedByUserNestedInput = {
-  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutAwardedByUserInput, Prisma.PointTransactionUncheckedCreateWithoutAwardedByUserInput> | Prisma.PointTransactionCreateWithoutAwardedByUserInput[] | Prisma.PointTransactionUncheckedCreateWithoutAwardedByUserInput[]
-  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutAwardedByUserInput | Prisma.PointTransactionCreateOrConnectWithoutAwardedByUserInput[]
-  upsert?: Prisma.PointTransactionUpsertWithWhereUniqueWithoutAwardedByUserInput | Prisma.PointTransactionUpsertWithWhereUniqueWithoutAwardedByUserInput[]
-  createMany?: Prisma.PointTransactionCreateManyAwardedByUserInputEnvelope
+export type PointTransactionUpdateManyWithoutAwardedByNestedInput = {
+  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutAwardedByInput, Prisma.PointTransactionUncheckedCreateWithoutAwardedByInput> | Prisma.PointTransactionCreateWithoutAwardedByInput[] | Prisma.PointTransactionUncheckedCreateWithoutAwardedByInput[]
+  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutAwardedByInput | Prisma.PointTransactionCreateOrConnectWithoutAwardedByInput[]
+  upsert?: Prisma.PointTransactionUpsertWithWhereUniqueWithoutAwardedByInput | Prisma.PointTransactionUpsertWithWhereUniqueWithoutAwardedByInput[]
+  createMany?: Prisma.PointTransactionCreateManyAwardedByInputEnvelope
   set?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
   disconnect?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
   delete?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
   connect?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
-  update?: Prisma.PointTransactionUpdateWithWhereUniqueWithoutAwardedByUserInput | Prisma.PointTransactionUpdateWithWhereUniqueWithoutAwardedByUserInput[]
-  updateMany?: Prisma.PointTransactionUpdateManyWithWhereWithoutAwardedByUserInput | Prisma.PointTransactionUpdateManyWithWhereWithoutAwardedByUserInput[]
+  update?: Prisma.PointTransactionUpdateWithWhereUniqueWithoutAwardedByInput | Prisma.PointTransactionUpdateWithWhereUniqueWithoutAwardedByInput[]
+  updateMany?: Prisma.PointTransactionUpdateManyWithWhereWithoutAwardedByInput | Prisma.PointTransactionUpdateManyWithWhereWithoutAwardedByInput[]
   deleteMany?: Prisma.PointTransactionScalarWhereInput | Prisma.PointTransactionScalarWhereInput[]
 }
 
-export type PointTransactionUncheckedUpdateManyWithoutAwardedByUserNestedInput = {
-  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutAwardedByUserInput, Prisma.PointTransactionUncheckedCreateWithoutAwardedByUserInput> | Prisma.PointTransactionCreateWithoutAwardedByUserInput[] | Prisma.PointTransactionUncheckedCreateWithoutAwardedByUserInput[]
-  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutAwardedByUserInput | Prisma.PointTransactionCreateOrConnectWithoutAwardedByUserInput[]
-  upsert?: Prisma.PointTransactionUpsertWithWhereUniqueWithoutAwardedByUserInput | Prisma.PointTransactionUpsertWithWhereUniqueWithoutAwardedByUserInput[]
-  createMany?: Prisma.PointTransactionCreateManyAwardedByUserInputEnvelope
+export type PointTransactionUncheckedUpdateManyWithoutAwardedByNestedInput = {
+  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutAwardedByInput, Prisma.PointTransactionUncheckedCreateWithoutAwardedByInput> | Prisma.PointTransactionCreateWithoutAwardedByInput[] | Prisma.PointTransactionUncheckedCreateWithoutAwardedByInput[]
+  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutAwardedByInput | Prisma.PointTransactionCreateOrConnectWithoutAwardedByInput[]
+  upsert?: Prisma.PointTransactionUpsertWithWhereUniqueWithoutAwardedByInput | Prisma.PointTransactionUpsertWithWhereUniqueWithoutAwardedByInput[]
+  createMany?: Prisma.PointTransactionCreateManyAwardedByInputEnvelope
   set?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
   disconnect?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
   delete?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
   connect?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
-  update?: Prisma.PointTransactionUpdateWithWhereUniqueWithoutAwardedByUserInput | Prisma.PointTransactionUpdateWithWhereUniqueWithoutAwardedByUserInput[]
-  updateMany?: Prisma.PointTransactionUpdateManyWithWhereWithoutAwardedByUserInput | Prisma.PointTransactionUpdateManyWithWhereWithoutAwardedByUserInput[]
+  update?: Prisma.PointTransactionUpdateWithWhereUniqueWithoutAwardedByInput | Prisma.PointTransactionUpdateWithWhereUniqueWithoutAwardedByInput[]
+  updateMany?: Prisma.PointTransactionUpdateManyWithWhereWithoutAwardedByInput | Prisma.PointTransactionUpdateManyWithWhereWithoutAwardedByInput[]
   deleteMany?: Prisma.PointTransactionScalarWhereInput | Prisma.PointTransactionScalarWhereInput[]
 }
 
-export type PointTransactionCreateNestedManyWithoutChildInput = {
-  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutChildInput, Prisma.PointTransactionUncheckedCreateWithoutChildInput> | Prisma.PointTransactionCreateWithoutChildInput[] | Prisma.PointTransactionUncheckedCreateWithoutChildInput[]
-  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutChildInput | Prisma.PointTransactionCreateOrConnectWithoutChildInput[]
-  createMany?: Prisma.PointTransactionCreateManyChildInputEnvelope
+export type PointTransactionCreateNestedManyWithoutEnrollmentInput = {
+  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutEnrollmentInput, Prisma.PointTransactionUncheckedCreateWithoutEnrollmentInput> | Prisma.PointTransactionCreateWithoutEnrollmentInput[] | Prisma.PointTransactionUncheckedCreateWithoutEnrollmentInput[]
+  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutEnrollmentInput | Prisma.PointTransactionCreateOrConnectWithoutEnrollmentInput[]
+  createMany?: Prisma.PointTransactionCreateManyEnrollmentInputEnvelope
   connect?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
 }
 
-export type PointTransactionUncheckedCreateNestedManyWithoutChildInput = {
-  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutChildInput, Prisma.PointTransactionUncheckedCreateWithoutChildInput> | Prisma.PointTransactionCreateWithoutChildInput[] | Prisma.PointTransactionUncheckedCreateWithoutChildInput[]
-  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutChildInput | Prisma.PointTransactionCreateOrConnectWithoutChildInput[]
-  createMany?: Prisma.PointTransactionCreateManyChildInputEnvelope
+export type PointTransactionUncheckedCreateNestedManyWithoutEnrollmentInput = {
+  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutEnrollmentInput, Prisma.PointTransactionUncheckedCreateWithoutEnrollmentInput> | Prisma.PointTransactionCreateWithoutEnrollmentInput[] | Prisma.PointTransactionUncheckedCreateWithoutEnrollmentInput[]
+  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutEnrollmentInput | Prisma.PointTransactionCreateOrConnectWithoutEnrollmentInput[]
+  createMany?: Prisma.PointTransactionCreateManyEnrollmentInputEnvelope
   connect?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
 }
 
-export type PointTransactionUpdateManyWithoutChildNestedInput = {
-  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutChildInput, Prisma.PointTransactionUncheckedCreateWithoutChildInput> | Prisma.PointTransactionCreateWithoutChildInput[] | Prisma.PointTransactionUncheckedCreateWithoutChildInput[]
-  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutChildInput | Prisma.PointTransactionCreateOrConnectWithoutChildInput[]
-  upsert?: Prisma.PointTransactionUpsertWithWhereUniqueWithoutChildInput | Prisma.PointTransactionUpsertWithWhereUniqueWithoutChildInput[]
-  createMany?: Prisma.PointTransactionCreateManyChildInputEnvelope
+export type PointTransactionUpdateManyWithoutEnrollmentNestedInput = {
+  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutEnrollmentInput, Prisma.PointTransactionUncheckedCreateWithoutEnrollmentInput> | Prisma.PointTransactionCreateWithoutEnrollmentInput[] | Prisma.PointTransactionUncheckedCreateWithoutEnrollmentInput[]
+  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutEnrollmentInput | Prisma.PointTransactionCreateOrConnectWithoutEnrollmentInput[]
+  upsert?: Prisma.PointTransactionUpsertWithWhereUniqueWithoutEnrollmentInput | Prisma.PointTransactionUpsertWithWhereUniqueWithoutEnrollmentInput[]
+  createMany?: Prisma.PointTransactionCreateManyEnrollmentInputEnvelope
   set?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
   disconnect?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
   delete?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
   connect?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
-  update?: Prisma.PointTransactionUpdateWithWhereUniqueWithoutChildInput | Prisma.PointTransactionUpdateWithWhereUniqueWithoutChildInput[]
-  updateMany?: Prisma.PointTransactionUpdateManyWithWhereWithoutChildInput | Prisma.PointTransactionUpdateManyWithWhereWithoutChildInput[]
+  update?: Prisma.PointTransactionUpdateWithWhereUniqueWithoutEnrollmentInput | Prisma.PointTransactionUpdateWithWhereUniqueWithoutEnrollmentInput[]
+  updateMany?: Prisma.PointTransactionUpdateManyWithWhereWithoutEnrollmentInput | Prisma.PointTransactionUpdateManyWithWhereWithoutEnrollmentInput[]
   deleteMany?: Prisma.PointTransactionScalarWhereInput | Prisma.PointTransactionScalarWhereInput[]
 }
 
-export type PointTransactionUncheckedUpdateManyWithoutChildNestedInput = {
-  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutChildInput, Prisma.PointTransactionUncheckedCreateWithoutChildInput> | Prisma.PointTransactionCreateWithoutChildInput[] | Prisma.PointTransactionUncheckedCreateWithoutChildInput[]
-  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutChildInput | Prisma.PointTransactionCreateOrConnectWithoutChildInput[]
-  upsert?: Prisma.PointTransactionUpsertWithWhereUniqueWithoutChildInput | Prisma.PointTransactionUpsertWithWhereUniqueWithoutChildInput[]
-  createMany?: Prisma.PointTransactionCreateManyChildInputEnvelope
+export type PointTransactionUncheckedUpdateManyWithoutEnrollmentNestedInput = {
+  create?: Prisma.XOR<Prisma.PointTransactionCreateWithoutEnrollmentInput, Prisma.PointTransactionUncheckedCreateWithoutEnrollmentInput> | Prisma.PointTransactionCreateWithoutEnrollmentInput[] | Prisma.PointTransactionUncheckedCreateWithoutEnrollmentInput[]
+  connectOrCreate?: Prisma.PointTransactionCreateOrConnectWithoutEnrollmentInput | Prisma.PointTransactionCreateOrConnectWithoutEnrollmentInput[]
+  upsert?: Prisma.PointTransactionUpsertWithWhereUniqueWithoutEnrollmentInput | Prisma.PointTransactionUpsertWithWhereUniqueWithoutEnrollmentInput[]
+  createMany?: Prisma.PointTransactionCreateManyEnrollmentInputEnvelope
   set?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
   disconnect?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
   delete?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
   connect?: Prisma.PointTransactionWhereUniqueInput | Prisma.PointTransactionWhereUniqueInput[]
-  update?: Prisma.PointTransactionUpdateWithWhereUniqueWithoutChildInput | Prisma.PointTransactionUpdateWithWhereUniqueWithoutChildInput[]
-  updateMany?: Prisma.PointTransactionUpdateManyWithWhereWithoutChildInput | Prisma.PointTransactionUpdateManyWithWhereWithoutChildInput[]
+  update?: Prisma.PointTransactionUpdateWithWhereUniqueWithoutEnrollmentInput | Prisma.PointTransactionUpdateWithWhereUniqueWithoutEnrollmentInput[]
+  updateMany?: Prisma.PointTransactionUpdateManyWithWhereWithoutEnrollmentInput | Prisma.PointTransactionUpdateManyWithWhereWithoutEnrollmentInput[]
   deleteMany?: Prisma.PointTransactionScalarWhereInput | Prisma.PointTransactionScalarWhereInput[]
 }
 
@@ -495,48 +539,52 @@ export type EnumPointSourceFieldUpdateOperationsInput = {
   set?: $Enums.PointSource
 }
 
-export type PointTransactionCreateWithoutAwardedByUserInput = {
+export type PointTransactionCreateWithoutAwardedByInput = {
   id?: string
   points: number
   source: $Enums.PointSource
   note?: string | null
+  batchId?: string | null
+  refId?: string | null
   createdAt?: Date | string
-  child: Prisma.ChildCreateNestedOneWithoutPointTransactionsInput
+  enrollment: Prisma.EnrollmentCreateNestedOneWithoutPointTransactionsInput
 }
 
-export type PointTransactionUncheckedCreateWithoutAwardedByUserInput = {
+export type PointTransactionUncheckedCreateWithoutAwardedByInput = {
   id?: string
-  childId: string
+  enrollmentId: string
   points: number
   source: $Enums.PointSource
   note?: string | null
+  batchId?: string | null
+  refId?: string | null
   createdAt?: Date | string
 }
 
-export type PointTransactionCreateOrConnectWithoutAwardedByUserInput = {
+export type PointTransactionCreateOrConnectWithoutAwardedByInput = {
   where: Prisma.PointTransactionWhereUniqueInput
-  create: Prisma.XOR<Prisma.PointTransactionCreateWithoutAwardedByUserInput, Prisma.PointTransactionUncheckedCreateWithoutAwardedByUserInput>
+  create: Prisma.XOR<Prisma.PointTransactionCreateWithoutAwardedByInput, Prisma.PointTransactionUncheckedCreateWithoutAwardedByInput>
 }
 
-export type PointTransactionCreateManyAwardedByUserInputEnvelope = {
-  data: Prisma.PointTransactionCreateManyAwardedByUserInput | Prisma.PointTransactionCreateManyAwardedByUserInput[]
+export type PointTransactionCreateManyAwardedByInputEnvelope = {
+  data: Prisma.PointTransactionCreateManyAwardedByInput | Prisma.PointTransactionCreateManyAwardedByInput[]
   skipDuplicates?: boolean
 }
 
-export type PointTransactionUpsertWithWhereUniqueWithoutAwardedByUserInput = {
+export type PointTransactionUpsertWithWhereUniqueWithoutAwardedByInput = {
   where: Prisma.PointTransactionWhereUniqueInput
-  update: Prisma.XOR<Prisma.PointTransactionUpdateWithoutAwardedByUserInput, Prisma.PointTransactionUncheckedUpdateWithoutAwardedByUserInput>
-  create: Prisma.XOR<Prisma.PointTransactionCreateWithoutAwardedByUserInput, Prisma.PointTransactionUncheckedCreateWithoutAwardedByUserInput>
+  update: Prisma.XOR<Prisma.PointTransactionUpdateWithoutAwardedByInput, Prisma.PointTransactionUncheckedUpdateWithoutAwardedByInput>
+  create: Prisma.XOR<Prisma.PointTransactionCreateWithoutAwardedByInput, Prisma.PointTransactionUncheckedCreateWithoutAwardedByInput>
 }
 
-export type PointTransactionUpdateWithWhereUniqueWithoutAwardedByUserInput = {
+export type PointTransactionUpdateWithWhereUniqueWithoutAwardedByInput = {
   where: Prisma.PointTransactionWhereUniqueInput
-  data: Prisma.XOR<Prisma.PointTransactionUpdateWithoutAwardedByUserInput, Prisma.PointTransactionUncheckedUpdateWithoutAwardedByUserInput>
+  data: Prisma.XOR<Prisma.PointTransactionUpdateWithoutAwardedByInput, Prisma.PointTransactionUncheckedUpdateWithoutAwardedByInput>
 }
 
-export type PointTransactionUpdateManyWithWhereWithoutAwardedByUserInput = {
+export type PointTransactionUpdateManyWithWhereWithoutAwardedByInput = {
   where: Prisma.PointTransactionScalarWhereInput
-  data: Prisma.XOR<Prisma.PointTransactionUpdateManyMutationInput, Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByUserInput>
+  data: Prisma.XOR<Prisma.PointTransactionUpdateManyMutationInput, Prisma.PointTransactionUncheckedUpdateManyWithoutAwardedByInput>
 }
 
 export type PointTransactionScalarWhereInput = {
@@ -544,127 +592,149 @@ export type PointTransactionScalarWhereInput = {
   OR?: Prisma.PointTransactionScalarWhereInput[]
   NOT?: Prisma.PointTransactionScalarWhereInput | Prisma.PointTransactionScalarWhereInput[]
   id?: Prisma.StringFilter<"PointTransaction"> | string
-  childId?: Prisma.StringFilter<"PointTransaction"> | string
-  awardedBy?: Prisma.StringFilter<"PointTransaction"> | string
+  enrollmentId?: Prisma.StringFilter<"PointTransaction"> | string
   points?: Prisma.IntFilter<"PointTransaction"> | number
   source?: Prisma.EnumPointSourceFilter<"PointTransaction"> | $Enums.PointSource
   note?: Prisma.StringNullableFilter<"PointTransaction"> | string | null
+  awardedById?: Prisma.StringFilter<"PointTransaction"> | string
+  batchId?: Prisma.StringNullableFilter<"PointTransaction"> | string | null
+  refId?: Prisma.StringNullableFilter<"PointTransaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PointTransaction"> | Date | string
 }
 
-export type PointTransactionCreateWithoutChildInput = {
+export type PointTransactionCreateWithoutEnrollmentInput = {
   id?: string
   points: number
   source: $Enums.PointSource
   note?: string | null
+  batchId?: string | null
+  refId?: string | null
   createdAt?: Date | string
-  awardedByUser: Prisma.UserCreateNestedOneWithoutPointsAwardedInput
+  awardedBy: Prisma.UserCreateNestedOneWithoutPointsAwardedInput
 }
 
-export type PointTransactionUncheckedCreateWithoutChildInput = {
+export type PointTransactionUncheckedCreateWithoutEnrollmentInput = {
   id?: string
-  awardedBy: string
   points: number
   source: $Enums.PointSource
   note?: string | null
+  awardedById: string
+  batchId?: string | null
+  refId?: string | null
   createdAt?: Date | string
 }
 
-export type PointTransactionCreateOrConnectWithoutChildInput = {
+export type PointTransactionCreateOrConnectWithoutEnrollmentInput = {
   where: Prisma.PointTransactionWhereUniqueInput
-  create: Prisma.XOR<Prisma.PointTransactionCreateWithoutChildInput, Prisma.PointTransactionUncheckedCreateWithoutChildInput>
+  create: Prisma.XOR<Prisma.PointTransactionCreateWithoutEnrollmentInput, Prisma.PointTransactionUncheckedCreateWithoutEnrollmentInput>
 }
 
-export type PointTransactionCreateManyChildInputEnvelope = {
-  data: Prisma.PointTransactionCreateManyChildInput | Prisma.PointTransactionCreateManyChildInput[]
+export type PointTransactionCreateManyEnrollmentInputEnvelope = {
+  data: Prisma.PointTransactionCreateManyEnrollmentInput | Prisma.PointTransactionCreateManyEnrollmentInput[]
   skipDuplicates?: boolean
 }
 
-export type PointTransactionUpsertWithWhereUniqueWithoutChildInput = {
+export type PointTransactionUpsertWithWhereUniqueWithoutEnrollmentInput = {
   where: Prisma.PointTransactionWhereUniqueInput
-  update: Prisma.XOR<Prisma.PointTransactionUpdateWithoutChildInput, Prisma.PointTransactionUncheckedUpdateWithoutChildInput>
-  create: Prisma.XOR<Prisma.PointTransactionCreateWithoutChildInput, Prisma.PointTransactionUncheckedCreateWithoutChildInput>
+  update: Prisma.XOR<Prisma.PointTransactionUpdateWithoutEnrollmentInput, Prisma.PointTransactionUncheckedUpdateWithoutEnrollmentInput>
+  create: Prisma.XOR<Prisma.PointTransactionCreateWithoutEnrollmentInput, Prisma.PointTransactionUncheckedCreateWithoutEnrollmentInput>
 }
 
-export type PointTransactionUpdateWithWhereUniqueWithoutChildInput = {
+export type PointTransactionUpdateWithWhereUniqueWithoutEnrollmentInput = {
   where: Prisma.PointTransactionWhereUniqueInput
-  data: Prisma.XOR<Prisma.PointTransactionUpdateWithoutChildInput, Prisma.PointTransactionUncheckedUpdateWithoutChildInput>
+  data: Prisma.XOR<Prisma.PointTransactionUpdateWithoutEnrollmentInput, Prisma.PointTransactionUncheckedUpdateWithoutEnrollmentInput>
 }
 
-export type PointTransactionUpdateManyWithWhereWithoutChildInput = {
+export type PointTransactionUpdateManyWithWhereWithoutEnrollmentInput = {
   where: Prisma.PointTransactionScalarWhereInput
-  data: Prisma.XOR<Prisma.PointTransactionUpdateManyMutationInput, Prisma.PointTransactionUncheckedUpdateManyWithoutChildInput>
+  data: Prisma.XOR<Prisma.PointTransactionUpdateManyMutationInput, Prisma.PointTransactionUncheckedUpdateManyWithoutEnrollmentInput>
 }
 
-export type PointTransactionCreateManyAwardedByUserInput = {
+export type PointTransactionCreateManyAwardedByInput = {
   id?: string
-  childId: string
+  enrollmentId: string
   points: number
   source: $Enums.PointSource
   note?: string | null
+  batchId?: string | null
+  refId?: string | null
   createdAt?: Date | string
 }
 
-export type PointTransactionUpdateWithoutAwardedByUserInput = {
+export type PointTransactionUpdateWithoutAwardedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumPointSourceFieldUpdateOperationsInput | $Enums.PointSource
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  child?: Prisma.ChildUpdateOneRequiredWithoutPointTransactionsNestedInput
+  enrollment?: Prisma.EnrollmentUpdateOneRequiredWithoutPointTransactionsNestedInput
 }
 
-export type PointTransactionUncheckedUpdateWithoutAwardedByUserInput = {
+export type PointTransactionUncheckedUpdateWithoutAwardedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  childId?: Prisma.StringFieldUpdateOperationsInput | string
+  enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumPointSourceFieldUpdateOperationsInput | $Enums.PointSource
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type PointTransactionUncheckedUpdateManyWithoutAwardedByUserInput = {
+export type PointTransactionUncheckedUpdateManyWithoutAwardedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  childId?: Prisma.StringFieldUpdateOperationsInput | string
+  enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumPointSourceFieldUpdateOperationsInput | $Enums.PointSource
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type PointTransactionCreateManyChildInput = {
+export type PointTransactionCreateManyEnrollmentInput = {
   id?: string
-  awardedBy: string
   points: number
   source: $Enums.PointSource
   note?: string | null
+  awardedById: string
+  batchId?: string | null
+  refId?: string | null
   createdAt?: Date | string
 }
 
-export type PointTransactionUpdateWithoutChildInput = {
+export type PointTransactionUpdateWithoutEnrollmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumPointSourceFieldUpdateOperationsInput | $Enums.PointSource
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  awardedByUser?: Prisma.UserUpdateOneRequiredWithoutPointsAwardedNestedInput
+  awardedBy?: Prisma.UserUpdateOneRequiredWithoutPointsAwardedNestedInput
 }
 
-export type PointTransactionUncheckedUpdateWithoutChildInput = {
+export type PointTransactionUncheckedUpdateWithoutEnrollmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  awardedBy?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumPointSourceFieldUpdateOperationsInput | $Enums.PointSource
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  awardedById?: Prisma.StringFieldUpdateOperationsInput | string
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type PointTransactionUncheckedUpdateManyWithoutChildInput = {
+export type PointTransactionUncheckedUpdateManyWithoutEnrollmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  awardedBy?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumPointSourceFieldUpdateOperationsInput | $Enums.PointSource
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  awardedById?: Prisma.StringFieldUpdateOperationsInput | string
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -672,77 +742,87 @@ export type PointTransactionUncheckedUpdateManyWithoutChildInput = {
 
 export type PointTransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  childId?: boolean
-  awardedBy?: boolean
+  enrollmentId?: boolean
   points?: boolean
   source?: boolean
   note?: boolean
+  awardedById?: boolean
+  batchId?: boolean
+  refId?: boolean
   createdAt?: boolean
-  child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
-  awardedByUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  enrollment?: boolean | Prisma.EnrollmentDefaultArgs<ExtArgs>
+  awardedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pointTransaction"]>
 
 export type PointTransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  childId?: boolean
-  awardedBy?: boolean
+  enrollmentId?: boolean
   points?: boolean
   source?: boolean
   note?: boolean
+  awardedById?: boolean
+  batchId?: boolean
+  refId?: boolean
   createdAt?: boolean
-  child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
-  awardedByUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  enrollment?: boolean | Prisma.EnrollmentDefaultArgs<ExtArgs>
+  awardedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pointTransaction"]>
 
 export type PointTransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  childId?: boolean
-  awardedBy?: boolean
+  enrollmentId?: boolean
   points?: boolean
   source?: boolean
   note?: boolean
+  awardedById?: boolean
+  batchId?: boolean
+  refId?: boolean
   createdAt?: boolean
-  child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
-  awardedByUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  enrollment?: boolean | Prisma.EnrollmentDefaultArgs<ExtArgs>
+  awardedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pointTransaction"]>
 
 export type PointTransactionSelectScalar = {
   id?: boolean
-  childId?: boolean
-  awardedBy?: boolean
+  enrollmentId?: boolean
   points?: boolean
   source?: boolean
   note?: boolean
+  awardedById?: boolean
+  batchId?: boolean
+  refId?: boolean
   createdAt?: boolean
 }
 
-export type PointTransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "childId" | "awardedBy" | "points" | "source" | "note" | "createdAt", ExtArgs["result"]["pointTransaction"]>
+export type PointTransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "enrollmentId" | "points" | "source" | "note" | "awardedById" | "batchId" | "refId" | "createdAt", ExtArgs["result"]["pointTransaction"]>
 export type PointTransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
-  awardedByUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  enrollment?: boolean | Prisma.EnrollmentDefaultArgs<ExtArgs>
+  awardedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type PointTransactionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
-  awardedByUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  enrollment?: boolean | Prisma.EnrollmentDefaultArgs<ExtArgs>
+  awardedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type PointTransactionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
-  awardedByUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  enrollment?: boolean | Prisma.EnrollmentDefaultArgs<ExtArgs>
+  awardedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $PointTransactionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PointTransaction"
   objects: {
-    child: Prisma.$ChildPayload<ExtArgs>
-    awardedByUser: Prisma.$UserPayload<ExtArgs>
+    enrollment: Prisma.$EnrollmentPayload<ExtArgs>
+    awardedBy: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    childId: string
-    awardedBy: string
+    enrollmentId: string
     points: number
     source: $Enums.PointSource
     note: string | null
+    awardedById: string
+    batchId: string | null
+    refId: string | null
     createdAt: Date
   }, ExtArgs["result"]["pointTransaction"]>
   composites: {}
@@ -1138,8 +1218,8 @@ readonly fields: PointTransactionFieldRefs;
  */
 export interface Prisma__PointTransactionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  child<T extends Prisma.ChildDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChildDefaultArgs<ExtArgs>>): Prisma.Prisma__ChildClient<runtime.Types.Result.GetResult<Prisma.$ChildPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  awardedByUser<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  enrollment<T extends Prisma.EnrollmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EnrollmentDefaultArgs<ExtArgs>>): Prisma.Prisma__EnrollmentClient<runtime.Types.Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  awardedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1170,11 +1250,13 @@ export interface Prisma__PointTransactionClient<T, Null = never, ExtArgs extends
  */
 export interface PointTransactionFieldRefs {
   readonly id: Prisma.FieldRef<"PointTransaction", 'String'>
-  readonly childId: Prisma.FieldRef<"PointTransaction", 'String'>
-  readonly awardedBy: Prisma.FieldRef<"PointTransaction", 'String'>
+  readonly enrollmentId: Prisma.FieldRef<"PointTransaction", 'String'>
   readonly points: Prisma.FieldRef<"PointTransaction", 'Int'>
   readonly source: Prisma.FieldRef<"PointTransaction", 'PointSource'>
   readonly note: Prisma.FieldRef<"PointTransaction", 'String'>
+  readonly awardedById: Prisma.FieldRef<"PointTransaction", 'String'>
+  readonly batchId: Prisma.FieldRef<"PointTransaction", 'String'>
+  readonly refId: Prisma.FieldRef<"PointTransaction", 'String'>
   readonly createdAt: Prisma.FieldRef<"PointTransaction", 'DateTime'>
 }
     

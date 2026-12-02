@@ -23,67 +23,107 @@ export * from './enums';
  */
 export type User = Prisma.UserModel
 /**
- * Model Class
+ * Model Student
  * 
  */
-export type Class = Prisma.ClassModel
+export type Student = Prisma.StudentModel
 /**
- * Model Child
+ * Model Course
  * 
  */
-export type Child = Prisma.ChildModel
+export type Course = Prisma.CourseModel
 /**
- * Model SubjectEnrollment
+ * Model Halaqa
  * 
  */
-export type SubjectEnrollment = Prisma.SubjectEnrollmentModel
+export type Halaqa = Prisma.HalaqaModel
+/**
+ * Model Enrollment
+ * 
+ */
+export type Enrollment = Prisma.EnrollmentModel
 /**
  * Model Subject
  * 
  */
 export type Subject = Prisma.SubjectModel
 /**
- * Model Attendance
- * 
- */
-export type Attendance = Prisma.AttendanceModel
-/**
  * Model Lesson
  * 
  */
 export type Lesson = Prisma.LessonModel
+/**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel
+/**
+ * Model Attendance
+ * 
+ */
+export type Attendance = Prisma.AttendanceModel
 /**
  * Model Exam
  * 
  */
 export type Exam = Prisma.ExamModel
 /**
- * Model Question
+ * Model ExamResult
  * 
  */
-export type Question = Prisma.QuestionModel
+export type ExamResult = Prisma.ExamResultModel
 /**
- * Model ExamAttempt
+ * Model QuranRecitation
  * 
  */
-export type ExamAttempt = Prisma.ExamAttemptModel
+export type QuranRecitation = Prisma.QuranRecitationModel
 /**
- * Model AttemptAnswer
+ * Model JuzProgress
  * 
  */
-export type AttemptAnswer = Prisma.AttemptAnswerModel
+export type JuzProgress = Prisma.JuzProgressModel
 /**
- * Model QuranProgress
+ * Model Sabr
  * 
  */
-export type QuranProgress = Prisma.QuranProgressModel
+export type Sabr = Prisma.SabrModel
+/**
+ * Model SabrOverride
+ * 
+ */
+export type SabrOverride = Prisma.SabrOverrideModel
+/**
+ * Model RecitationTrack
+ * 
+ */
+export type RecitationTrack = Prisma.RecitationTrackModel
+/**
+ * Model TrackAssignment
+ * 
+ */
+export type TrackAssignment = Prisma.TrackAssignmentModel
+/**
+ * Model TrackRecitation
+ * 
+ */
+export type TrackRecitation = Prisma.TrackRecitationModel
 /**
  * Model PointTransaction
  * 
  */
 export type PointTransaction = Prisma.PointTransactionModel
 /**
- * Model PointStandard
+ * Model Announcement
  * 
  */
-export type PointStandard = Prisma.PointStandardModel
+export type Announcement = Prisma.AnnouncementModel
+/**
+ * Model Message
+ * 
+ */
+export type Message = Prisma.MessageModel
+/**
+ * Model FileAsset
+ * 
+ */
+export type FileAsset = Prisma.FileAssetModel

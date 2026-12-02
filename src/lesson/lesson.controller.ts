@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   Param,
+  ParseUUIDPipe,
   Patch,
   Post,
   UseGuards,
@@ -11,26 +12,32 @@ import { LessonService } from './lesson.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../common/decorators/roles.decorator';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+import type { AuthUser } from '../common/types/auth-user';
 import { createLessonDto } from './dto/create-lesson.dto';
+
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('lesson')
 export class LessonController {
   constructor(private lessonService: LessonService) {}
 
-  @Roles('admin', 'teacher')
+  @Roles('admin', 'manager', 'teacher')
   @Post()
-  async createLesson(@Body() dto: createLessonDto) {
-    return this.lessonService.createLesson(dto);
+  createLesson(@CurrentUser() user: AuthUser, @Body() dto: createLessonDto) {
+    return this.lessonService.createLesson(user, dto);
   }
 
-  @Roles('admin', 'teacher')
+  @Roles('admin', 'manager', 'teacher')
   @Patch(':lessonId/publish')
-  async publishLesson(@Param('lessonId') lessonId: string) {
-    return this.lessonService.publishLesson(lessonId);
+  publishLesson(
+    @CurrentUser() user: AuthUser,
+    @Param('lessonId', ParseUUIDPipe) lessonId: string,
+  ) {
+    return this.lessonService.publishLesson(user, lessonId);
   }
 
   @Get(':subjectId/get-published')
-  async getPublishedLessons(@Param('subjectId') subjectId: string) {
+  getPublishedLessons(@Param('subjectId', ParseUUIDPipe) subjectId: string) {
     return this.lessonService.findPublishedLessonBySubject(subjectId);
   }
 }

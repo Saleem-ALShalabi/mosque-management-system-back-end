@@ -27,92 +27,86 @@ export type AggregateSubject = {
 }
 
 export type SubjectAvgAggregateOutputType = {
-  attendancePoints: number | null
+  weekday: number | null
 }
 
 export type SubjectSumAggregateOutputType = {
-  attendancePoints: number | null
+  weekday: number | null
 }
 
 export type SubjectMinAggregateOutputType = {
   id: string | null
-  classId: string | null
-  teacherId: string | null
+  halaqaId: string | null
   title: string | null
+  weekday: number | null
   startDate: Date | null
   endDate: Date | null
   isActive: boolean | null
-  attendancePoints: number | null
   createdAt: Date | null
 }
 
 export type SubjectMaxAggregateOutputType = {
   id: string | null
-  classId: string | null
-  teacherId: string | null
+  halaqaId: string | null
   title: string | null
+  weekday: number | null
   startDate: Date | null
   endDate: Date | null
   isActive: boolean | null
-  attendancePoints: number | null
   createdAt: Date | null
 }
 
 export type SubjectCountAggregateOutputType = {
   id: number
-  classId: number
-  teacherId: number
+  halaqaId: number
   title: number
+  weekday: number
   startDate: number
   endDate: number
   isActive: number
-  attendancePoints: number
   createdAt: number
   _all: number
 }
 
 
 export type SubjectAvgAggregateInputType = {
-  attendancePoints?: true
+  weekday?: true
 }
 
 export type SubjectSumAggregateInputType = {
-  attendancePoints?: true
+  weekday?: true
 }
 
 export type SubjectMinAggregateInputType = {
   id?: true
-  classId?: true
-  teacherId?: true
+  halaqaId?: true
   title?: true
+  weekday?: true
   startDate?: true
   endDate?: true
   isActive?: true
-  attendancePoints?: true
   createdAt?: true
 }
 
 export type SubjectMaxAggregateInputType = {
   id?: true
-  classId?: true
-  teacherId?: true
+  halaqaId?: true
   title?: true
+  weekday?: true
   startDate?: true
   endDate?: true
   isActive?: true
-  attendancePoints?: true
   createdAt?: true
 }
 
 export type SubjectCountAggregateInputType = {
   id?: true
-  classId?: true
-  teacherId?: true
+  halaqaId?: true
   title?: true
+  weekday?: true
   startDate?: true
   endDate?: true
   isActive?: true
-  attendancePoints?: true
   createdAt?: true
   _all?: true
 }
@@ -205,13 +199,12 @@ export type SubjectGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type SubjectGroupByOutputType = {
   id: string
-  classId: string
-  teacherId: string
+  halaqaId: string
   title: string
+  weekday: number | null
   startDate: Date
   endDate: Date | null
   isActive: boolean
-  attendancePoints: number
   createdAt: Date
   _count: SubjectCountAggregateOutputType | null
   _avg: SubjectAvgAggregateOutputType | null
@@ -240,36 +233,32 @@ export type SubjectWhereInput = {
   OR?: Prisma.SubjectWhereInput[]
   NOT?: Prisma.SubjectWhereInput | Prisma.SubjectWhereInput[]
   id?: Prisma.StringFilter<"Subject"> | string
-  classId?: Prisma.StringFilter<"Subject"> | string
-  teacherId?: Prisma.StringFilter<"Subject"> | string
+  halaqaId?: Prisma.StringFilter<"Subject"> | string
   title?: Prisma.StringFilter<"Subject"> | string
+  weekday?: Prisma.IntNullableFilter<"Subject"> | number | null
   startDate?: Prisma.DateTimeFilter<"Subject"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Subject"> | Date | string | null
   isActive?: Prisma.BoolFilter<"Subject"> | boolean
-  attendancePoints?: Prisma.IntFilter<"Subject"> | number
   createdAt?: Prisma.DateTimeFilter<"Subject"> | Date | string
-  class?: Prisma.XOR<Prisma.ClassScalarRelationFilter, Prisma.ClassWhereInput>
-  teacher?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  halaqa?: Prisma.XOR<Prisma.HalaqaScalarRelationFilter, Prisma.HalaqaWhereInput>
   lessons?: Prisma.LessonListRelationFilter
+  sessions?: Prisma.SessionListRelationFilter
   exams?: Prisma.ExamListRelationFilter
-  subjectEnrollments?: Prisma.SubjectEnrollmentListRelationFilter
 }
 
 export type SubjectOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  classId?: Prisma.SortOrder
-  teacherId?: Prisma.SortOrder
+  halaqaId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  weekday?: Prisma.SortOrderInput | Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  attendancePoints?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  class?: Prisma.ClassOrderByWithRelationInput
-  teacher?: Prisma.UserOrderByWithRelationInput
+  halaqa?: Prisma.HalaqaOrderByWithRelationInput
   lessons?: Prisma.LessonOrderByRelationAggregateInput
+  sessions?: Prisma.SessionOrderByRelationAggregateInput
   exams?: Prisma.ExamOrderByRelationAggregateInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentOrderByRelationAggregateInput
 }
 
 export type SubjectWhereUniqueInput = Prisma.AtLeast<{
@@ -277,30 +266,27 @@ export type SubjectWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SubjectWhereInput | Prisma.SubjectWhereInput[]
   OR?: Prisma.SubjectWhereInput[]
   NOT?: Prisma.SubjectWhereInput | Prisma.SubjectWhereInput[]
-  classId?: Prisma.StringFilter<"Subject"> | string
-  teacherId?: Prisma.StringFilter<"Subject"> | string
+  halaqaId?: Prisma.StringFilter<"Subject"> | string
   title?: Prisma.StringFilter<"Subject"> | string
+  weekday?: Prisma.IntNullableFilter<"Subject"> | number | null
   startDate?: Prisma.DateTimeFilter<"Subject"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Subject"> | Date | string | null
   isActive?: Prisma.BoolFilter<"Subject"> | boolean
-  attendancePoints?: Prisma.IntFilter<"Subject"> | number
   createdAt?: Prisma.DateTimeFilter<"Subject"> | Date | string
-  class?: Prisma.XOR<Prisma.ClassScalarRelationFilter, Prisma.ClassWhereInput>
-  teacher?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  halaqa?: Prisma.XOR<Prisma.HalaqaScalarRelationFilter, Prisma.HalaqaWhereInput>
   lessons?: Prisma.LessonListRelationFilter
+  sessions?: Prisma.SessionListRelationFilter
   exams?: Prisma.ExamListRelationFilter
-  subjectEnrollments?: Prisma.SubjectEnrollmentListRelationFilter
 }, "id">
 
 export type SubjectOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  classId?: Prisma.SortOrder
-  teacherId?: Prisma.SortOrder
+  halaqaId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  weekday?: Prisma.SortOrderInput | Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  attendancePoints?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.SubjectCountOrderByAggregateInput
   _avg?: Prisma.SubjectAvgOrderByAggregateInput
@@ -314,107 +300,100 @@ export type SubjectScalarWhereWithAggregatesInput = {
   OR?: Prisma.SubjectScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SubjectScalarWhereWithAggregatesInput | Prisma.SubjectScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Subject"> | string
-  classId?: Prisma.StringWithAggregatesFilter<"Subject"> | string
-  teacherId?: Prisma.StringWithAggregatesFilter<"Subject"> | string
+  halaqaId?: Prisma.StringWithAggregatesFilter<"Subject"> | string
   title?: Prisma.StringWithAggregatesFilter<"Subject"> | string
+  weekday?: Prisma.IntNullableWithAggregatesFilter<"Subject"> | number | null
   startDate?: Prisma.DateTimeWithAggregatesFilter<"Subject"> | Date | string
   endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Subject"> | Date | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Subject"> | boolean
-  attendancePoints?: Prisma.IntWithAggregatesFilter<"Subject"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Subject"> | Date | string
 }
 
 export type SubjectCreateInput = {
   id?: string
   title: string
+  weekday?: number | null
   startDate?: Date | string
   endDate?: Date | string | null
   isActive?: boolean
-  attendancePoints?: number
   createdAt?: Date | string
-  class: Prisma.ClassCreateNestedOneWithoutSubjectsInput
-  teacher: Prisma.UserCreateNestedOneWithoutSubjectsTaughtInput
+  halaqa: Prisma.HalaqaCreateNestedOneWithoutSubjectsInput
   lessons?: Prisma.LessonCreateNestedManyWithoutSubjectInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutSubjectInput
   exams?: Prisma.ExamCreateNestedManyWithoutSubjectInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentCreateNestedManyWithoutSubjectInput
 }
 
 export type SubjectUncheckedCreateInput = {
   id?: string
-  classId: string
-  teacherId: string
+  halaqaId: string
   title: string
+  weekday?: number | null
   startDate?: Date | string
   endDate?: Date | string | null
   isActive?: boolean
-  attendancePoints?: number
   createdAt?: Date | string
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutSubjectInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutSubjectInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSubjectInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type SubjectUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  class?: Prisma.ClassUpdateOneRequiredWithoutSubjectsNestedInput
-  teacher?: Prisma.UserUpdateOneRequiredWithoutSubjectsTaughtNestedInput
+  halaqa?: Prisma.HalaqaUpdateOneRequiredWithoutSubjectsNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutSubjectNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutSubjectNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSubjectNestedInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUpdateManyWithoutSubjectNestedInput
 }
 
 export type SubjectUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  classId?: Prisma.StringFieldUpdateOperationsInput | string
-  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
+  halaqaId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutSubjectNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutSubjectNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSubjectNestedInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type SubjectCreateManyInput = {
   id?: string
-  classId: string
-  teacherId: string
+  halaqaId: string
   title: string
+  weekday?: number | null
   startDate?: Date | string
   endDate?: Date | string | null
   isActive?: boolean
-  attendancePoints?: number
   createdAt?: Date | string
 }
 
 export type SubjectUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SubjectUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  classId?: Prisma.StringFieldUpdateOperationsInput | string
-  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
+  halaqaId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -428,151 +407,105 @@ export type SubjectOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type SubjectScalarRelationFilter = {
-  is?: Prisma.SubjectWhereInput
-  isNot?: Prisma.SubjectWhereInput
-}
-
 export type SubjectCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  classId?: Prisma.SortOrder
-  teacherId?: Prisma.SortOrder
+  halaqaId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  weekday?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  attendancePoints?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type SubjectAvgOrderByAggregateInput = {
-  attendancePoints?: Prisma.SortOrder
+  weekday?: Prisma.SortOrder
 }
 
 export type SubjectMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  classId?: Prisma.SortOrder
-  teacherId?: Prisma.SortOrder
+  halaqaId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  weekday?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  attendancePoints?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type SubjectMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  classId?: Prisma.SortOrder
-  teacherId?: Prisma.SortOrder
+  halaqaId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  weekday?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  attendancePoints?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type SubjectSumOrderByAggregateInput = {
-  attendancePoints?: Prisma.SortOrder
+  weekday?: Prisma.SortOrder
 }
 
-export type SubjectCreateNestedManyWithoutTeacherInput = {
-  create?: Prisma.XOR<Prisma.SubjectCreateWithoutTeacherInput, Prisma.SubjectUncheckedCreateWithoutTeacherInput> | Prisma.SubjectCreateWithoutTeacherInput[] | Prisma.SubjectUncheckedCreateWithoutTeacherInput[]
-  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutTeacherInput | Prisma.SubjectCreateOrConnectWithoutTeacherInput[]
-  createMany?: Prisma.SubjectCreateManyTeacherInputEnvelope
+export type SubjectScalarRelationFilter = {
+  is?: Prisma.SubjectWhereInput
+  isNot?: Prisma.SubjectWhereInput
+}
+
+export type SubjectNullableScalarRelationFilter = {
+  is?: Prisma.SubjectWhereInput | null
+  isNot?: Prisma.SubjectWhereInput | null
+}
+
+export type SubjectCreateNestedManyWithoutHalaqaInput = {
+  create?: Prisma.XOR<Prisma.SubjectCreateWithoutHalaqaInput, Prisma.SubjectUncheckedCreateWithoutHalaqaInput> | Prisma.SubjectCreateWithoutHalaqaInput[] | Prisma.SubjectUncheckedCreateWithoutHalaqaInput[]
+  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutHalaqaInput | Prisma.SubjectCreateOrConnectWithoutHalaqaInput[]
+  createMany?: Prisma.SubjectCreateManyHalaqaInputEnvelope
   connect?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
 }
 
-export type SubjectUncheckedCreateNestedManyWithoutTeacherInput = {
-  create?: Prisma.XOR<Prisma.SubjectCreateWithoutTeacherInput, Prisma.SubjectUncheckedCreateWithoutTeacherInput> | Prisma.SubjectCreateWithoutTeacherInput[] | Prisma.SubjectUncheckedCreateWithoutTeacherInput[]
-  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutTeacherInput | Prisma.SubjectCreateOrConnectWithoutTeacherInput[]
-  createMany?: Prisma.SubjectCreateManyTeacherInputEnvelope
+export type SubjectUncheckedCreateNestedManyWithoutHalaqaInput = {
+  create?: Prisma.XOR<Prisma.SubjectCreateWithoutHalaqaInput, Prisma.SubjectUncheckedCreateWithoutHalaqaInput> | Prisma.SubjectCreateWithoutHalaqaInput[] | Prisma.SubjectUncheckedCreateWithoutHalaqaInput[]
+  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutHalaqaInput | Prisma.SubjectCreateOrConnectWithoutHalaqaInput[]
+  createMany?: Prisma.SubjectCreateManyHalaqaInputEnvelope
   connect?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
 }
 
-export type SubjectUpdateManyWithoutTeacherNestedInput = {
-  create?: Prisma.XOR<Prisma.SubjectCreateWithoutTeacherInput, Prisma.SubjectUncheckedCreateWithoutTeacherInput> | Prisma.SubjectCreateWithoutTeacherInput[] | Prisma.SubjectUncheckedCreateWithoutTeacherInput[]
-  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutTeacherInput | Prisma.SubjectCreateOrConnectWithoutTeacherInput[]
-  upsert?: Prisma.SubjectUpsertWithWhereUniqueWithoutTeacherInput | Prisma.SubjectUpsertWithWhereUniqueWithoutTeacherInput[]
-  createMany?: Prisma.SubjectCreateManyTeacherInputEnvelope
+export type SubjectUpdateManyWithoutHalaqaNestedInput = {
+  create?: Prisma.XOR<Prisma.SubjectCreateWithoutHalaqaInput, Prisma.SubjectUncheckedCreateWithoutHalaqaInput> | Prisma.SubjectCreateWithoutHalaqaInput[] | Prisma.SubjectUncheckedCreateWithoutHalaqaInput[]
+  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutHalaqaInput | Prisma.SubjectCreateOrConnectWithoutHalaqaInput[]
+  upsert?: Prisma.SubjectUpsertWithWhereUniqueWithoutHalaqaInput | Prisma.SubjectUpsertWithWhereUniqueWithoutHalaqaInput[]
+  createMany?: Prisma.SubjectCreateManyHalaqaInputEnvelope
   set?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
   disconnect?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
   delete?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
   connect?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
-  update?: Prisma.SubjectUpdateWithWhereUniqueWithoutTeacherInput | Prisma.SubjectUpdateWithWhereUniqueWithoutTeacherInput[]
-  updateMany?: Prisma.SubjectUpdateManyWithWhereWithoutTeacherInput | Prisma.SubjectUpdateManyWithWhereWithoutTeacherInput[]
+  update?: Prisma.SubjectUpdateWithWhereUniqueWithoutHalaqaInput | Prisma.SubjectUpdateWithWhereUniqueWithoutHalaqaInput[]
+  updateMany?: Prisma.SubjectUpdateManyWithWhereWithoutHalaqaInput | Prisma.SubjectUpdateManyWithWhereWithoutHalaqaInput[]
   deleteMany?: Prisma.SubjectScalarWhereInput | Prisma.SubjectScalarWhereInput[]
 }
 
-export type SubjectUncheckedUpdateManyWithoutTeacherNestedInput = {
-  create?: Prisma.XOR<Prisma.SubjectCreateWithoutTeacherInput, Prisma.SubjectUncheckedCreateWithoutTeacherInput> | Prisma.SubjectCreateWithoutTeacherInput[] | Prisma.SubjectUncheckedCreateWithoutTeacherInput[]
-  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutTeacherInput | Prisma.SubjectCreateOrConnectWithoutTeacherInput[]
-  upsert?: Prisma.SubjectUpsertWithWhereUniqueWithoutTeacherInput | Prisma.SubjectUpsertWithWhereUniqueWithoutTeacherInput[]
-  createMany?: Prisma.SubjectCreateManyTeacherInputEnvelope
+export type SubjectUncheckedUpdateManyWithoutHalaqaNestedInput = {
+  create?: Prisma.XOR<Prisma.SubjectCreateWithoutHalaqaInput, Prisma.SubjectUncheckedCreateWithoutHalaqaInput> | Prisma.SubjectCreateWithoutHalaqaInput[] | Prisma.SubjectUncheckedCreateWithoutHalaqaInput[]
+  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutHalaqaInput | Prisma.SubjectCreateOrConnectWithoutHalaqaInput[]
+  upsert?: Prisma.SubjectUpsertWithWhereUniqueWithoutHalaqaInput | Prisma.SubjectUpsertWithWhereUniqueWithoutHalaqaInput[]
+  createMany?: Prisma.SubjectCreateManyHalaqaInputEnvelope
   set?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
   disconnect?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
   delete?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
   connect?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
-  update?: Prisma.SubjectUpdateWithWhereUniqueWithoutTeacherInput | Prisma.SubjectUpdateWithWhereUniqueWithoutTeacherInput[]
-  updateMany?: Prisma.SubjectUpdateManyWithWhereWithoutTeacherInput | Prisma.SubjectUpdateManyWithWhereWithoutTeacherInput[]
+  update?: Prisma.SubjectUpdateWithWhereUniqueWithoutHalaqaInput | Prisma.SubjectUpdateWithWhereUniqueWithoutHalaqaInput[]
+  updateMany?: Prisma.SubjectUpdateManyWithWhereWithoutHalaqaInput | Prisma.SubjectUpdateManyWithWhereWithoutHalaqaInput[]
   deleteMany?: Prisma.SubjectScalarWhereInput | Prisma.SubjectScalarWhereInput[]
 }
 
-export type SubjectCreateNestedManyWithoutClassInput = {
-  create?: Prisma.XOR<Prisma.SubjectCreateWithoutClassInput, Prisma.SubjectUncheckedCreateWithoutClassInput> | Prisma.SubjectCreateWithoutClassInput[] | Prisma.SubjectUncheckedCreateWithoutClassInput[]
-  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutClassInput | Prisma.SubjectCreateOrConnectWithoutClassInput[]
-  createMany?: Prisma.SubjectCreateManyClassInputEnvelope
-  connect?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
-}
-
-export type SubjectUncheckedCreateNestedManyWithoutClassInput = {
-  create?: Prisma.XOR<Prisma.SubjectCreateWithoutClassInput, Prisma.SubjectUncheckedCreateWithoutClassInput> | Prisma.SubjectCreateWithoutClassInput[] | Prisma.SubjectUncheckedCreateWithoutClassInput[]
-  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutClassInput | Prisma.SubjectCreateOrConnectWithoutClassInput[]
-  createMany?: Prisma.SubjectCreateManyClassInputEnvelope
-  connect?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
-}
-
-export type SubjectUpdateManyWithoutClassNestedInput = {
-  create?: Prisma.XOR<Prisma.SubjectCreateWithoutClassInput, Prisma.SubjectUncheckedCreateWithoutClassInput> | Prisma.SubjectCreateWithoutClassInput[] | Prisma.SubjectUncheckedCreateWithoutClassInput[]
-  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutClassInput | Prisma.SubjectCreateOrConnectWithoutClassInput[]
-  upsert?: Prisma.SubjectUpsertWithWhereUniqueWithoutClassInput | Prisma.SubjectUpsertWithWhereUniqueWithoutClassInput[]
-  createMany?: Prisma.SubjectCreateManyClassInputEnvelope
-  set?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
-  disconnect?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
-  delete?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
-  connect?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
-  update?: Prisma.SubjectUpdateWithWhereUniqueWithoutClassInput | Prisma.SubjectUpdateWithWhereUniqueWithoutClassInput[]
-  updateMany?: Prisma.SubjectUpdateManyWithWhereWithoutClassInput | Prisma.SubjectUpdateManyWithWhereWithoutClassInput[]
-  deleteMany?: Prisma.SubjectScalarWhereInput | Prisma.SubjectScalarWhereInput[]
-}
-
-export type SubjectUncheckedUpdateManyWithoutClassNestedInput = {
-  create?: Prisma.XOR<Prisma.SubjectCreateWithoutClassInput, Prisma.SubjectUncheckedCreateWithoutClassInput> | Prisma.SubjectCreateWithoutClassInput[] | Prisma.SubjectUncheckedCreateWithoutClassInput[]
-  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutClassInput | Prisma.SubjectCreateOrConnectWithoutClassInput[]
-  upsert?: Prisma.SubjectUpsertWithWhereUniqueWithoutClassInput | Prisma.SubjectUpsertWithWhereUniqueWithoutClassInput[]
-  createMany?: Prisma.SubjectCreateManyClassInputEnvelope
-  set?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
-  disconnect?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
-  delete?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
-  connect?: Prisma.SubjectWhereUniqueInput | Prisma.SubjectWhereUniqueInput[]
-  update?: Prisma.SubjectUpdateWithWhereUniqueWithoutClassInput | Prisma.SubjectUpdateWithWhereUniqueWithoutClassInput[]
-  updateMany?: Prisma.SubjectUpdateManyWithWhereWithoutClassInput | Prisma.SubjectUpdateManyWithWhereWithoutClassInput[]
-  deleteMany?: Prisma.SubjectScalarWhereInput | Prisma.SubjectScalarWhereInput[]
-}
-
-export type SubjectCreateNestedOneWithoutSubjectEnrollmentsInput = {
-  create?: Prisma.XOR<Prisma.SubjectCreateWithoutSubjectEnrollmentsInput, Prisma.SubjectUncheckedCreateWithoutSubjectEnrollmentsInput>
-  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutSubjectEnrollmentsInput
-  connect?: Prisma.SubjectWhereUniqueInput
-}
-
-export type SubjectUpdateOneRequiredWithoutSubjectEnrollmentsNestedInput = {
-  create?: Prisma.XOR<Prisma.SubjectCreateWithoutSubjectEnrollmentsInput, Prisma.SubjectUncheckedCreateWithoutSubjectEnrollmentsInput>
-  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutSubjectEnrollmentsInput
-  upsert?: Prisma.SubjectUpsertWithoutSubjectEnrollmentsInput
-  connect?: Prisma.SubjectWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.SubjectUpdateToOneWithWhereWithoutSubjectEnrollmentsInput, Prisma.SubjectUpdateWithoutSubjectEnrollmentsInput>, Prisma.SubjectUncheckedUpdateWithoutSubjectEnrollmentsInput>
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type SubjectCreateNestedOneWithoutLessonsInput = {
@@ -589,6 +522,22 @@ export type SubjectUpdateOneRequiredWithoutLessonsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SubjectUpdateToOneWithWhereWithoutLessonsInput, Prisma.SubjectUpdateWithoutLessonsInput>, Prisma.SubjectUncheckedUpdateWithoutLessonsInput>
 }
 
+export type SubjectCreateNestedOneWithoutSessionsInput = {
+  create?: Prisma.XOR<Prisma.SubjectCreateWithoutSessionsInput, Prisma.SubjectUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutSessionsInput
+  connect?: Prisma.SubjectWhereUniqueInput
+}
+
+export type SubjectUpdateOneWithoutSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.SubjectCreateWithoutSessionsInput, Prisma.SubjectUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutSessionsInput
+  upsert?: Prisma.SubjectUpsertWithoutSessionsInput
+  disconnect?: Prisma.SubjectWhereInput | boolean
+  delete?: Prisma.SubjectWhereInput | boolean
+  connect?: Prisma.SubjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SubjectUpdateToOneWithWhereWithoutSessionsInput, Prisma.SubjectUpdateWithoutSessionsInput>, Prisma.SubjectUncheckedUpdateWithoutSessionsInput>
+}
+
 export type SubjectCreateNestedOneWithoutExamsInput = {
   create?: Prisma.XOR<Prisma.SubjectCreateWithoutExamsInput, Prisma.SubjectUncheckedCreateWithoutExamsInput>
   connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutExamsInput
@@ -603,58 +552,56 @@ export type SubjectUpdateOneRequiredWithoutExamsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SubjectUpdateToOneWithWhereWithoutExamsInput, Prisma.SubjectUpdateWithoutExamsInput>, Prisma.SubjectUncheckedUpdateWithoutExamsInput>
 }
 
-export type SubjectCreateWithoutTeacherInput = {
+export type SubjectCreateWithoutHalaqaInput = {
   id?: string
   title: string
+  weekday?: number | null
   startDate?: Date | string
   endDate?: Date | string | null
   isActive?: boolean
-  attendancePoints?: number
   createdAt?: Date | string
-  class: Prisma.ClassCreateNestedOneWithoutSubjectsInput
   lessons?: Prisma.LessonCreateNestedManyWithoutSubjectInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutSubjectInput
   exams?: Prisma.ExamCreateNestedManyWithoutSubjectInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentCreateNestedManyWithoutSubjectInput
 }
 
-export type SubjectUncheckedCreateWithoutTeacherInput = {
+export type SubjectUncheckedCreateWithoutHalaqaInput = {
   id?: string
-  classId: string
   title: string
+  weekday?: number | null
   startDate?: Date | string
   endDate?: Date | string | null
   isActive?: boolean
-  attendancePoints?: number
   createdAt?: Date | string
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutSubjectInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutSubjectInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSubjectInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUncheckedCreateNestedManyWithoutSubjectInput
 }
 
-export type SubjectCreateOrConnectWithoutTeacherInput = {
+export type SubjectCreateOrConnectWithoutHalaqaInput = {
   where: Prisma.SubjectWhereUniqueInput
-  create: Prisma.XOR<Prisma.SubjectCreateWithoutTeacherInput, Prisma.SubjectUncheckedCreateWithoutTeacherInput>
+  create: Prisma.XOR<Prisma.SubjectCreateWithoutHalaqaInput, Prisma.SubjectUncheckedCreateWithoutHalaqaInput>
 }
 
-export type SubjectCreateManyTeacherInputEnvelope = {
-  data: Prisma.SubjectCreateManyTeacherInput | Prisma.SubjectCreateManyTeacherInput[]
+export type SubjectCreateManyHalaqaInputEnvelope = {
+  data: Prisma.SubjectCreateManyHalaqaInput | Prisma.SubjectCreateManyHalaqaInput[]
   skipDuplicates?: boolean
 }
 
-export type SubjectUpsertWithWhereUniqueWithoutTeacherInput = {
+export type SubjectUpsertWithWhereUniqueWithoutHalaqaInput = {
   where: Prisma.SubjectWhereUniqueInput
-  update: Prisma.XOR<Prisma.SubjectUpdateWithoutTeacherInput, Prisma.SubjectUncheckedUpdateWithoutTeacherInput>
-  create: Prisma.XOR<Prisma.SubjectCreateWithoutTeacherInput, Prisma.SubjectUncheckedCreateWithoutTeacherInput>
+  update: Prisma.XOR<Prisma.SubjectUpdateWithoutHalaqaInput, Prisma.SubjectUncheckedUpdateWithoutHalaqaInput>
+  create: Prisma.XOR<Prisma.SubjectCreateWithoutHalaqaInput, Prisma.SubjectUncheckedCreateWithoutHalaqaInput>
 }
 
-export type SubjectUpdateWithWhereUniqueWithoutTeacherInput = {
+export type SubjectUpdateWithWhereUniqueWithoutHalaqaInput = {
   where: Prisma.SubjectWhereUniqueInput
-  data: Prisma.XOR<Prisma.SubjectUpdateWithoutTeacherInput, Prisma.SubjectUncheckedUpdateWithoutTeacherInput>
+  data: Prisma.XOR<Prisma.SubjectUpdateWithoutHalaqaInput, Prisma.SubjectUncheckedUpdateWithoutHalaqaInput>
 }
 
-export type SubjectUpdateManyWithWhereWithoutTeacherInput = {
+export type SubjectUpdateManyWithWhereWithoutHalaqaInput = {
   where: Prisma.SubjectScalarWhereInput
-  data: Prisma.XOR<Prisma.SubjectUpdateManyMutationInput, Prisma.SubjectUncheckedUpdateManyWithoutTeacherInput>
+  data: Prisma.XOR<Prisma.SubjectUpdateManyMutationInput, Prisma.SubjectUncheckedUpdateManyWithoutHalaqaInput>
 }
 
 export type SubjectScalarWhereInput = {
@@ -662,168 +609,39 @@ export type SubjectScalarWhereInput = {
   OR?: Prisma.SubjectScalarWhereInput[]
   NOT?: Prisma.SubjectScalarWhereInput | Prisma.SubjectScalarWhereInput[]
   id?: Prisma.StringFilter<"Subject"> | string
-  classId?: Prisma.StringFilter<"Subject"> | string
-  teacherId?: Prisma.StringFilter<"Subject"> | string
+  halaqaId?: Prisma.StringFilter<"Subject"> | string
   title?: Prisma.StringFilter<"Subject"> | string
+  weekday?: Prisma.IntNullableFilter<"Subject"> | number | null
   startDate?: Prisma.DateTimeFilter<"Subject"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Subject"> | Date | string | null
   isActive?: Prisma.BoolFilter<"Subject"> | boolean
-  attendancePoints?: Prisma.IntFilter<"Subject"> | number
   createdAt?: Prisma.DateTimeFilter<"Subject"> | Date | string
-}
-
-export type SubjectCreateWithoutClassInput = {
-  id?: string
-  title: string
-  startDate?: Date | string
-  endDate?: Date | string | null
-  isActive?: boolean
-  attendancePoints?: number
-  createdAt?: Date | string
-  teacher: Prisma.UserCreateNestedOneWithoutSubjectsTaughtInput
-  lessons?: Prisma.LessonCreateNestedManyWithoutSubjectInput
-  exams?: Prisma.ExamCreateNestedManyWithoutSubjectInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentCreateNestedManyWithoutSubjectInput
-}
-
-export type SubjectUncheckedCreateWithoutClassInput = {
-  id?: string
-  teacherId: string
-  title: string
-  startDate?: Date | string
-  endDate?: Date | string | null
-  isActive?: boolean
-  attendancePoints?: number
-  createdAt?: Date | string
-  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutSubjectInput
-  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSubjectInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUncheckedCreateNestedManyWithoutSubjectInput
-}
-
-export type SubjectCreateOrConnectWithoutClassInput = {
-  where: Prisma.SubjectWhereUniqueInput
-  create: Prisma.XOR<Prisma.SubjectCreateWithoutClassInput, Prisma.SubjectUncheckedCreateWithoutClassInput>
-}
-
-export type SubjectCreateManyClassInputEnvelope = {
-  data: Prisma.SubjectCreateManyClassInput | Prisma.SubjectCreateManyClassInput[]
-  skipDuplicates?: boolean
-}
-
-export type SubjectUpsertWithWhereUniqueWithoutClassInput = {
-  where: Prisma.SubjectWhereUniqueInput
-  update: Prisma.XOR<Prisma.SubjectUpdateWithoutClassInput, Prisma.SubjectUncheckedUpdateWithoutClassInput>
-  create: Prisma.XOR<Prisma.SubjectCreateWithoutClassInput, Prisma.SubjectUncheckedCreateWithoutClassInput>
-}
-
-export type SubjectUpdateWithWhereUniqueWithoutClassInput = {
-  where: Prisma.SubjectWhereUniqueInput
-  data: Prisma.XOR<Prisma.SubjectUpdateWithoutClassInput, Prisma.SubjectUncheckedUpdateWithoutClassInput>
-}
-
-export type SubjectUpdateManyWithWhereWithoutClassInput = {
-  where: Prisma.SubjectScalarWhereInput
-  data: Prisma.XOR<Prisma.SubjectUpdateManyMutationInput, Prisma.SubjectUncheckedUpdateManyWithoutClassInput>
-}
-
-export type SubjectCreateWithoutSubjectEnrollmentsInput = {
-  id?: string
-  title: string
-  startDate?: Date | string
-  endDate?: Date | string | null
-  isActive?: boolean
-  attendancePoints?: number
-  createdAt?: Date | string
-  class: Prisma.ClassCreateNestedOneWithoutSubjectsInput
-  teacher: Prisma.UserCreateNestedOneWithoutSubjectsTaughtInput
-  lessons?: Prisma.LessonCreateNestedManyWithoutSubjectInput
-  exams?: Prisma.ExamCreateNestedManyWithoutSubjectInput
-}
-
-export type SubjectUncheckedCreateWithoutSubjectEnrollmentsInput = {
-  id?: string
-  classId: string
-  teacherId: string
-  title: string
-  startDate?: Date | string
-  endDate?: Date | string | null
-  isActive?: boolean
-  attendancePoints?: number
-  createdAt?: Date | string
-  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutSubjectInput
-  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSubjectInput
-}
-
-export type SubjectCreateOrConnectWithoutSubjectEnrollmentsInput = {
-  where: Prisma.SubjectWhereUniqueInput
-  create: Prisma.XOR<Prisma.SubjectCreateWithoutSubjectEnrollmentsInput, Prisma.SubjectUncheckedCreateWithoutSubjectEnrollmentsInput>
-}
-
-export type SubjectUpsertWithoutSubjectEnrollmentsInput = {
-  update: Prisma.XOR<Prisma.SubjectUpdateWithoutSubjectEnrollmentsInput, Prisma.SubjectUncheckedUpdateWithoutSubjectEnrollmentsInput>
-  create: Prisma.XOR<Prisma.SubjectCreateWithoutSubjectEnrollmentsInput, Prisma.SubjectUncheckedCreateWithoutSubjectEnrollmentsInput>
-  where?: Prisma.SubjectWhereInput
-}
-
-export type SubjectUpdateToOneWithWhereWithoutSubjectEnrollmentsInput = {
-  where?: Prisma.SubjectWhereInput
-  data: Prisma.XOR<Prisma.SubjectUpdateWithoutSubjectEnrollmentsInput, Prisma.SubjectUncheckedUpdateWithoutSubjectEnrollmentsInput>
-}
-
-export type SubjectUpdateWithoutSubjectEnrollmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  class?: Prisma.ClassUpdateOneRequiredWithoutSubjectsNestedInput
-  teacher?: Prisma.UserUpdateOneRequiredWithoutSubjectsTaughtNestedInput
-  lessons?: Prisma.LessonUpdateManyWithoutSubjectNestedInput
-  exams?: Prisma.ExamUpdateManyWithoutSubjectNestedInput
-}
-
-export type SubjectUncheckedUpdateWithoutSubjectEnrollmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  classId?: Prisma.StringFieldUpdateOperationsInput | string
-  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  lessons?: Prisma.LessonUncheckedUpdateManyWithoutSubjectNestedInput
-  exams?: Prisma.ExamUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type SubjectCreateWithoutLessonsInput = {
   id?: string
   title: string
+  weekday?: number | null
   startDate?: Date | string
   endDate?: Date | string | null
   isActive?: boolean
-  attendancePoints?: number
   createdAt?: Date | string
-  class: Prisma.ClassCreateNestedOneWithoutSubjectsInput
-  teacher: Prisma.UserCreateNestedOneWithoutSubjectsTaughtInput
+  halaqa: Prisma.HalaqaCreateNestedOneWithoutSubjectsInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutSubjectInput
   exams?: Prisma.ExamCreateNestedManyWithoutSubjectInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentCreateNestedManyWithoutSubjectInput
 }
 
 export type SubjectUncheckedCreateWithoutLessonsInput = {
   id?: string
-  classId: string
-  teacherId: string
+  halaqaId: string
   title: string
+  weekday?: number | null
   startDate?: Date | string
   endDate?: Date | string | null
   isActive?: boolean
-  attendancePoints?: number
   createdAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutSubjectInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSubjectInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type SubjectCreateOrConnectWithoutLessonsInput = {
@@ -845,57 +663,121 @@ export type SubjectUpdateToOneWithWhereWithoutLessonsInput = {
 export type SubjectUpdateWithoutLessonsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  class?: Prisma.ClassUpdateOneRequiredWithoutSubjectsNestedInput
-  teacher?: Prisma.UserUpdateOneRequiredWithoutSubjectsTaughtNestedInput
+  halaqa?: Prisma.HalaqaUpdateOneRequiredWithoutSubjectsNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutSubjectNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSubjectNestedInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUpdateManyWithoutSubjectNestedInput
 }
 
 export type SubjectUncheckedUpdateWithoutLessonsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  classId?: Prisma.StringFieldUpdateOperationsInput | string
-  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
+  halaqaId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutSubjectNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSubjectNestedInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUncheckedUpdateManyWithoutSubjectNestedInput
+}
+
+export type SubjectCreateWithoutSessionsInput = {
+  id?: string
+  title: string
+  weekday?: number | null
+  startDate?: Date | string
+  endDate?: Date | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  halaqa: Prisma.HalaqaCreateNestedOneWithoutSubjectsInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutSubjectInput
+  exams?: Prisma.ExamCreateNestedManyWithoutSubjectInput
+}
+
+export type SubjectUncheckedCreateWithoutSessionsInput = {
+  id?: string
+  halaqaId: string
+  title: string
+  weekday?: number | null
+  startDate?: Date | string
+  endDate?: Date | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutSubjectInput
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSubjectInput
+}
+
+export type SubjectCreateOrConnectWithoutSessionsInput = {
+  where: Prisma.SubjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.SubjectCreateWithoutSessionsInput, Prisma.SubjectUncheckedCreateWithoutSessionsInput>
+}
+
+export type SubjectUpsertWithoutSessionsInput = {
+  update: Prisma.XOR<Prisma.SubjectUpdateWithoutSessionsInput, Prisma.SubjectUncheckedUpdateWithoutSessionsInput>
+  create: Prisma.XOR<Prisma.SubjectCreateWithoutSessionsInput, Prisma.SubjectUncheckedCreateWithoutSessionsInput>
+  where?: Prisma.SubjectWhereInput
+}
+
+export type SubjectUpdateToOneWithWhereWithoutSessionsInput = {
+  where?: Prisma.SubjectWhereInput
+  data: Prisma.XOR<Prisma.SubjectUpdateWithoutSessionsInput, Prisma.SubjectUncheckedUpdateWithoutSessionsInput>
+}
+
+export type SubjectUpdateWithoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  halaqa?: Prisma.HalaqaUpdateOneRequiredWithoutSubjectsNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutSubjectNestedInput
+  exams?: Prisma.ExamUpdateManyWithoutSubjectNestedInput
+}
+
+export type SubjectUncheckedUpdateWithoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  halaqaId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutSubjectNestedInput
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
 export type SubjectCreateWithoutExamsInput = {
   id?: string
   title: string
+  weekday?: number | null
   startDate?: Date | string
   endDate?: Date | string | null
   isActive?: boolean
-  attendancePoints?: number
   createdAt?: Date | string
-  class: Prisma.ClassCreateNestedOneWithoutSubjectsInput
-  teacher: Prisma.UserCreateNestedOneWithoutSubjectsTaughtInput
+  halaqa: Prisma.HalaqaCreateNestedOneWithoutSubjectsInput
   lessons?: Prisma.LessonCreateNestedManyWithoutSubjectInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentCreateNestedManyWithoutSubjectInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutSubjectInput
 }
 
 export type SubjectUncheckedCreateWithoutExamsInput = {
   id?: string
-  classId: string
-  teacherId: string
+  halaqaId: string
   title: string
+  weekday?: number | null
   startDate?: Date | string
   endDate?: Date | string | null
   isActive?: boolean
-  attendancePoints?: number
   createdAt?: Date | string
   lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutSubjectInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUncheckedCreateNestedManyWithoutSubjectInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutSubjectInput
 }
 
 export type SubjectCreateOrConnectWithoutExamsInput = {
@@ -917,128 +799,72 @@ export type SubjectUpdateToOneWithWhereWithoutExamsInput = {
 export type SubjectUpdateWithoutExamsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  class?: Prisma.ClassUpdateOneRequiredWithoutSubjectsNestedInput
-  teacher?: Prisma.UserUpdateOneRequiredWithoutSubjectsTaughtNestedInput
+  halaqa?: Prisma.HalaqaUpdateOneRequiredWithoutSubjectsNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutSubjectNestedInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUpdateManyWithoutSubjectNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutSubjectNestedInput
 }
 
 export type SubjectUncheckedUpdateWithoutExamsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  classId?: Prisma.StringFieldUpdateOperationsInput | string
-  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
+  halaqaId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutSubjectNestedInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUncheckedUpdateManyWithoutSubjectNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
-export type SubjectCreateManyTeacherInput = {
+export type SubjectCreateManyHalaqaInput = {
   id?: string
-  classId: string
   title: string
+  weekday?: number | null
   startDate?: Date | string
   endDate?: Date | string | null
   isActive?: boolean
-  attendancePoints?: number
   createdAt?: Date | string
 }
 
-export type SubjectUpdateWithoutTeacherInput = {
+export type SubjectUpdateWithoutHalaqaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  class?: Prisma.ClassUpdateOneRequiredWithoutSubjectsNestedInput
   lessons?: Prisma.LessonUpdateManyWithoutSubjectNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutSubjectNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSubjectNestedInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUpdateManyWithoutSubjectNestedInput
 }
 
-export type SubjectUncheckedUpdateWithoutTeacherInput = {
+export type SubjectUncheckedUpdateWithoutHalaqaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  classId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lessons?: Prisma.LessonUncheckedUpdateManyWithoutSubjectNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutSubjectNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSubjectNestedInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUncheckedUpdateManyWithoutSubjectNestedInput
 }
 
-export type SubjectUncheckedUpdateManyWithoutTeacherInput = {
+export type SubjectUncheckedUpdateManyWithoutHalaqaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  classId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  weekday?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type SubjectCreateManyClassInput = {
-  id?: string
-  teacherId: string
-  title: string
-  startDate?: Date | string
-  endDate?: Date | string | null
-  isActive?: boolean
-  attendancePoints?: number
-  createdAt?: Date | string
-}
-
-export type SubjectUpdateWithoutClassInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teacher?: Prisma.UserUpdateOneRequiredWithoutSubjectsTaughtNestedInput
-  lessons?: Prisma.LessonUpdateManyWithoutSubjectNestedInput
-  exams?: Prisma.ExamUpdateManyWithoutSubjectNestedInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUpdateManyWithoutSubjectNestedInput
-}
-
-export type SubjectUncheckedUpdateWithoutClassInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  lessons?: Prisma.LessonUncheckedUpdateManyWithoutSubjectNestedInput
-  exams?: Prisma.ExamUncheckedUpdateManyWithoutSubjectNestedInput
-  subjectEnrollments?: Prisma.SubjectEnrollmentUncheckedUpdateManyWithoutSubjectNestedInput
-}
-
-export type SubjectUncheckedUpdateManyWithoutClassInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attendancePoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1049,14 +875,14 @@ export type SubjectUncheckedUpdateManyWithoutClassInput = {
 
 export type SubjectCountOutputType = {
   lessons: number
+  sessions: number
   exams: number
-  subjectEnrollments: number
 }
 
 export type SubjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lessons?: boolean | SubjectCountOutputTypeCountLessonsArgs
+  sessions?: boolean | SubjectCountOutputTypeCountSessionsArgs
   exams?: boolean | SubjectCountOutputTypeCountExamsArgs
-  subjectEnrollments?: boolean | SubjectCountOutputTypeCountSubjectEnrollmentsArgs
 }
 
 /**
@@ -1079,112 +905,100 @@ export type SubjectCountOutputTypeCountLessonsArgs<ExtArgs extends runtime.Types
 /**
  * SubjectCountOutputType without action
  */
-export type SubjectCountOutputTypeCountExamsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ExamWhereInput
+export type SubjectCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SessionWhereInput
 }
 
 /**
  * SubjectCountOutputType without action
  */
-export type SubjectCountOutputTypeCountSubjectEnrollmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SubjectEnrollmentWhereInput
+export type SubjectCountOutputTypeCountExamsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExamWhereInput
 }
 
 
 export type SubjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  classId?: boolean
-  teacherId?: boolean
+  halaqaId?: boolean
   title?: boolean
+  weekday?: boolean
   startDate?: boolean
   endDate?: boolean
   isActive?: boolean
-  attendancePoints?: boolean
   createdAt?: boolean
-  class?: boolean | Prisma.ClassDefaultArgs<ExtArgs>
-  teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  halaqa?: boolean | Prisma.HalaqaDefaultArgs<ExtArgs>
   lessons?: boolean | Prisma.Subject$lessonsArgs<ExtArgs>
+  sessions?: boolean | Prisma.Subject$sessionsArgs<ExtArgs>
   exams?: boolean | Prisma.Subject$examsArgs<ExtArgs>
-  subjectEnrollments?: boolean | Prisma.Subject$subjectEnrollmentsArgs<ExtArgs>
   _count?: boolean | Prisma.SubjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["subject"]>
 
 export type SubjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  classId?: boolean
-  teacherId?: boolean
+  halaqaId?: boolean
   title?: boolean
+  weekday?: boolean
   startDate?: boolean
   endDate?: boolean
   isActive?: boolean
-  attendancePoints?: boolean
   createdAt?: boolean
-  class?: boolean | Prisma.ClassDefaultArgs<ExtArgs>
-  teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  halaqa?: boolean | Prisma.HalaqaDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["subject"]>
 
 export type SubjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  classId?: boolean
-  teacherId?: boolean
+  halaqaId?: boolean
   title?: boolean
+  weekday?: boolean
   startDate?: boolean
   endDate?: boolean
   isActive?: boolean
-  attendancePoints?: boolean
   createdAt?: boolean
-  class?: boolean | Prisma.ClassDefaultArgs<ExtArgs>
-  teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  halaqa?: boolean | Prisma.HalaqaDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["subject"]>
 
 export type SubjectSelectScalar = {
   id?: boolean
-  classId?: boolean
-  teacherId?: boolean
+  halaqaId?: boolean
   title?: boolean
+  weekday?: boolean
   startDate?: boolean
   endDate?: boolean
   isActive?: boolean
-  attendancePoints?: boolean
   createdAt?: boolean
 }
 
-export type SubjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "classId" | "teacherId" | "title" | "startDate" | "endDate" | "isActive" | "attendancePoints" | "createdAt", ExtArgs["result"]["subject"]>
+export type SubjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "halaqaId" | "title" | "weekday" | "startDate" | "endDate" | "isActive" | "createdAt", ExtArgs["result"]["subject"]>
 export type SubjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  class?: boolean | Prisma.ClassDefaultArgs<ExtArgs>
-  teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  halaqa?: boolean | Prisma.HalaqaDefaultArgs<ExtArgs>
   lessons?: boolean | Prisma.Subject$lessonsArgs<ExtArgs>
+  sessions?: boolean | Prisma.Subject$sessionsArgs<ExtArgs>
   exams?: boolean | Prisma.Subject$examsArgs<ExtArgs>
-  subjectEnrollments?: boolean | Prisma.Subject$subjectEnrollmentsArgs<ExtArgs>
   _count?: boolean | Prisma.SubjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SubjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  class?: boolean | Prisma.ClassDefaultArgs<ExtArgs>
-  teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  halaqa?: boolean | Prisma.HalaqaDefaultArgs<ExtArgs>
 }
 export type SubjectIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  class?: boolean | Prisma.ClassDefaultArgs<ExtArgs>
-  teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  halaqa?: boolean | Prisma.HalaqaDefaultArgs<ExtArgs>
 }
 
 export type $SubjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Subject"
   objects: {
-    class: Prisma.$ClassPayload<ExtArgs>
-    teacher: Prisma.$UserPayload<ExtArgs>
+    halaqa: Prisma.$HalaqaPayload<ExtArgs>
     lessons: Prisma.$LessonPayload<ExtArgs>[]
+    sessions: Prisma.$SessionPayload<ExtArgs>[]
     exams: Prisma.$ExamPayload<ExtArgs>[]
-    subjectEnrollments: Prisma.$SubjectEnrollmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    classId: string
-    teacherId: string
+    halaqaId: string
     title: string
+    weekday: number | null
     startDate: Date
     endDate: Date | null
     isActive: boolean
-    attendancePoints: number
     createdAt: Date
   }, ExtArgs["result"]["subject"]>
   composites: {}
@@ -1580,11 +1394,10 @@ readonly fields: SubjectFieldRefs;
  */
 export interface Prisma__SubjectClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  class<T extends Prisma.ClassDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClassDefaultArgs<ExtArgs>>): Prisma.Prisma__ClassClient<runtime.Types.Result.GetResult<Prisma.$ClassPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  teacher<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  halaqa<T extends Prisma.HalaqaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HalaqaDefaultArgs<ExtArgs>>): Prisma.Prisma__HalaqaClient<runtime.Types.Result.GetResult<Prisma.$HalaqaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   lessons<T extends Prisma.Subject$lessonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Subject$lessonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessions<T extends Prisma.Subject$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Subject$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exams<T extends Prisma.Subject$examsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Subject$examsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  subjectEnrollments<T extends Prisma.Subject$subjectEnrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Subject$subjectEnrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubjectEnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1615,13 +1428,12 @@ export interface Prisma__SubjectClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface SubjectFieldRefs {
   readonly id: Prisma.FieldRef<"Subject", 'String'>
-  readonly classId: Prisma.FieldRef<"Subject", 'String'>
-  readonly teacherId: Prisma.FieldRef<"Subject", 'String'>
+  readonly halaqaId: Prisma.FieldRef<"Subject", 'String'>
   readonly title: Prisma.FieldRef<"Subject", 'String'>
+  readonly weekday: Prisma.FieldRef<"Subject", 'Int'>
   readonly startDate: Prisma.FieldRef<"Subject", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"Subject", 'DateTime'>
   readonly isActive: Prisma.FieldRef<"Subject", 'Boolean'>
-  readonly attendancePoints: Prisma.FieldRef<"Subject", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Subject", 'DateTime'>
 }
     
@@ -2048,6 +1860,30 @@ export type Subject$lessonsArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Subject.sessions
+ */
+export type Subject$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Session
+   */
+  select?: Prisma.SessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Session
+   */
+  omit?: Prisma.SessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionInclude<ExtArgs> | null
+  where?: Prisma.SessionWhereInput
+  orderBy?: Prisma.SessionOrderByWithRelationInput | Prisma.SessionOrderByWithRelationInput[]
+  cursor?: Prisma.SessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
+}
+
+/**
  * Subject.exams
  */
 export type Subject$examsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2069,30 +1905,6 @@ export type Subject$examsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.ExamScalarFieldEnum | Prisma.ExamScalarFieldEnum[]
-}
-
-/**
- * Subject.subjectEnrollments
- */
-export type Subject$subjectEnrollmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SubjectEnrollment
-   */
-  select?: Prisma.SubjectEnrollmentSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the SubjectEnrollment
-   */
-  omit?: Prisma.SubjectEnrollmentOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SubjectEnrollmentInclude<ExtArgs> | null
-  where?: Prisma.SubjectEnrollmentWhereInput
-  orderBy?: Prisma.SubjectEnrollmentOrderByWithRelationInput | Prisma.SubjectEnrollmentOrderByWithRelationInput[]
-  cursor?: Prisma.SubjectEnrollmentWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SubjectEnrollmentScalarFieldEnum | Prisma.SubjectEnrollmentScalarFieldEnum[]
 }
 
 /**

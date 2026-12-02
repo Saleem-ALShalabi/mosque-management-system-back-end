@@ -11,39 +11,88 @@
 
 export const Role = {
   admin: 'admin',
+  manager: 'manager',
   teacher: 'teacher',
   parent: 'parent',
-  child: 'child'
+  student: 'student'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
 
 
+export const AttendanceStatus = {
+  present: 'present',
+  late: 'late',
+  absent: 'absent',
+  excused: 'excused'
+} as const
+
+export type AttendanceStatus = (typeof AttendanceStatus)[keyof typeof AttendanceStatus]
+
+
+export const RecitationGrade = {
+  excellent: 'excellent',
+  very_good: 'very_good',
+  good: 'good',
+  acceptable: 'acceptable',
+  weak: 'weak'
+} as const
+
+export type RecitationGrade = (typeof RecitationGrade)[keyof typeof RecitationGrade]
+
+
+export const JuzStatus = {
+  in_progress: 'in_progress',
+  awaiting_sabr: 'awaiting_sabr',
+  passed: 'passed'
+} as const
+
+export type JuzStatus = (typeof JuzStatus)[keyof typeof JuzStatus]
+
+
+export const OverrideStatus = {
+  pending: 'pending',
+  approved: 'approved',
+  rejected: 'rejected'
+} as const
+
+export type OverrideStatus = (typeof OverrideStatus)[keyof typeof OverrideStatus]
+
+
+export const TrackType = {
+  hadith: 'hadith',
+  matn: 'matn',
+  other: 'other'
+} as const
+
+export type TrackType = (typeof TrackType)[keyof typeof TrackType]
+
+
 export const PointSource = {
-  manual: 'manual',
+  attendance: 'attendance',
   quran: 'quran',
+  sabr: 'sabr',
+  track: 'track',
   exam: 'exam',
-  subject_complete: 'subject_complete'
+  manual: 'manual'
 } as const
 
 export type PointSource = (typeof PointSource)[keyof typeof PointSource]
 
 
-export const PointStandardType = {
-  per_quran_page: 'per_quran_page',
-  exam_pass: 'exam_pass',
-  subject_complete: 'subject_complete',
-  manual: 'manual'
+export const AnnouncementScope = {
+  all: 'all',
+  course: 'course',
+  halaqa: 'halaqa'
 } as const
 
-export type PointStandardType = (typeof PointStandardType)[keyof typeof PointStandardType]
+export type AnnouncementScope = (typeof AnnouncementScope)[keyof typeof AnnouncementScope]
 
 
-export const AnswerOption = {
-  a: 'a',
-  b: 'b',
-  c: 'c',
-  d: 'd'
+export const Audience = {
+  all: 'all',
+  parents: 'parents',
+  students: 'students'
 } as const
 
-export type AnswerOption = (typeof AnswerOption)[keyof typeof AnswerOption]
+export type Audience = (typeof Audience)[keyof typeof Audience]
